@@ -44,7 +44,7 @@ canvas#wave{width:100%;height:104px;display:block;margin-top:6px}
  <div style="text-align:center;padding:30px 0 8px">
  <div class="orbit"><img src="router.jpg" style="width:104px;height:104px;border-radius:50%;object-fit:cover;position:absolute;inset:14px;border:3px solid #ec4899;box-shadow:0 0 40px rgba(236,72,153,.5)"></div>
  <div style="font-size:12px;letter-spacing:.22em;color:#f9a8d4;font-weight:900;margin-top:18px">OPENWRT WI-FI</div>
- <div style="font-size:33px;font-weight:950;letter-spacing:-.03em">MikroTik Control</div><div class="small">v2.1 · password শুধু এই phone-এই থাকবে</div></div>
+ <div style="font-size:33px;font-weight:950;letter-spacing:-.03em">MikroTik Control</div><div class="small">v2.2 · password শুধু এই phone-এই থাকবে</div></div>
  <div class="panel" id="profilesPanel" style="display:none"><b style="font-size:16px">💾 Saved Router</b>
   <div class="small">একবার save — পরেরবার শুধু tap করলেই connect</div><div id="profiles"></div></div>
  <div class="panel"><label>Router Address</label><input id="addr" value="10.10.10.1">
@@ -92,7 +92,7 @@ canvas#wave{width:100%;height:104px;display:block;margin-top:6px}
    <div class="act"><button class="btn2" onclick="botRestart('hs')">🔄 Hotspot bot restart</button><button class="btn2" onclick="botRestart('ppp')">🔄 PPPoE bot restart</button></div>
    <div class="act"><button class="btn2" onclick="doBackup()">🗄 Backup এখন নাও</button><button class="btn2" onclick="checkUpdate(true)">⬆️ Update check</button></div>
    <div class="act"><button class="btn2" onclick="logout()">Logout</button></div>
-   <div class="small" style="margin-top:10px">MikroTik Control v2.1 · Developer: Mujahid</div></div>
+   <div class="small" style="margin-top:10px">MikroTik Control v2.2 · Developer: Mujahid</div></div>
  </section>
 </div></div>
 <div class="toast" id="toast"></div>
@@ -289,12 +289,22 @@ finally{S.busy=false}}
 $('simCard').onclick=e=>{if(e.target.closest('.detail'))return;S.open.sim=!S.open.sim;$('simDetail').classList.toggle('open',S.open.sim)};
 $('ispCard').onclick=e=>{if(e.target.closest('.detail'))return;S.open.isp=!S.open.isp;$('ispDetail').classList.toggle('open',S.open.isp)};
 function guard(){if(S.demo){toast('Demo mode — আসল action বন্ধ');return true}return false}
-async function exec(script){try{await api('POST','execute',{script})}catch(e){}}
+async function exec(script){return api('POST','execute',{script})}
 function setTok(c,k,v){c=String(c||'');const re=new RegExp(k+'=[^;]*');return re.test(c)?c.replace(re,k+'='+v):(c?c.replace(/;?$/,';'):';')+k+'='+v}
-async function shiftLine(name,wan){if(guard())return;const u=S.users.find(x=>x.name===name);if(!confirm(name+'-কে '+(wan==='sim'?'🟠 SIM POE2':'🔵 ISP POE1')+'-তে দেবে? Disconnect হবে না।'))return;
- try{await api('PATCH','ppp/secret/'+u.id,{comment:setTok(u.comment,'wan',wan)});
- await exec(':global oWanData; :set oWanData "ensure"; /system script run owbot-wan');
- toast('✅ '+name+' shift হচ্ছে — ৩০ সেকেন্ডের মধ্যে live line বদলাবে');setTimeout(refresh,2000)}catch(e){toast('হলো না: '+e.message)}}
+async function shiftLine(name,wan){if(guard())return;const u=S.users.find(x=>x.name===name);if(!u)return;
+ if(u.line.toLowerCase()===wan){toast(name+' ইতিমধ্যে '+(wan==='sim'?'🟠 SIM POE2':'🔵 ISP POE1')+'-তে আছে');return}
+ if(!confirm(name+'-কে '+(wan==='sim'?'🟠 SIM POE2':'🔵 ISP POE1')+'-তে দেবে? Disconnect হবে না, সাথে সাথে বদলাবে।'))return;
+ const oldLine=u.line;u.line=wan.toUpperCase();u.pref=wan;u.comment=setTok(u.comment,'wan',wan);
+ setHTML('users',S.users.filter(x=>x.act).map(x=>userRow(x,'home')).join(''));
+ setHTML('allUsers',S.users.map(x=>userRow(x,'all')).join(''));
+ toast('⏳ '+name+' → '+(wan==='sim'?'🟠 SIM POE2':'🔵 ISP POE1')+' instant shift হচ্ছে…');
+ try{const t0=performance.now();
+ await exec(':global oWanData; :set oWanData "w_p'+(wan==='sim'?'s':'i')+'_'+name.replace(/["\\]/g,'')+'"; /system script run owbot-wan; :do { /system script run owbot-linesess } on-error={}');
+ S.busy=false;await refresh();
+ const now=S.users.find(x=>x.name===name);
+ if(now&&now.line.toLowerCase()===wan)toast('✅ '+name+' এখন '+(wan==='sim'?'🟠 SIM POE2':'🔵 ISP POE1')+' — instant হয়ে গেছে ('+Math.max(1,Math.round(performance.now()-t0))+' ms)');
+ else toast('⚠️ '+name+'-এর line এখনো '+(now?now.line:'?')+' দেখাচ্ছে — আবার চাপ দাও');
+ }catch(e){u.line=oldLine;S.busy=false;await refresh();toast('হলো না: '+e.message)}}
 async function editSpeed(name){if(guard())return;const u=S.users.find(x=>x.name===name);
  const v=prompt(name+'-এর নতুন speed KB/s-এ লেখো (down, বা down/up যেমন 1250/625):',Math.round(u.capDown/8));if(!v)return;
  const p=v.split('/').map(x=>parseFloat(x));if(!p[0]||p[0]<=0){toast('সংখ্যা ঠিক হয়নি');return}
@@ -324,7 +334,7 @@ async function botRestart(which){if(guard())return;if(!confirm((which==='hs'?'Ho
  await exec('/system script run owbot-'+which+'-launch');toast('🔄 Bot restart পাঠানো হয়েছে')}
 async function doBackup(){if(guard())return;try{await api('POST','system/backup/save',{name:'app-backup'});
  toast('🗄 Backup router-এ নেওয়া হয়েছে (app-backup)')}catch(e){toast('Backup হলো না: '+e.message)}}
-const APP_VERSION='2.1',APP_CODE=3;
+const APP_VERSION='2.2',APP_CODE=4;
 const UPDATE_URL='https://raw.githubusercontent.com/mojahidrobi21-ctrl/mikrotik-control/main/update.json';
 let UPD=null;
 async function checkUpdate(manual){try{
