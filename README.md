@@ -12,3 +12,5 @@ Build: android/build-apk.sh (JDK17+SDK34, no Gradle). Signing key is excluded fr
 v2.0: smooth filled wave graph (SIM orange / ISP blue, peak dots, no dashed/zigzag), per-user model router images (no model names), detail stays open on refresh, 2.5s refresh, line ping, expiry list, session total from queue bytes fallback.
 
 v2.4: update download auto-opens Android installer once; installed versionCode is read natively, update prompt hides when current, stale/equal APK is rejected. Android still requires one Install confirmation.
+
+v2.5: manual Refresh button; online user line derives from live ow-sim-users membership + active ow-sim route, ignoring stale display lists.

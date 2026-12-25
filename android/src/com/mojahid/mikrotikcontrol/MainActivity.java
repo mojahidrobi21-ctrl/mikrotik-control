@@ -12,7 +12,7 @@ public class MainActivity extends Activity{
   setContentView(web);web.loadUrl("file:///android_asset/index.html");}
  public void onBackPressed(){if(web.canGoBack())web.goBack();else super.onBackPressed();}
  public class Bridge{
-  @JavascriptInterface public int appVersionCode(){try{return getPackageManager().getPackageInfo(getPackageName(),0).versionCode;}catch(Exception e){return 6;}}
+  @JavascriptInterface public int appVersionCode(){try{return getPackageManager().getPackageInfo(getPackageName(),0).versionCode;}catch(Exception e){return 7;}}
   @JavascriptInterface public void request(final String cb,final String method,final String url,final String auth,final String body){
    pool.execute(()->{int status=0;String text="";
     try{HttpURLConnection c=(HttpURLConnection)new URL(url).openConnection();
