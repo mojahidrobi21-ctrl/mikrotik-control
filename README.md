@@ -14,3 +14,5 @@ v2.0: smooth filled wave graph (SIM orange / ISP blue, peak dots, no dashed/zigz
 v2.4: update download auto-opens Android installer once; installed versionCode is read natively, update prompt hides when current, stale/equal APK is rejected. Android still requires one Install confirmation.
 
 v2.5: manual Refresh button; online user line derives from live ow-sim-users membership + active ow-sim route, ignoring stale display lists.
+
+v2.6: in-app confirm/prompt modal fixes WebView actions (line/speed/block/renew/hotspot/bot restart/backup); exact speed profile patch, hotspot active removal, backup verification, real bot-loop restart.
