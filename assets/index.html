@@ -1,0 +1,347 @@
+<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MikroTik Control</title><style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:Inter,system-ui,'Noto Sans Bengali',sans-serif;color:#f4f7ff;background:#04060d;min-height:100vh;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:
+ radial-gradient(560px 320px at 88% -6%,rgba(56,189,248,.20),transparent 62%),
+ radial-gradient(520px 300px at -8% 4%,rgba(245,158,11,.18),transparent 58%),
+ radial-gradient(620px 360px at 50% 112%,rgba(168,85,247,.16),transparent 62%)}
+.wrap{position:relative;max-width:460px;margin:auto;padding:20px 16px 100px}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+@keyframes expand{from{opacity:0;transform:translateY(-8px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.panel{animation:rise .6s ease both;border-radius:24px;padding:16px;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.03));border:1px solid rgba(148,184,255,.16);margin-top:12px;box-shadow:0 18px 44px rgba(0,0,0,.35)}
+.pill{font-size:11px;font-weight:850;letter-spacing:.07em;padding:5px 9px;border-radius:99px}
+button{font-family:inherit;cursor:pointer}button:active{transform:scale(.97)}
+.btn{padding:14px;border:0;border-radius:16px;color:#fff;font-weight:900;background:linear-gradient(90deg,#f59e0b,#ec4899,#8b5cf6)}
+.btn2{padding:13px;border:1px solid #2b3c5c;border-radius:15px;background:rgba(17,24,39,.85);color:#f4f7ff;font-weight:850}
+input{width:100%;padding:14px;border-radius:14px;border:1px solid #2b3c5c;background:#0a1120;color:#fff;font-size:16px;margin-top:8px}
+label{font-size:13px;color:#c6d2ea;font-weight:700}
+.row{display:flex;align-items:center;gap:12px;padding:12px;border-radius:19px;margin-top:9px;cursor:pointer;border:1px solid transparent;transition:transform .18s}
+.detail{display:none;margin:8px 2px 2px;padding:14px;border-radius:18px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);animation:expand .4s cubic-bezier(.2,.9,.25,1.2) both;line-height:1.8;font-size:14px}
+.detail.open{display:block}
+.ring{width:66px;height:66px;flex:none;border-radius:50%;padding:3px;position:relative}
+.ring img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;background:#0a1120}
+.led{position:absolute;right:1px;bottom:3px;width:13px;height:13px;border-radius:50%;border:2px solid #070d1a;animation:blink 1.7s infinite}
+.bar{height:6px;border-radius:99px;background:rgba(255,255,255,.13);margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;transition:width .7s ease;transform:translateZ(0)}
+.nav{position:fixed;left:0;right:0;bottom:0;background:rgba(4,6,13,.92);border-top:1px solid rgba(148,184,255,.15);display:flex;justify-content:space-around;padding:9px 4px calc(9px + env(safe-area-inset-bottom));z-index:9}
+.nav button{background:none;border:0;color:#8fa3c4;font-weight:800;font-size:12px;padding:6px 8px}
+.nav button.on{color:#fde047}
+.screen{display:none}.screen.on{display:block}
+.toast{position:fixed;left:16px;right:16px;bottom:88px;background:#101a2e;border:1px solid #2b3c5c;border-radius:16px;padding:14px;display:none;z-index:20;box-shadow:0 20px 50px rgba(0,0,0,.55)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.metric{background:rgba(10,17,32,.8);border:1px solid rgba(148,184,255,.14);border-radius:17px;padding:12px}
+.small{color:#93a4c4;font-size:12px}.act{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.act button{flex:1;padding:11px 6px;font-size:13px}
+canvas#wave{width:100%;height:104px;display:block;margin-top:6px}
+.orbit{position:relative;width:132px;height:132px;margin:auto}
+.orbit:before{content:"";position:absolute;inset:0;border-radius:50%;border:1px dashed rgba(125,211,252,.45);animation:spin 14s linear infinite}
+.orbit:after{content:"";position:absolute;inset:12px;border-radius:50%;border:1px solid rgba(236,72,153,.35);animation:spin 9s linear infinite reverse}
+</style></head><body><div class="wrap">
+<div id="login">
+ <div style="text-align:center;padding:30px 0 8px">
+ <div class="orbit"><img src="router.jpg" style="width:104px;height:104px;border-radius:50%;object-fit:cover;position:absolute;inset:14px;border:3px solid #ec4899;box-shadow:0 0 40px rgba(236,72,153,.5)"></div>
+ <div style="font-size:12px;letter-spacing:.22em;color:#f9a8d4;font-weight:900;margin-top:18px">OPENWRT WI-FI</div>
+ <div style="font-size:33px;font-weight:950;letter-spacing:-.03em">MikroTik Control</div><div class="small">v2.1 · password শুধু এই phone-এই থাকবে</div></div>
+ <div class="panel" id="profilesPanel" style="display:none"><b style="font-size:16px">💾 Saved Router</b>
+  <div class="small">একবার save — পরেরবার শুধু tap করলেই connect</div><div id="profiles"></div></div>
+ <div class="panel"><label>Router Address</label><input id="addr" value="10.10.10.1">
+ <label style="display:block;margin-top:12px">Username</label><input id="user" value="mojahid">
+ <label style="display:block;margin-top:12px">Password</label><input id="pass" type="password" placeholder="MikroTik password">
+ <button class="btn" style="width:100%;margin-top:16px" onclick="doLogin()">CONNECT</button>
+ <button class="btn2" style="width:100%;margin-top:10px" onclick="demo()">Demo দেখুন</button>
+ <div id="loginErr" style="color:#fca5a5;margin-top:10px;font-size:14px"></div></div>
+</div>
+
+<div id="app" style="display:none">
+ <div style="display:flex;justify-content:space-between;align-items:center">
+  <div><div style="font-size:11px;letter-spacing:.22em;color:#7dd3fc;font-weight:900">OPENWRT WI-FI</div>
+  <div style="font-size:27px;font-weight:950;letter-spacing:-.03em">MikroTik Control</div><div class="small" id="sub">hEX S · live network</div></div>
+  <span class="pill" id="livePill" style="background:rgba(74,222,128,.14);color:#4ade80;border:1px solid rgba(74,222,128,.4)">● LIVE</span></div>
+ <div id="demoBanner" style="display:none;margin-top:12px;background:#451a03;color:#fbbf24;border-radius:14px;padding:10px 14px;font-weight:800">DEMO — আসল data না, action বন্ধ</div>
+
+ <section class="screen on" id="scr-home">
+  <div class="panel">
+   <div style="display:flex;justify-content:space-between;align-items:baseline"><span class="small" style="font-weight:800">Live traffic</span><b id="totSpeed" style="font-size:17px">--</b></div>
+   <canvas id="wave"></canvas>
+   <div style="display:flex;gap:16px;font-size:13px;font-weight:800"><span style="color:#fbbf24">● SIM POE2</span><span style="color:#38bdf8">● ISP POE1</span><span style="margin-left:auto" class="small" id="updAt"></span></div></div>
+  <div class="grid2" style="margin-top:12px">
+   <div class="panel" id="simCard" style="margin:0;cursor:pointer;background:linear-gradient(150deg,rgba(245,158,11,.34),rgba(239,68,68,.14));border-color:rgba(251,191,36,.5)">
+    <div style="display:flex;justify-content:space-between;align-items:center"><b>🟠 SIM</b><span class="pill" style="background:rgba(255,247,237,.92);color:#9a3412">POE2</span></div>
+    <div style="font-size:27px;font-weight:950;margin-top:10px" id="simSpeed">--</div><div style="color:#fde68a;font-size:12px;line-height:1.6" id="simMeta">tap করো</div>
+    <div class="detail" id="simDetail"></div></div>
+   <div class="panel" id="ispCard" style="margin:0;cursor:pointer;background:linear-gradient(150deg,rgba(56,189,248,.34),rgba(99,102,241,.16));border-color:rgba(125,211,252,.55)">
+    <div style="display:flex;justify-content:space-between;align-items:center"><b>🔵 ISP</b><span class="pill" style="background:rgba(239,246,255,.92);color:#1d4ed8">POE1</span></div>
+    <div style="font-size:27px;font-weight:950;margin-top:10px" id="ispSpeed">--</div><div style="color:#bae6fd;font-size:12px;line-height:1.6" id="ispMeta">tap করো</div>
+    <div class="detail" id="ispDetail"></div></div></div>
+  <div class="panel"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:17px">PPPoE users</b><span class="pill" style="background:rgba(148,184,255,.14);color:#c6d2ea" id="onlineCount">-- ONLINE</span></div>
+   <div id="users"></div></div>
+  <div class="grid3" style="margin-top:12px" id="health"></div>
+ </section>
+
+ <section class="screen" id="scr-users"><div class="panel"><b style="font-size:18px">👥 সব PPPoE User</b><div id="allUsers"></div></div>
+  <div class="panel"><b style="font-size:18px">⏳ মেয়াদ তালিকা</b><div id="expiryList" style="margin-top:6px"></div></div></section>
+ <section class="screen" id="scr-hotspot"><div class="panel"><b style="font-size:18px">📶 Hotspot</b><div id="hsUsers"></div></div></section>
+ <section class="screen" id="scr-report"><div class="panel"><b style="font-size:18px">📊 Data Report</b><div class="small">Session total — live বাড়ে</div><div id="report"></div></div>
+  <div class="panel"><b style="font-size:18px">🔔 Alerts / Log</b><div id="alerts" style="font-size:13px;line-height:1.75;margin-top:8px"></div></div></section>
+ <section class="screen" id="scr-more">
+  <div class="panel"><b style="font-size:18px">🖥️ Router অবস্থা</b><div id="routerHealth" style="line-height:1.95;margin-top:8px"></div></div>
+  <div class="panel"><b style="font-size:18px">🛡️ Bot / Backup</b>
+   <div class="act"><button class="btn2" onclick="botRestart('hs')">🔄 Hotspot bot restart</button><button class="btn2" onclick="botRestart('ppp')">🔄 PPPoE bot restart</button></div>
+   <div class="act"><button class="btn2" onclick="doBackup()">🗄 Backup এখন নাও</button><button class="btn2" onclick="checkUpdate(true)">⬆️ Update check</button></div>
+   <div class="act"><button class="btn2" onclick="logout()">Logout</button></div>
+   <div class="small" style="margin-top:10px">MikroTik Control v2.1 · Developer: Mujahid</div></div>
+ </section>
+</div></div>
+<div class="toast" id="toast"></div>
+<div id="updBox" style="display:none;position:fixed;left:14px;right:14px;bottom:86px;z-index:60;background:linear-gradient(135deg,#1e293b,#0f172a);border:1px solid #38bdf8;border-radius:20px;padding:16px;box-shadow:0 18px 44px rgba(0,0,0,.5)">
+ <b id="updTitle" style="font-size:16px">⬆️ নতুন update আছে</b>
+ <div id="updNotes" class="small" style="margin:6px 0"></div>
+ <div style="height:9px;background:#1e293b;border-radius:99px;overflow:hidden"><div id="updBar" style="height:9px;width:0;background:linear-gradient(90deg,#38bdf8,#4ade80);border-radius:99px;transition:width .3s"></div></div>
+ <div id="updPct" class="small" style="margin-top:5px"></div>
+ <div class="act"><button class="btn2" id="updBtn" onclick="startUpdate()">⬆️ এখনই Update করো</button>
+ <button class="btn2" onclick="document.getElementById('updBox').style.display='none'">পরে</button></div></div>
+<nav class="nav" id="nav" style="display:none">
+ <button class="on" onclick="go('home',this)">🏠<br>Home</button><button onclick="go('users',this)">👥<br>Users</button>
+ <button onclick="go('hotspot',this)">📶<br>Hotspot</button><button onclick="go('report',this)">📊<br>Report</button>
+ <button onclick="go('more',this)">⚙️<br>More</button></nav>
+<script>
+const $=id=>document.getElementById(id);
+const COLORS=['#f59e0b','#e879f9','#4ade80','#38bdf8','#facc15','#fb7185','#a78bfa','#2dd4bf'];
+const GRADS=['linear-gradient(135deg,rgba(245,158,11,.28),rgba(239,68,68,.13))','linear-gradient(135deg,rgba(168,85,247,.30),rgba(236,72,153,.14))','linear-gradient(135deg,rgba(34,197,94,.27),rgba(20,184,166,.13))','linear-gradient(135deg,rgba(56,189,248,.30),rgba(99,102,241,.15))','linear-gradient(135deg,rgba(250,204,21,.24),rgba(249,115,22,.12))','linear-gradient(135deg,rgba(251,113,133,.27),rgba(168,85,247,.14))'];
+const IMGS={tp:'ruijie.jpg',liton:'tenda.jpg',somon:'tenda.jpg',abulhosen:'huawei.jpg',hridoy:'mercusys.jpg'};
+const imgFor=n=>IMGS[String(n||'').toLowerCase()]||'router.jpg';
+let S={addr:'10.10.10.1',user:'',pass:'',demo:false,timer:null,pingTimer:null,histSim:[],histIsp:[],data:null,users:[],open:{},acc:{},lastT:0,ping:{sim:null,isp:null},busy:false};
+let CUR='home';function setHTML(id,html){const el=$(id);if(el&&el._h!==html){el._h=html;el.innerHTML=html}}
+function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',4200)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function fmtKBs(kbps){const k=kbps/8;return (k>=100?Math.round(k).toLocaleString():k.toFixed(1))+' KB/s'}
+function fmtBoth(kbps){return fmtKBs(kbps)+' · '+(kbps/1000).toFixed(kbps>=10000?1:2)+' Mbps'}
+function fmtBytes(b){b=+b||0;if(b>1e9)return (b/1e9).toFixed(2)+' GB';if(b>1e6)return (b/1e6).toFixed(1)+' MB';if(b>1e3)return (b/1e3).toFixed(1)+' KB';return Math.round(b)+' B'}
+function parseRate(r){if(!r)return[0,0];const p=String(r).split('/');const f=v=>{v=String(v||'0');const n=parseFloat(v)||0;return /G/i.test(v)?n*1e6:/M/i.test(v)?n*1000:/k/i.test(v)?n:n/1000};return[f(p[0]),f(p[1]||p[0])]}
+function tok(c,k){const m=String(c||'').match(new RegExp(k+'=([^;]+)'));return m?m[1]:''}
+function api(method,path,body){return new Promise((res,rej)=>{
+ if(S.demo)return rej(new Error('demo'));
+ const url='http://'+S.addr+'/rest/'+path,auth='Basic '+btoa(S.user+':'+S.pass);
+ if(window.Bridge&&Bridge.request){const id='cb'+Math.random().toString(36).slice(2);
+  window[id]=(st,txt)=>{delete window[id];if(st>=200&&st<300){try{res(txt?JSON.parse(txt):{})}catch(e){res({})}}else rej(new Error('HTTP '+st+' '+String(txt).slice(0,120)))};
+  Bridge.request(id,method,url,auth,body?JSON.stringify(body):'');}
+ else{fetch(url,{method,headers:{Authorization:auth,'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined})
+  .then(async r=>{const t=await r.text();if(!r.ok)throw new Error('HTTP '+r.status);res(t?JSON.parse(t):{})}).catch(rej)}})}
+
+let PROFILES=[];
+function persistProfiles(){const v=JSON.stringify(PROFILES);
+ if(window.Bridge&&Bridge.saveSecret)Bridge.saveSecret('profiles',v);
+ else localStorage.setItem('mc-profiles',v)}
+function loadProfiles(){const done=v=>{try{PROFILES=JSON.parse(v||'[]')}catch(e){PROFILES=[]}renderProfiles()};
+ if(window.Bridge&&Bridge.loadSecret){window._profCb=done;Bridge.loadSecret('profiles','_profCb')}
+ else done(localStorage.getItem('mc-profiles')||'[]')}
+function saveProfile(){const i=PROFILES.findIndex(p=>p.addr===S.addr&&p.user===S.user);
+ const rec={name:S.addr,user:S.user,addr:S.addr,pass:S.pass};
+ if(i>=0)PROFILES[i]=rec;else PROFILES.push(rec);persistProfiles();renderProfiles()}
+function renderProfiles(){const box=$('profiles');if(!box)return;
+ $('profilesPanel').style.display=PROFILES.length?'block':'none';
+ box.innerHTML=PROFILES.map((p,i)=>`<div class="row" style="background:linear-gradient(135deg,rgba(56,189,248,.20),rgba(168,85,247,.12));border-color:rgba(125,211,252,.4)">
+  <div style="font-size:26px">📡</div><div style="flex:1" onclick="connectProfile(${i})"><b>${esc(p.addr)}</b>
+  <div class="small">${esc(p.user)} · tap করলেই connect</div></div>
+  <button class="btn2" style="padding:8px 11px" onclick="delProfile(${i})">🗑</button></div>`).join('')}
+function connectProfile(i){const p=PROFILES[i];if(!p)return;
+ $('addr').value=p.addr;$('user').value=p.user;$('pass').value=p.pass;doLogin()}
+function delProfile(i){if(!confirm('এই saved router মুছে ফেলবে?'))return;
+ PROFILES.splice(i,1);persistProfiles();renderProfiles()}
+async function doLogin(){S.addr=$('addr').value.trim()||'10.10.10.1';S.user=$('user').value.trim();S.pass=$('pass').value;S.demo=false;
+ $('loginErr').textContent='Connect হচ্ছে…';
+ try{await api('GET','system/resource');saveProfile();enter()}
+ catch(e){$('loginErr').textContent='ঢোকা গেল না: '+e.message+' — PPPoE WiFi-তে আছো তো? Address 10.10.10.1 ঠিক আছে তো?'}}
+function demo(){S.demo=true;enter()}
+function enter(){$('login').style.display='none';$('app').style.display='block';$('nav').style.display='flex';
+ $('demoBanner').style.display=S.demo?'block':'none';refresh();clearInterval(S.timer);S.timer=setInterval(refresh,2500);
+ clearInterval(S.pingTimer);pingLines();S.pingTimer=setInterval(pingLines,20000);checkUpdate(false)}
+function logout(){clearInterval(S.timer);clearInterval(S.pingTimer);S.pass='';location.reload()}
+function go(n,btn){CUR=n;document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));$('scr-'+n).classList.add('on');
+ document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('on'));btn.classList.add('on');window.scrollTo(0,0);if(n==='home')drawWave()}
+async function pingOne(iface){try{const r=await api('POST','tool/ping',{address:'8.8.8.8',count:'2',interface:iface});
+ const arr=Array.isArray(r)?r:[];const ok=arr.filter(x=>x.time);if(!ok.length)return null;
+ const ms=ok.map(x=>parseFloat(x.time)).filter(x=>!isNaN(x));return ms.length?Math.round(Math.min(...ms)):null}catch(e){return null}}
+async function pingLines(){if(S.demo){S.ping={sim:35,isp:5};return}
+ const[a,b]=await Promise.all([pingOne('ether2'),pingOne('ether1')]);S.ping={sim:a,isp:b}}
+const DEMO={resource:{'cpu-load':'28','free-memory':'76693504','total-memory':'268435456','uptime':'2d14h','version':'7.23.7','board-name':'hEX S','free-hdd-space':'3727360'},
+ health:[{name:'temperature',value:'42'}],
+ secrets:[['tp','SIM-8750KB-s',';ispK=10000/10000;simK=70000/70000;wan=sim;pexp=2027-01-19 10:46:19'],['Hridoy','SIM-2000KB-s','isp=4/4;sim=16/16;wan=sim;pexp=2026-12-30 23:59:00'],['abulhosen','SIM-1250KB-s',';isp=5/5;sim=10/10;wan=sim'],['somon','ISP-2000KB-s',';ispK=16000/16000;simK=40000/40000;wan=isp;pexp=2027-01-05 23:59:00'],['liton','SIM-125KB-s',';isp=1/1;sim=1/1;wan=sim']].map((a,i)=>({'.id':'*'+i,name:a[0],profile:a[1],comment:a[2],disabled:'false'})),
+ active:[['tp','10.10.10.254','1h12m'],['Hridoy','10.10.10.253','48m'],['abulhosen','10.10.10.250','35m'],['somon','10.10.10.252','2h5m'],['liton','10.10.10.251','1h2m']].map(a=>({name:a[0],address:a[1],uptime:a[2]})),
+ queues:[['tp','70M/70M','6.4M/25.6M','48000000/612000000'],['Hridoy','16M/16M','1.2M/5.6M','21000000/284000000'],['abulhosen','10M/10M','900k/3.6M','12000000/141000000'],['somon','16M/16M','1.1M/3.84M','66000000/903000000'],['liton','1M/1M','120k/720k','8000000/96000000']].map(a=>({name:'ow-live-'+a[0],'max-limit':a[1],rate:a[2],bytes:a[3]})),
+ lists:[['tp','🟠 SIM POE2'],['Hridoy','🟠 SIM POE2'],['abulhosen','🟠 SIM POE2'],['liton','🟠 SIM POE2'],['somon','🔵 ISP POE1']].map(a=>({list:a[1],comment:a[0]+' '+a[1]})),
+ hsUsers:[{name:'Hamza',profile:'HS-125KB-s',comment:'owbot;exp=2027-01-15 22:55:40;speed=1/1',disabled:'false'},{name:'Zichan',profile:'HS-125KB-s',comment:'owbot;speed=1/1',disabled:'false'}],
+ hsActive:[{user:'Hamza',address:'10.10.9.55',uptime:'22m','bytes-out':'45000000','bytes-in':'3000000'}],
+ log:[{time:'22:41:02',topics:'system,info',message:'user mojahid logged in'},{time:'22:38:10',topics:'ppp,info',message:'somon connected'}]};
+async function load(){if(S.demo){const d=JSON.parse(JSON.stringify(DEMO));
+ d.queues.forEach((q,i)=>{const r=parseRate(q.rate);const f=0.75+Math.random()*0.6;
+  q.rate=Math.round(r[0]*f/1000)+'k/'+Math.round(r[1]*f/1000)+'k'});return d}
+ const [resource,health,secrets,active,queues,lists,hsUsers,hsActive,log]=await Promise.all([
+  api('GET','system/resource'),api('GET','system/health').catch(()=>[]),api('GET','ppp/secret'),api('GET','ppp/active'),
+  api('GET','queue/simple'),api('GET','ip/firewall/address-list'),api('GET','ip/hotspot/user').catch(()=>[]),
+  api('GET','ip/hotspot/active').catch(()=>[]),api('GET','log').catch(()=>[])]);
+ return{resource,health,secrets,active,queues,lists,hsUsers,hsActive,log}}
+function userModel(d){const now=Date.now(),dt=S.lastT?Math.min(10,(now-S.lastT)/1000):0;S.lastT=now;
+ return d.secrets.filter(s=>s.name&&s.name!=='000').map((s,i)=>{
+ const act=d.active.find(a=>a.name===s.name),q=d.queues.find(x=>x.name==='ow-live-'+s.name);
+ const li=d.lists.find(x=>(x.comment||'').startsWith(s.name+' ')&&/POE/.test(x.list||''));
+ const line=li?(li.list.includes('SIM')?'SIM':'ISP'):(tok(s.comment,'wan')==='isp'?'ISP':'SIM');
+ const rate=q?parseRate(q.rate):[0,0],cap=q?parseRate(q['max-limit']):[0,0];
+ const qb=q?String(q.bytes||'0/0').split('/').map(Number):[0,0];
+ let sessUp=act?(+act['bytes-in']||0):0,sessDown=act?(+act['bytes-out']||0):0;
+ if(act&&!sessDown&&!sessUp){sessUp=qb[0]||0;sessDown=qb[1]||0}
+ if(act&&dt>0){const a=S.acc[s.name]||(S.acc[s.name]={up:0,down:0,key:''});
+  const key=act.uptime+'|'+sessDown;if(a.key&&sessDown>=a.baseDown){a.down=Math.max(a.down,sessDown-a.baseDown);a.up=Math.max(a.up,sessUp-a.baseUp)}
+  else{a.baseDown=sessDown;a.baseUp=sessUp} a.key=key;
+  sessDown=Math.max(sessDown,a.baseDown+a.down);sessUp=Math.max(sessUp,a.baseUp+a.up)}
+ return{id:s['.id'],name:s.name,profile:s.profile,comment:s.comment||'',disabled:s.disabled==='true',act,line,
+  up:rate[0],down:rate[1],capUp:cap[0],capDown:cap[1],color:COLORS[i%COLORS.length],grad:GRADS[i%GRADS.length],
+  sessDown,sessUp,exp:tok(s.comment,'pexp'),pref:tok(s.comment,'wan')}})}
+function daysLeft(exp){if(!exp)return null;const t=new Date(exp.replace(' ','T'));if(isNaN(t))return null;
+ return Math.ceil((t-Date.now())/86400000)}
+function userRow(u,scope){const pct=u.capDown?Math.min(100,u.down/u.capDown*100):0,pctUp=u.capUp?Math.min(100,u.up/u.capUp*100):0;
+ const key=scope+':'+u.name,open=S.open[key]?' open':'',dl=daysLeft(u.exp);
+ return `<div><div class="row" style="background:${u.grad};border-color:${u.color}55" onclick="toggleDetail('${key}')">
+ <div class="ring" style="background:conic-gradient(${u.color},#ec4899,#38bdf8,${u.color});box-shadow:0 0 18px ${u.color}44"><img src="${imgFor(u.name)}"><span class="led" style="background:${u.act?u.color:'#64748b'};box-shadow:0 0 12px ${u.color}"></span></div>
+ <div style="flex:1;min-width:0"><b>${esc(u.name)}</b> ${u.disabled?'<span class="pill" style="background:#450a0a;color:#fca5a5">BLOCKED</span>':''}
+ <div class="small" style="color:#e2e8f0">${u.line==='SIM'?'🟠 SIM POE2':'🔵 ISP POE1'}${u.act?' · session '+esc(u.act.uptime):' · offline'} · মোট ${fmtBytes(u.sessDown+u.sessUp)}</div>
+ <div class="bar"><i style="width:${pct}%;background:linear-gradient(90deg,${u.color},#ec4899)"></i></div>
+ <div class="bar"><i style="width:${pctUp}%;background:linear-gradient(90deg,#38bdf8,#a78bfa)"></i></div></div>
+ <div style="text-align:right"><b>⬇ ${fmtKBs(u.down)}</b><div class="small">${(u.down/1000).toFixed(2)} Mbps</div><div class="small">⬆ ${fmtKBs(u.up)}</div></div></div>
+ <div class="detail${open}" id="det-${key.replace(/[^a-zA-Z0-9]/g,'_')}"><b style="color:${u.color}">${esc(u.name)} detail</b><br>
+ Line: <b>${u.line==='SIM'?'🟠 SIM POE2':'🔵 ISP POE1'}</b> · পছন্দের line: ${u.pref?u.pref.toUpperCase():'--'}<br>
+ Speed cap: ⬇ ${fmtBoth(u.capDown)} · ⬆ ${fmtBoth(u.capUp)}<br>
+ এখন চলছে: ⬇ ${fmtBoth(u.down)} · ⬆ ${fmtBoth(u.up)}<br>
+ Session: ${u.act?esc(u.act.uptime):'offline'} · session total ⬇ ${fmtBytes(u.sessDown)} ⬆ ${fmtBytes(u.sessUp)}<br>
+ Profile: ${esc(u.profile)}${u.exp?'<br>মেয়াদ শেষ: '+esc(u.exp)+(dl!=null?' ('+(dl<0?'শেষ হয়ে গেছে':dl+' দিন বাকি')+')':''):''}
+ <div class="act"><button class="btn2" onclick="shiftLine('${esc(u.name)}','sim')">🟠 SIM-এ দাও</button>
+ <button class="btn2" onclick="shiftLine('${esc(u.name)}','isp')">🔵 ISP-তে দাও</button></div>
+ <div class="act"><button class="btn2" onclick="editSpeed('${esc(u.name)}')">🚀 Speed বদলাও</button>
+ <button class="btn2" onclick="renewUser('${esc(u.name)}')">🔄 Renew</button>
+ <button class="btn2" onclick="blockUser('${esc(u.name)}',${u.disabled?'false':'true'})">${u.disabled?'✅ Unblock':'⛔ Block'}</button></div>
+ </div></div>`}
+function toggleDetail(key){S.open[key]=!S.open[key];
+ const el=$('det-'+key.replace(/[^a-zA-Z0-9]/g,'_'));if(el)el.classList.toggle('open',!!S.open[key])}
+function smoothPath(ctx,pts){ctx.moveTo(pts[0][0],pts[0][1]);
+ for(let i=0;i<pts.length-1;i++){const p0=pts[Math.max(0,i-1)],p1=pts[i],p2=pts[i+1],p3=pts[Math.min(pts.length-1,i+2)];
+  ctx.bezierCurveTo(p1[0]+(p2[0]-p0[0])/6,p1[1]+(p2[1]-p0[1])/6,p2[0]-(p3[0]-p1[0])/6,p2[1]-(p3[1]-p1[1])/6,p2[0],p2[1])}}
+function drawWave(){const c=$('wave');if(!c||!c.clientWidth)return;
+ const dpr=Math.min(window.devicePixelRatio||1,1.5),W=c.clientWidth,H=104;
+ c.width=W*dpr;c.height=H*dpr;const ctx=c.getContext('2d');ctx.scale(dpr,dpr);ctx.clearRect(0,0,W,H);
+ const sim=S.histSim.length?S.histSim:[0,0],isp=S.histIsp.length?S.histIsp:[0,0];
+ const max=Math.max(...sim,...isp,100)*1.18,pad=8,base=H-10,top=12;
+ const pts=h=>h.map((v,i)=>[pad+i/Math.max(h.length-1,1)*(W-pad*2),base-(v/max)*(base-top)]);
+ ctx.strokeStyle='rgba(148,184,255,.10)';ctx.lineWidth=1;
+ [0.25,0.5,0.75].forEach(f=>{const y=top+(base-top)*f;ctx.beginPath();ctx.moveTo(pad,y);ctx.lineTo(W-pad,y);ctx.stroke()});
+ const wave=(h,c1,c2,glow)=>{const p=pts(h);
+  const g=ctx.createLinearGradient(0,top,0,base);g.addColorStop(0,c1);g.addColorStop(1,c2);
+  ctx.beginPath();smoothPath(ctx,p);ctx.lineTo(p[p.length-1][0],base);ctx.lineTo(p[0][0],base);ctx.closePath();
+  ctx.fillStyle=g;ctx.fill();
+  ctx.beginPath();smoothPath(ctx,p);ctx.strokeStyle=glow;ctx.lineWidth=2.6;ctx.lineJoin='round';ctx.lineCap='round';
+  ctx.shadowColor=glow;ctx.shadowBlur=9;ctx.stroke();ctx.shadowBlur=0;
+  let pi=0;h.forEach((v,i)=>{if(v>h[pi])pi=i});
+  if(h[pi]>0){ctx.beginPath();ctx.arc(p[pi][0],p[pi][1],3.6,0,7);ctx.fillStyle='#fff';ctx.fill();
+   ctx.beginPath();ctx.arc(p[pi][0],p[pi][1],6.4,0,7);ctx.strokeStyle=glow;ctx.lineWidth=1.6;ctx.stroke()}
+  const last=p[p.length-1];ctx.beginPath();ctx.arc(last[0],last[1],3.4,0,7);ctx.fillStyle=glow;ctx.fill()};
+ wave(isp,'rgba(56,189,248,.42)','rgba(56,189,248,.02)','#38bdf8');
+ wave(sim,'rgba(245,158,11,.48)','rgba(245,158,11,.02)','#fbbf24')}
+window.addEventListener('resize',drawWave);
+async function refresh(){if(S.busy||document.hidden)return;S.busy=true;try{const d=await load();S.data=d;const users=userModel(d);S.users=users;
+ const sim=users.filter(u=>u.line==='SIM'&&u.act),isp=users.filter(u=>u.line==='ISP'&&u.act);
+ const sDown=sim.reduce((a,u)=>a+u.down,0),iDown=isp.reduce((a,u)=>a+u.down,0);
+ S.histSim.push(sDown);S.histIsp.push(iDown);if(S.histSim.length>28){S.histSim.shift();S.histIsp.shift()}
+ if(CUR==='home')drawWave();
+ $('totSpeed').textContent=fmtBoth(sDown+iDown);
+ $('simSpeed').textContent=fmtKBs(sDown);$('ispSpeed').textContent=fmtKBs(iDown);
+ const pingTxt=v=>v==null?'ping --':'ping '+v+' ms';
+ setHTML('simMeta',(sDown/1000).toFixed(2)+' Mbps · '+sim.length+' users<br>'+pingTxt(S.ping.sim)+' · '+(S.ping.sim==null?'line check হচ্ছে':'line ঠিক আছে'));
+ setHTML('ispMeta',(iDown/1000).toFixed(2)+' Mbps · '+isp.length+' users<br>'+pingTxt(S.ping.isp)+' · '+(S.ping.isp==null?'line check হচ্ছে':'line ঠিক আছে'));
+ setHTML('simDetail',(sim.map(u=>esc(u.name)+' · '+fmtKBs(u.down)).join('<br>')||'কেউ নেই'));
+ setHTML('ispDetail',(isp.map(u=>esc(u.name)+' · '+fmtKBs(u.down)).join('<br>')||'কেউ নেই'));
+ $('onlineCount').textContent=users.filter(u=>u.act).length+' ONLINE';
+ setHTML('users',users.filter(u=>u.act).map(u=>userRow(u,'home')).join('')||'<div class="small" style="padding:10px">কেউ online নেই</div>');
+ setHTML('allUsers',users.map(u=>userRow(u,'all')).join(''));
+ setHTML('expiryList',users.map(u=>{const dl=daysLeft(u.exp);
+  return `<div class="row" style="background:${u.grad};cursor:default"><div class="ring" style="background:${u.color}"><img src="${imgFor(u.name)}"></div>
+  <div style="flex:1"><b>${esc(u.name)}</b><div class="small" style="color:#e2e8f0">${u.exp?'মেয়াদ শেষ '+esc(u.exp):'মেয়াদ set নেই — unlimited'}</div></div>
+  <b style="color:${dl==null?'#93a4c4':dl<0?'#fca5a5':dl<=3?'#fbbf24':'#4ade80'}">${dl==null?'--':dl<0?'শেষ':dl+' দিন'}</b></div>`}).join(''));
+ const r=d.resource,temp=(d.health||[]).find(h=>h.name==='temperature');
+ const ramUsed=(+r['total-memory']-+r['free-memory'])/1048576;
+ setHTML('health',[['CPU',r['cpu-load']+'%',r['cpu-load'],'#4ade80'],['Memory',Math.round(ramUsed)+' MB',ramUsed/(+r['total-memory']/1048576)*100,'#38bdf8'],['Temp',(temp?temp.value:'--')+'°C',temp?temp.value:0,'#fbbf24']]
+  .map(m=>`<div class="metric"><div class="small" style="font-weight:800">${m[0]}</div><b style="font-size:19px">${m[1]}</b><div class="bar"><i style="width:${Math.min(100,m[2])}%;background:${m[3]}"></i></div></div>`).join(''));
+ setHTML('routerHealth',`Model: <b>${esc(r['board-name']||'hEX S')}</b> · RouterOS ${esc(r.version||'')}<br>CPU: ${r['cpu-load']}% · RAM খালি: ${Math.round(r['free-memory']/1048576)} MB<br>Flash খালি: ${Math.round(r['free-hdd-space']/1024)} KB · Uptime: ${esc(r.uptime||'')}<br>Temperature: ${temp?temp.value+'°C':'--'}<br>SIM ${pingTxt(S.ping.sim)} · ISP ${pingTxt(S.ping.isp)}`);
+ setHTML('hsUsers',(d.hsUsers||[]).filter(u=>u.name&&u.name!=='default-trial'&&u.name!=='ow-renew').map((u,i)=>{
+  const act=(d.hsActive||[]).find(a=>a.user===u.name),exp=tok(u.comment,'exp'),dl=daysLeft(exp);
+  return `<div class="row" style="background:${GRADS[i%GRADS.length]};cursor:default"><div class="ring" style="background:conic-gradient(${COLORS[i%8]},#38bdf8,${COLORS[i%8]})"><img src="router.jpg"><span class="led" style="background:${act?'#4ade80':'#64748b'}"></span></div>
+  <div style="flex:1"><b>${esc(u.name)}</b><div class="small" style="color:#e2e8f0">${esc(u.profile)} · ${act?'online '+esc(act.uptime)+' · মোট '+fmtBytes((+act['bytes-out']||0)+(+act['bytes-in']||0)):'offline'}${exp?' · মেয়াদ '+esc(exp)+(dl!=null?' ('+dl+' দিন)':''):''}</div></div>
+  <button class="btn2" style="padding:9px" onclick="hsBlock('${esc(u.name)}',${u.disabled==='true'?'false':'true'})">${u.disabled==='true'?'Unblock':'Block'}</button></div>`}).join('')||'<div class="small">Hotspot user নেই</div>');
+ setHTML('report',users.map(u=>`<div class="row" style="background:${u.grad};cursor:default"><div class="ring" style="background:${u.color}"><img src="${imgFor(u.name)}"></div>
+  <div style="flex:1"><b>${esc(u.name)}</b><div class="small" style="color:#e2e8f0">${u.line==='SIM'?'🟠 SIM':'🔵 ISP'} · session ${u.act?esc(u.act.uptime):'offline'} · ⬇ ${fmtBytes(u.sessDown)} ⬆ ${fmtBytes(u.sessUp)}</div></div>
+  <div style="text-align:right"><b>${fmtBytes(u.sessDown+u.sessUp)}</b><div class="small">session total</div></div></div>`).join(''));
+ setHTML('alerts',(d.log||[]).slice(-12).reverse().map(l=>`<div>🕐 ${esc(l.time||'')} · ${esc(l.message||'')}</div>`).join('')||'Log পাওয়া যায়নি');
+ $('updAt').textContent='update '+new Date().toLocaleTimeString();$('livePill').textContent='● LIVE';
+ $('livePill').style.background='rgba(74,222,128,.14)';$('livePill').style.color='#4ade80';
+}catch(e){$('livePill').textContent='● OFFLINE';$('livePill').style.background='#450a0a';$('livePill').style.color='#fca5a5'}
+finally{S.busy=false}}
+$('simCard').onclick=e=>{if(e.target.closest('.detail'))return;S.open.sim=!S.open.sim;$('simDetail').classList.toggle('open',S.open.sim)};
+$('ispCard').onclick=e=>{if(e.target.closest('.detail'))return;S.open.isp=!S.open.isp;$('ispDetail').classList.toggle('open',S.open.isp)};
+function guard(){if(S.demo){toast('Demo mode — আসল action বন্ধ');return true}return false}
+async function exec(script){try{await api('POST','execute',{script})}catch(e){}}
+function setTok(c,k,v){c=String(c||'');const re=new RegExp(k+'=[^;]*');return re.test(c)?c.replace(re,k+'='+v):(c?c.replace(/;?$/,';'):';')+k+'='+v}
+async function shiftLine(name,wan){if(guard())return;const u=S.users.find(x=>x.name===name);if(!confirm(name+'-কে '+(wan==='sim'?'🟠 SIM POE2':'🔵 ISP POE1')+'-তে দেবে? Disconnect হবে না।'))return;
+ try{await api('PATCH','ppp/secret/'+u.id,{comment:setTok(u.comment,'wan',wan)});
+ await exec(':global oWanData; :set oWanData "ensure"; /system script run owbot-wan');
+ toast('✅ '+name+' shift হচ্ছে — ৩০ সেকেন্ডের মধ্যে live line বদলাবে');setTimeout(refresh,2000)}catch(e){toast('হলো না: '+e.message)}}
+async function editSpeed(name){if(guard())return;const u=S.users.find(x=>x.name===name);
+ const v=prompt(name+'-এর নতুন speed KB/s-এ লেখো (down, বা down/up যেমন 1250/625):',Math.round(u.capDown/8));if(!v)return;
+ const p=v.split('/').map(x=>parseFloat(x));if(!p[0]||p[0]<=0){toast('সংখ্যা ঠিক হয়নি');return}
+ const downK=Math.round(p[0]*8),upK=Math.round((p[1]||p[0])*8),wan=u.line.toLowerCase();
+ let c=setTok(u.comment,wan+'K',upK+'/'+downK);
+ const prof=(wan==='sim'?'SIM-':'ISP-')+(downK/8)+'KB-s';
+ try{await api('PUT','ppp/profile',{name:prof,'rate-limit':upK+'k/'+downK+'k'}).catch(()=>{});
+ await api('PATCH','ppp/secret/'+u.id,{comment:c,profile:prof});
+ await exec(':global oWanData; :set oWanData "respeed-all"; /system script run owbot-wan');
+ toast('✅ '+name+' speed '+fmtBoth(downK)+' বসেছে');setTimeout(refresh,2000)}catch(e){toast('হলো না: '+e.message)}}
+async function blockUser(name,block){if(guard())return;const u=S.users.find(x=>x.name===name);
+ if(!confirm(name+(block?'-কে Block করবে?':'-কে Unblock করবে?')))return;
+ try{await api('PATCH','ppp/secret/'+u.id,{disabled:block?'yes':'no'});
+ if(block&&u.act){const a=S.data.active.find(x=>x.name===name);if(a)await api('DELETE','ppp/active/'+a['.id']).catch(()=>{})}
+ toast(block?'⛔ '+name+' blocked':'✅ '+name+' unblocked');refresh()}catch(e){toast('হলো না: '+e.message)}}
+async function renewUser(name){if(guard())return;const u=S.users.find(x=>x.name===name);
+ const days=prompt(name+' renew কত দিন?',30);if(!days)return;
+ const base=u.exp?new Date(u.exp.replace(' ','T')):new Date();const from=base>new Date()?base:new Date();
+ from.setDate(from.getDate()+parseInt(days));const pad=n=>String(n).padStart(2,'0');
+ const exp=from.getFullYear()+'-'+pad(from.getMonth()+1)+'-'+pad(from.getDate())+' '+pad(from.getHours())+':'+pad(from.getMinutes())+':'+pad(from.getSeconds());
+ try{await api('PATCH','ppp/secret/'+u.id,{comment:setTok(u.comment,'pexp',exp)});
+ toast('✅ '+name+' renew — মেয়াদ '+exp);refresh()}catch(e){toast('হলো না: '+e.message)}}
+async function hsBlock(name,block){if(guard())return;const u=S.data.hsUsers.find(x=>x.name===name);
+ if(!confirm(name+(block?'-কে Block করবে?':'-কে Unblock করবে?')))return;
+ try{await api('PATCH','ip/hotspot/user/'+u['.id'],{disabled:block?'yes':'no'});toast('✅ হয়ে গেছে');refresh()}catch(e){toast('হলো না: '+e.message)}}
+async function botRestart(which){if(guard())return;if(!confirm((which==='hs'?'Hotspot':'PPPoE')+' bot restart করবে? Customer disconnect হবে না।'))return;
+ await exec('/system script run owbot-'+which+'-launch');toast('🔄 Bot restart পাঠানো হয়েছে')}
+async function doBackup(){if(guard())return;try{await api('POST','system/backup/save',{name:'app-backup'});
+ toast('🗄 Backup router-এ নেওয়া হয়েছে (app-backup)')}catch(e){toast('Backup হলো না: '+e.message)}}
+const APP_VERSION='2.1',APP_CODE=3;
+const UPDATE_URL='https://raw.githubusercontent.com/mojahidrobi21-ctrl/mikrotik-control/main/update.json';
+let UPD=null;
+async function checkUpdate(manual){try{
+ const r=await fetch(UPDATE_URL+'?t='+Date.now(),{cache:'no-store'});
+ if(!r.ok)throw 0;const j=await r.json();
+ if((j.versionCode&&j.versionCode>APP_CODE)||(j.version&&j.version!==APP_VERSION)){
+   UPD=j;$('updTitle').textContent='⬆️ নতুন version '+j.version+' আছে';
+   $('updNotes').textContent=j.notes||'';$('updBar').style.width='0';$('updPct').textContent='';
+   $('updBtn').disabled=false;$('updBox').style.display='block';}
+ else if(manual)toast('✅ এইটাই latest version ('+APP_VERSION+')')}
+ catch(e){if(manual)toast('Update check হলো না — internet আছে তো?')}}
+function startUpdate(){if(!UPD||!UPD.apkUrl){toast('Update file পাওয়া যায়নি');return}
+ if(window.Bridge&&Bridge.downloadUpdate){$('updBtn').disabled=true;
+  $('updPct').textContent='Download হচ্ছে… app বন্ধ কোরো না';Bridge.downloadUpdate(UPD.apkUrl)}
+ else{window.open(UPD.apkUrl,'_blank')}}
+window.onUpdateProgress=function(p){if(p>=0){$('updBar').style.width=p+'%';
+ $('updPct').textContent=p>=100?'Download শেষ — Install চাপ দাও':'Download হচ্ছে… '+p+'%'}};
+window.onUpdateError=function(m){$('updBtn').disabled=false;$('updPct').textContent='হলো না: '+m;toast('Update হলো না: '+m)};
+loadProfiles();
+</script></body></html>
