@@ -352,24 +352,24 @@ async function botRestart(which){if(guard())return;if(!confirm((which==='hs'?'Ho
  await exec('/system script run owbot-'+which+'-launch');toast('🔄 Bot restart পাঠানো হয়েছে')}
 async function doBackup(){if(guard())return;try{await api('POST','system/backup/save',{name:'app-backup'});
  toast('🗄 Backup router-এ নেওয়া হয়েছে (app-backup)')}catch(e){toast('Backup হলো না: '+e.message)}}
-const APP_VERSION='2.3',APP_CODE=5;
+const APP_VERSION='2.4';let APP_CODE=6;try{if(window.Bridge&&Bridge.appVersionCode)APP_CODE=Bridge.appVersionCode()}catch(e){}
 const UPDATE_URL='https://raw.githubusercontent.com/mojahidrobi21-ctrl/mikrotik-control/main/update.json';
 let UPD=null;
 async function checkUpdate(manual){try{
  const r=await fetch(UPDATE_URL+'?t='+Date.now(),{cache:'no-store'});
  if(!r.ok)throw 0;const j=await r.json();
- if((j.versionCode&&j.versionCode>APP_CODE)||(j.version&&j.version!==APP_VERSION)){
+ if(j.versionCode&&j.versionCode>APP_CODE){
    UPD=j;$('updTitle').textContent='⬆️ নতুন version '+j.version+' আছে';
    $('updNotes').textContent=j.notes||'';$('updBar').style.width='0';$('updPct').textContent='';
    $('updBtn').disabled=false;$('updBox').style.display='block';}
- else if(manual)toast('✅ এইটাই latest version ('+APP_VERSION+')')}
+ else{$('updBox').style.display='none';UPD=null;localStorage.removeItem('mcPendingUpdate');if(manual)toast('✅ এইটাই latest version ('+APP_VERSION+')')}}
  catch(e){if(manual)toast('Update check হলো না — internet আছে তো?')}}
 function startUpdate(){if(!UPD||!UPD.apkUrl){toast('Update file পাওয়া যায়নি');return}
  if(window.Bridge&&Bridge.downloadUpdate){$('updBtn').disabled=true;
-  $('updPct').textContent='Download হচ্ছে… app বন্ধ কোরো না';Bridge.downloadUpdate(UPD.apkUrl)}
+  $('updPct').textContent='Download হচ্ছে… app বন্ধ কোরো না';localStorage.setItem('mcPendingUpdate',String(UPD.versionCode));Bridge.downloadUpdate(UPD.apkUrl)}
  else{window.open(UPD.apkUrl,'_blank')}}
 window.onUpdateProgress=function(p){if(p>=0){$('updBar').style.width=p+'%';
- $('updPct').textContent=p>=100?'Download শেষ — Install চাপ দাও':'Download হচ্ছে… '+p+'%'}};
+ $('updPct').textContent=p>=100?'Download শেষ — Android Install screen খুলছে, একবার Install চাপ দাও':'Download হচ্ছে… '+p+'%'}};
 window.onUpdateError=function(m){$('updBtn').disabled=false;$('updPct').textContent='হলো না: '+m;toast('Update হলো না: '+m)};
-loadProfiles();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate(false)});window.addEventListener('focus',()=>checkUpdate(false));loadProfiles();
 </script></body></html>

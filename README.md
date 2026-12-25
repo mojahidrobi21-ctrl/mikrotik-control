@@ -1,4 +1,4 @@
-# MikroTik Control v2.0
+# MikroTik Control v2.4
 Android APK + iOS Scriptable. Colorful professional UI, real router image per
 PPPoE user with colored ring/blink, live traffic graph (SIM/ISP), up/down speed
 bars, click user/SIM/ISP detail animation, speed KB/s + Mbps both, session
@@ -10,3 +10,5 @@ github mojahidrobi21-ctrl/mikrotik-control update.json.
 Build: android/build-apk.sh (JDK17+SDK34, no Gradle). Signing key is excluded from GitHub; keep the local android/debug.keystore for updates. See ASSETS.md for binary assets to restore before a source rebuild.
 
 v2.0: smooth filled wave graph (SIM orange / ISP blue, peak dots, no dashed/zigzag), per-user model router images (no model names), detail stays open on refresh, 2.5s refresh, line ping, expiry list, session total from queue bytes fallback.
+
+v2.4: update download auto-opens Android installer once; installed versionCode is read natively, update prompt hides when current, stale/equal APK is rejected. Android still requires one Install confirmation.

@@ -7,11 +7,12 @@ import java.util.concurrent.*;import android.security.keystore.*;import android.
 public class MainActivity extends Activity{
  private WebView web;private final ExecutorService pool=Executors.newFixedThreadPool(8);
  protected void onCreate(Bundle b){super.onCreate(b);web=new WebView(this);
-  WebSettings s=web.getSettings();s.setJavaScriptEnabled(true);s.setDomStorageEnabled(true);
+  WebSettings s=web.getSettings();s.setJavaScriptEnabled(true);s.setDomStorageEnabled(true);s.setCacheMode(WebSettings.LOAD_NO_CACHE);web.clearCache(true);
   web.setWebViewClient(new WebViewClient());web.addJavascriptInterface(new Bridge(),"Bridge");
   setContentView(web);web.loadUrl("file:///android_asset/index.html");}
  public void onBackPressed(){if(web.canGoBack())web.goBack();else super.onBackPressed();}
  public class Bridge{
+  @JavascriptInterface public int appVersionCode(){try{return getPackageManager().getPackageInfo(getPackageName(),0).versionCode;}catch(Exception e){return 6;}}
   @JavascriptInterface public void request(final String cb,final String method,final String url,final String auth,final String body){
    pool.execute(()->{int status=0;String text="";
     try{HttpURLConnection c=(HttpURLConnection)new URL(url).openConnection();
@@ -65,6 +66,8 @@ public class MainActivity extends Activity{
      byte[] data=buf.toByteArray();
      if(url.contains(".b64"))data=Base64.decode(new String(data,StandardCharsets.UTF_8).replaceAll("\\s",""),Base64.NO_WRAP);
      try(FileOutputStream fos=new FileOutputStream(out)){fos.write(data);}
+     android.content.pm.PackageInfo pi=getPackageManager().getPackageArchiveInfo(out.getAbsolutePath(),0);
+     if(pi==null||!getPackageName().equals(pi.packageName)||pi.versionCode<=appVersionCode()){out.delete();throw new Exception("নতুন version নয়, update বন্ধ করা হয়েছে");}
      Uri uri=Uri.parse("content://com.mojahid.mikrotikcontrol.apkprovider/"+out.getName());
      Intent i=new Intent(Intent.ACTION_VIEW);i.setDataAndType(uri,"application/vnd.android.package-archive");
      i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION|Intent.FLAG_ACTIVITY_NEW_TASK);
