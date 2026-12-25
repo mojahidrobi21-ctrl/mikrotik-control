@@ -176,18 +176,18 @@ const DEMO={resource:{'cpu-load':'28','free-memory':'76693504','total-memory':'2
  lists:[['tp','🟠 SIM POE2'],['Hridoy','🟠 SIM POE2'],['abulhosen','🟠 SIM POE2'],['liton','🟠 SIM POE2'],['somon','🔵 ISP POE1']].map(a=>({list:a[1],comment:a[0]+' '+a[1]})),
  hsUsers:[{name:'Hamza',profile:'HS-125KB-s',comment:'owbot;exp=2027-01-15 22:55:40;speed=1/1',disabled:'false'},{name:'Zichan',profile:'HS-125KB-s',comment:'owbot;speed=1/1',disabled:'false'}],
  hsActive:[{user:'Hamza',address:'10.10.9.55',uptime:'22m','bytes-out':'45000000','bytes-in':'3000000'}],
- ifaces:[{name:'ether1','rx-bytes':'22759603617','tx-bytes':'2823240527'},{name:'ether2','rx-bytes':'36489682609','tx-bytes':'3910607340'}],
+ ifaces:[{name:'ether1','rx-bytes':'22759603617','tx-bytes':'2823240527',running:'true',speed:'100Mbps','full-duplex':'true'},{name:'ether2','rx-bytes':'36489682609','tx-bytes':'3910607340',running:'true',speed:'1Gbps','full-duplex':'true'}],
  poeScript:[{name:'owbot-poeacct',comment:'mon=2026-12;start=2026-12-25;p1d=1250000000;p1u=180000000;p2d=2400000000;p2u=310000000;l1r=22759603617;l1t=2823240527;l2r=36489682609;l2t=3910607340'}],
- log:[{time:'22:41:02',topics:'system,info',message:'user mojahid logged in'},{time:'22:38:10',topics:'ppp,info',message:'somon connected'}]};
+ addrs:[{interface:'ether1',address:'192.168.1.22/24'},{interface:'ether2',address:'192.168.0.123/24'}],dhcp:[{interface:'ether1',gateway:'192.168.1.1',status:'bound'},{interface:'ether2',gateway:'192.168.0.1',status:'bound'}],dns:{servers:'8.8.8.8,1.1.1.1'},routes:[],log:[{time:'22:41:02',topics:'system,info',message:'user mojahid logged in'},{time:'22:38:10',topics:'ppp,info',message:'somon connected'}]};
 async function load(){if(S.demo){const d=JSON.parse(JSON.stringify(DEMO));
  d.queues.forEach((q,i)=>{const r=parseRate(q.rate);const f=0.75+Math.random()*0.6;
   q.rate=Math.round(r[0]*f/1000)+'k/'+Math.round(r[1]*f/1000)+'k'});return d}
- const [resource,health,secrets,active,queues,lists,hsUsers,hsActive,log,ifaces,poeScript]=await Promise.all([
+ const [resource,health,secrets,active,queues,lists,hsUsers,hsActive,log,ifaces,poeScript,addrs,dhcp,dns,routes]=await Promise.all([
   api('GET','system/resource'),api('GET','system/health').catch(()=>[]),api('GET','ppp/secret'),api('GET','ppp/active'),
   api('GET','queue/simple'),api('GET','ip/firewall/address-list'),api('GET','ip/hotspot/user').catch(()=>[]),
   api('GET','ip/hotspot/active').catch(()=>[]),api('GET','log').catch(()=>[]),
-  api('GET','interface/ethernet').catch(()=>[]),api('GET','system/script?name=owbot-poeacct').catch(()=>[])]);
- return{resource,health,secrets,active,queues,lists,hsUsers,hsActive,log,ifaces,poeScript}}
+  api('GET','interface/ethernet').catch(()=>[]),api('GET','system/script?name=owbot-poeacct').catch(()=>[]),api('GET','ip/address').catch(()=>[]),api('GET','ip/dhcp-client').catch(()=>[]),api('GET','ip/dns').catch(()=>({})),api('GET','ip/route').catch(()=>[])]);
+ return{resource,health,secrets,active,queues,lists,hsUsers,hsActive,log,ifaces,poeScript,addrs,dhcp,dns,routes}}
 function userModel(d){const now=Date.now(),dt=S.lastT?Math.min(10,(now-S.lastT)/1000):0;S.lastT=now;
  return d.secrets.filter(s=>s.name&&s.name!=='000').map((s,i)=>{
  const act=d.active.find(a=>a.name===s.name),q=d.queues.find(x=>x.name==='ow-live-'+s.name);
@@ -258,9 +258,17 @@ function poeModel(d){const e1=(d.ifaces||[]).find(x=>x.name==='ether1')||{},e2=(
  const delta=(cur,last)=>{cur=+cur||0;last=+last||0;return cur>=last?cur-last:cur};
  const mon=tok(c,'mon'),nowMon=new Date().toISOString().slice(0,7);
  const live=(stored,cur,last)=>mon===nowMon?(+stored||0)+delta(cur,last):0;
- return{mon,start:tok(c,'start'),
+ const det=(iface,e)=>{const a=(d.addrs||[]).find(x=>x.interface===iface&&x.disabled!=='true')||{};
+  const dh=(d.dhcp||[]).find(x=>x.interface===iface)||{};
+  const rt=(d.routes||[]).find(x=>x['dst-address']==='0.0.0.0/0'&&x.active==='true'&&(x['immediate-gw']||'').includes(iface))||{};
+  const gw=dh.gateway||String(rt.gateway||rt['immediate-gw']||'').split('%')[0];
+  return{ip:a.address||'--',gateway:gw||'--',dns:(d.dns&&d.dns.servers)||'--',
+   provider:dh.comment||e.comment||'',status:e.running==='true'?'🟢 Link up':'🔴 Link down',
+   speed:e.speed||e['rate']||'--',duplex:e['full-duplex']==='true'?'Full duplex':e['full-duplex']==='false'?'Half duplex':'--'}};
+ return{mon,start:tok(c,'start'),ispDet:det('ether1',e1),simDet:det('ether2',e2),
   isp:{sessDown:+e1['rx-bytes']||0,sessUp:+e1['tx-bytes']||0,monDown:live(tok(c,'p1d'),e1['rx-bytes'],tok(c,'l1r')),monUp:live(tok(c,'p1u'),e1['tx-bytes'],tok(c,'l1t'))},
   sim:{sessDown:+e2['rx-bytes']||0,sessUp:+e2['tx-bytes']||0,monDown:live(tok(c,'p2d'),e2['rx-bytes'],tok(c,'l2r')),monUp:live(tok(c,'p2u'),e2['tx-bytes'],tok(c,'l2t'))}}}
+function poeDet(x){return 'WAN IP: <b>'+esc(x.ip)+'</b><br>Gateway: '+esc(x.gateway)+' · DNS: '+esc(x.dns)+'<br>'+esc(x.status)+' · Link '+esc(x.speed)+' · '+esc(x.duplex)+(x.provider?'<br>Provider: '+esc(x.provider):'<br>Provider name: -- (router থেকে জানা যায়নি)')+'<br>'}
 function poeLines(x){return 'Session: ⬇ '+fmtBytes(x.sessDown)+' · ⬆ '+fmtBytes(x.sessUp)+' · মোট <b>'+fmtBytes(x.sessDown+x.sessUp)+'</b><br>এই মাস: ⬇ '+fmtBytes(x.monDown)+' · ⬆ '+fmtBytes(x.monUp)+' · মোট <b>'+fmtBytes(x.monDown+x.monUp)+'</b>'}
 async function refresh(){if(S.busy||document.hidden)return;S.busy=true;try{const d=await load();S.data=d;const users=userModel(d);S.users=users;
  const sim=users.filter(u=>u.line==='SIM'&&u.act),isp=users.filter(u=>u.line==='ISP'&&u.act);const poe=poeModel(d);
@@ -272,12 +280,12 @@ async function refresh(){if(S.busy||document.hidden)return;S.busy=true;try{const
  const pingTxt=v=>v==null?'ping --':'ping '+v+' ms';
  setHTML('simMeta',(sDown/1000).toFixed(2)+' Mbps · '+sim.length+' users<br>'+pingTxt(S.ping.sim)+' · '+(S.ping.sim==null?'line check হচ্ছে':'line ঠিক আছে'));
  setHTML('ispMeta',(iDown/1000).toFixed(2)+' Mbps · '+isp.length+' users<br>'+pingTxt(S.ping.isp)+' · '+(S.ping.isp==null?'line check হচ্ছে':'line ঠিক আছে'));
- setHTML('simDetail',poeLines(poe.sim)+'<br>'+(sim.map(u=>esc(u.name)+' · '+fmtKBs(u.down)).join('<br>')||'কেউ নেই'));
- setHTML('ispDetail',poeLines(poe.isp)+'<br>'+(isp.map(u=>esc(u.name)+' · '+fmtKBs(u.down)).join('<br>')||'কেউ নেই'));
- setHTML('poeReport',[['🟠 SIM','POE2',poe.sim,'linear-gradient(150deg,rgba(245,158,11,.34),rgba(239,68,68,.14))','rgba(251,191,36,.5)'],['🔵 ISP','POE1',poe.isp,'linear-gradient(150deg,rgba(56,189,248,.34),rgba(99,102,241,.16))','rgba(125,211,252,.55)']]
+ setHTML('simDetail',poeDet(poe.simDet)+poeLines(poe.sim)+'<br>'+(sim.map(u=>esc(u.name)+' · '+fmtKBs(u.down)).join('<br>')||'কেউ নেই'));
+ setHTML('ispDetail',poeDet(poe.ispDet)+poeLines(poe.isp)+'<br>'+(isp.map(u=>esc(u.name)+' · '+fmtKBs(u.down)).join('<br>')||'কেউ নেই'));
+ setHTML('poeReport',[['🟠 SIM','POE2',poe.sim,'linear-gradient(150deg,rgba(245,158,11,.34),rgba(239,68,68,.14))','rgba(251,191,36,.5)',poe.simDet],['🔵 ISP','POE1',poe.isp,'linear-gradient(150deg,rgba(56,189,248,.34),rgba(99,102,241,.16))','rgba(125,211,252,.55)',poe.ispDet]]
   .map(a=>`<div class="panel" style="margin:0 0 12px;background:${a[3]};border-color:${a[4]}">
    <div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:17px">${a[0]}</b><span class="pill" style="background:rgba(255,255,255,.9);color:#0f172a">${a[1]}</span></div>
-   <div style="line-height:1.9;margin-top:8px"><b>Session</b> (router চালু থেকে ${esc(d.resource.uptime||'')})<br>⬇ Download ${fmtBytes(a[2].sessDown)} · ⬆ Upload ${fmtBytes(a[2].sessUp)}<br>মোট <b style="font-size:18px">${fmtBytes(a[2].sessDown+a[2].sessUp)}</b></div>
+   <div style="line-height:1.9;margin-top:8px">${poeDet(a[5])}</div><div style="line-height:1.9;margin-top:8px"><b>Session</b> (router চালু থেকে ${esc(d.resource.uptime||'')})<br>⬇ Download ${fmtBytes(a[2].sessDown)} · ⬆ Upload ${fmtBytes(a[2].sessUp)}<br>মোট <b style="font-size:18px">${fmtBytes(a[2].sessDown+a[2].sessUp)}</b></div>
    <div style="line-height:1.9;margin-top:8px;border-top:1px solid rgba(255,255,255,.18);padding-top:8px"><b>এই মাস</b>${poe.start?' ('+esc(poe.start)+' থেকে)':''}<br>⬇ Download ${fmtBytes(a[2].monDown)} · ⬆ Upload ${fmtBytes(a[2].monUp)}<br>মোট <b style="font-size:18px">${fmtBytes(a[2].monDown+a[2].monUp)}</b></div></div>`).join(''));
  $('onlineCount').textContent=users.filter(u=>u.act).length+' ONLINE';
  setHTML('users',users.filter(u=>u.act).map(u=>userRow(u,'home')).join('')||'<div class="small" style="padding:10px">কেউ online নেই</div>');
