@@ -1,4 +1,4 @@
-# MikroTik Control v2.4
+# MikroTik Control v2.7
 Android APK + iOS Scriptable. Colorful professional UI, real router image per
 PPPoE user with colored ring/blink, live traffic graph (SIM/ISP), up/down speed
 bars, click user/SIM/ISP detail animation, speed KB/s + Mbps both, session
@@ -16,3 +16,5 @@ v2.4: update download auto-opens Android installer once; installed versionCode i
 v2.5: manual Refresh button; online user line derives from live ow-sim-users membership + active ow-sim route, ignoring stale display lists.
 
 v2.6: in-app confirm/prompt modal fixes WebView actions (line/speed/block/renew/hotspot/bot restart/backup); exact speed profile patch, hotspot active removal, backup verification, real bot-loop restart.
+
+v2.7: light refresh — fast 2.5s speed/line/CPU (5 REST calls), heavy lists/details every 20s, log/DNS/routes every 30s; Refresh and actions force all data instantly.

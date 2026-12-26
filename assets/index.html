@@ -44,7 +44,7 @@ canvas#wave{width:100%;height:104px;display:block;margin-top:6px}
  <div style="text-align:center;padding:30px 0 8px">
  <div class="orbit"><img src="router.jpg" style="width:104px;height:104px;border-radius:50%;object-fit:cover;position:absolute;inset:14px;border:3px solid #ec4899;box-shadow:0 0 40px rgba(236,72,153,.5)"></div>
  <div style="font-size:12px;letter-spacing:.22em;color:#f9a8d4;font-weight:900;margin-top:18px">OPENWRT WI-FI</div>
- <div style="font-size:33px;font-weight:950;letter-spacing:-.03em">MikroTik Control</div><div class="small">v2.6 · password শুধু এই phone-এই থাকবে</div></div>
+ <div style="font-size:33px;font-weight:950;letter-spacing:-.03em">MikroTik Control</div><div class="small">v2.7 · password শুধু এই phone-এই থাকবে</div></div>
  <div class="panel" id="profilesPanel" style="display:none"><b style="font-size:16px">💾 Saved Router</b>
   <div class="small">একবার save — পরেরবার শুধু tap করলেই connect</div><div id="profiles"></div></div>
  <div class="panel"><label>Router Address</label><input id="addr" value="10.10.10.1">
@@ -93,7 +93,7 @@ canvas#wave{width:100%;height:104px;display:block;margin-top:6px}
    <div class="act"><button class="btn2" onclick="botRestart('hs')">🔄 Hotspot bot restart</button><button class="btn2" onclick="botRestart('ppp')">🔄 PPPoE bot restart</button></div>
    <div class="act"><button class="btn2" onclick="doBackup()">🗄 Backup এখন নাও</button><button class="btn2" onclick="checkUpdate(true)">⬆️ Update check</button></div>
    <div class="act"><button class="btn2" onclick="logout()">Logout</button></div>
-   <div class="small" style="margin-top:10px">MikroTik Control v2.6 · Developer: Mujahid</div></div>
+   <div class="small" style="margin-top:10px">MikroTik Control v2.7 · Developer: Mujahid</div></div>
  </section>
 </div></div>
 <div class="toast" id="toast"></div>
@@ -115,7 +115,7 @@ const COLORS=['#f59e0b','#e879f9','#4ade80','#38bdf8','#facc15','#fb7185','#a78b
 const GRADS=['linear-gradient(135deg,rgba(245,158,11,.28),rgba(239,68,68,.13))','linear-gradient(135deg,rgba(168,85,247,.30),rgba(236,72,153,.14))','linear-gradient(135deg,rgba(34,197,94,.27),rgba(20,184,166,.13))','linear-gradient(135deg,rgba(56,189,248,.30),rgba(99,102,241,.15))','linear-gradient(135deg,rgba(250,204,21,.24),rgba(249,115,22,.12))','linear-gradient(135deg,rgba(251,113,133,.27),rgba(168,85,247,.14))'];
 const IMGS={tp:'ruijie.jpg',liton:'tenda.jpg',somon:'tenda.jpg',abulhosen:'huawei.jpg',hridoy:'mercusys.jpg'};
 const imgFor=n=>IMGS[String(n||'').toLowerCase()]||'router.jpg';
-let S={addr:'10.10.10.1',user:'',pass:'',demo:false,timer:null,pingTimer:null,histSim:[],histIsp:[],data:null,users:[],open:{},acc:{},lastT:0,ping:{sim:null,isp:null},busy:false};
+let S={addr:'10.10.10.1',user:'',pass:'',demo:false,timer:null,pingTimer:null,histSim:[],histIsp:[],data:null,users:[],open:{},acc:{},lastT:0,ping:{sim:null,isp:null},busy:false,cache:{},heavyAt:0,slowAt:0,refreshPromise:null};
 let CUR='home';function setHTML(id,html){const el=$(id);if(el&&el._h!==html){el._h=html;el.innerHTML=html}}
 let modalResolve=null;function showModal(text,input,def){return new Promise(res=>{modalResolve=res;$('modalText').textContent=text;const i=$('modalInput');i.style.display=input?'block':'none';i.value=def||'';$('modal').style.display='flex';if(input)setTimeout(()=>{i.focus();i.select()},50)})}
 function closeModal(v){$('modal').style.display='none';if(modalResolve)modalResolve(v);modalResolve=null}
@@ -164,7 +164,7 @@ async function doLogin(){S.addr=$('addr').value.trim()||'10.10.10.1';S.user=$('u
  catch(e){$('loginErr').textContent='ঢোকা গেল না: '+e.message+' — PPPoE WiFi-তে আছো তো? Address 10.10.10.1 ঠিক আছে তো?'}}
 function demo(){S.demo=true;enter()}
 function enter(){$('login').style.display='none';$('app').style.display='block';$('nav').style.display='flex';
- $('demoBanner').style.display=S.demo?'block':'none';refresh();clearInterval(S.timer);S.timer=setInterval(refresh,2500);
+ $('demoBanner').style.display=S.demo?'block':'none';refresh(true);clearInterval(S.timer);S.timer=setInterval(refresh,2500);
  clearInterval(S.pingTimer);pingLines();S.pingTimer=setInterval(pingLines,20000);checkUpdate(false)}
 function logout(){clearInterval(S.timer);clearInterval(S.pingTimer);S.pass='';location.reload()}
 function go(n,btn){CUR=n;document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));$('scr-'+n).classList.add('on');
@@ -185,19 +185,27 @@ const DEMO={resource:{'cpu-load':'28','free-memory':'76693504','total-memory':'2
  ifaces:[{name:'ether1','rx-bytes':'22759603617','tx-bytes':'2823240527',running:'true',speed:'100Mbps','full-duplex':'true'},{name:'ether2','rx-bytes':'36489682609','tx-bytes':'3910607340',running:'true',speed:'1Gbps','full-duplex':'true'}],
  poeScript:[{name:'owbot-poeacct',comment:'mon=2026-12;start=2026-12-25;p1d=1250000000;p1u=180000000;p2d=2400000000;p2u=310000000;l1r=22759603617;l1t=2823240527;l2r=36489682609;l2t=3910607340'}],
  addrs:[{interface:'ether1',address:'192.168.1.22/24'},{interface:'ether2',address:'192.168.0.123/24'}],dhcp:[{interface:'ether1',gateway:'192.168.1.1',status:'bound'},{interface:'ether2',gateway:'192.168.0.1',status:'bound'}],dns:{servers:'8.8.8.8,1.1.1.1'},routes:[{'dst-address':'0.0.0.0/0','routing-table':'ow-sim',gateway:'192.168.0.1',active:'true'}],log:[{time:'22:41:02',topics:'system,info',message:'user mojahid logged in'},{time:'22:38:10',topics:'ppp,info',message:'somon connected'}]};
-async function load(){if(S.demo){const d=JSON.parse(JSON.stringify(DEMO));
+async function cachedGet(key,path,fallback){try{const v=await api('GET',path);S.cache[key]=v;return v}catch(e){if(S.cache[key]!==undefined)return S.cache[key];if(fallback!==undefined)return fallback;throw e}}
+async function load(force){if(S.demo){const d=JSON.parse(JSON.stringify(DEMO));
  d.queues.forEach((q,i)=>{const r=parseRate(q.rate);const f=0.75+Math.random()*0.6;
   q.rate=Math.round(r[0]*f/1000)+'k/'+Math.round(r[1]*f/1000)+'k'});return d}
- const [resource,health,secrets,active,queues,profiles,lists,hsUsers,hsActive,log,ifaces,poeScript,addrs,dhcp,dns,routes]=await Promise.all([
-  api('GET','system/resource'),api('GET','system/health').catch(()=>[]),api('GET','ppp/secret'),api('GET','ppp/active'),
-  api('GET','queue/simple'),api('GET','ppp/profile').catch(()=>[]),api('GET','ip/firewall/address-list'),api('GET','ip/hotspot/user').catch(()=>[]),
-  api('GET','ip/hotspot/active').catch(()=>[]),api('GET','log').catch(()=>[]),
-  api('GET','interface/ethernet').catch(()=>[]),api('GET','system/script?name=owbot-poeacct').catch(()=>[]),api('GET','ip/address').catch(()=>[]),api('GET','ip/dhcp-client').catch(()=>[]),api('GET','ip/dns').catch(()=>({})),api('GET','ip/route').catch(()=>[])]);
- return{resource,health,secrets,active,queues,profiles,lists,hsUsers,hsActive,log,ifaces,poeScript,addrs,dhcp,dns,routes}}
+ const now=Date.now(),needHeavy=force||!S.cache.secrets||now-S.heavyAt>=20000,needSlow=force||!S.cache.log||now-S.slowAt>=30000;
+ const jobs=[
+  cachedGet('resource','system/resource'),cachedGet('active','ppp/active'),cachedGet('queues','queue/simple'),
+  cachedGet('lists','ip/firewall/address-list?list=ow-sim-users',[]),
+  cachedGet('simRoutes','ip/route?routing-table=ow-sim&dst-address=0.0.0.0/0',[])];
+ if(needHeavy){S.heavyAt=now;jobs.push(
+  cachedGet('health','system/health',[]),cachedGet('secrets','ppp/secret'),cachedGet('profiles','ppp/profile',[]),
+  cachedGet('hsUsers','ip/hotspot/user',[]),cachedGet('hsActive','ip/hotspot/active',[]),
+  cachedGet('ifaces','interface/ethernet',[]),cachedGet('poeScript','system/script?name=owbot-poeacct',[]),
+  cachedGet('addrs','ip/address',[]),cachedGet('dhcp','ip/dhcp-client',[]))}
+ if(needSlow){S.slowAt=now;jobs.push(
+  cachedGet('log','log',[]),cachedGet('dns','ip/dns',{}),cachedGet('routes','ip/route',[]))}
+ await Promise.all(jobs);return Object.assign({},S.cache)}
 function userModel(d){const now=Date.now(),dt=S.lastT?Math.min(10,(now-S.lastT)/1000):0;S.lastT=now;
  return d.secrets.filter(s=>s.name&&s.name!=='000').map((s,i)=>{
  const act=d.active.find(a=>a.name===s.name),q=d.queues.find(x=>x.name==='ow-live-'+s.name);
- const simRoute=(d.routes||[]).some(r=>r['routing-table']==='ow-sim'&&r['dst-address']==='0.0.0.0/0'&&r.active!=='false'&&r.disabled!=='true');
+ const simRoute=(d.simRoutes||d.routes||[]).some(r=>r['routing-table']==='ow-sim'&&r['dst-address']==='0.0.0.0/0'&&r.active!=='false'&&r.disabled!=='true');
  const simMember=!!act&&(d.lists||[]).some(x=>x.list==='ow-sim-users'&&x.disabled!=='true'&&(x.address===act.address||x.comment==='ow-live-'+s.name));
  const line=act?(simMember&&simRoute?'SIM':'ISP'):(tok(s.comment,'wan')==='isp'?'ISP':'SIM');
  const rate=q?parseRate(q.rate):[0,0],cap=q?parseRate(q['max-limit']):[0,0];
@@ -278,7 +286,7 @@ function poeModel(d){const e1=(d.ifaces||[]).find(x=>x.name==='ether1')||{},e2=(
 function poeDet(x){return 'WAN IP: <b>'+esc(x.ip)+'</b><br>Gateway: '+esc(x.gateway)+' · DNS: '+esc(x.dns)+'<br>'+esc(x.status)+' · Link '+esc(x.speed)+' · '+esc(x.duplex)+(x.provider?'<br>Provider: '+esc(x.provider):'<br>Provider name: -- (router থেকে জানা যায়নি)')+'<br>'}
 function poeLines(x){return 'Session: ⬇ '+fmtBytes(x.sessDown)+' · ⬆ '+fmtBytes(x.sessUp)+' · মোট <b>'+fmtBytes(x.sessDown+x.sessUp)+'</b><br>এই মাস: ⬇ '+fmtBytes(x.monDown)+' · ⬆ '+fmtBytes(x.monUp)+' · মোট <b>'+fmtBytes(x.monDown+x.monUp)+'</b>'}
 async function manualRefresh(){const b=$('refreshBtn');if(b){b.disabled=true;b.textContent='⏳ Refresh হচ্ছে…'}try{await pingLines();const ok=await refresh(true);toast(ok?'✅ Refresh হয়ে গেছে — live line নতুন করে দেখানো হয়েছে':'⚠️ Refresh হলো না — connection দেখো')}finally{if(b){b.disabled=false;b.textContent='🔄 Refresh'}}}
-async function refresh(force){if((S.busy&&!force)||document.hidden)return false;S.busy=true;try{const d=await load();S.data=d;const users=userModel(d);S.users=users;
+async function refresh(force){if(document.hidden&&!force)return false;if(S.busy){if(!force)return false;await S.refreshPromise;return refresh(true)}S.busy=true;S.refreshPromise=(async()=>{try{const d=await load(force);S.data=d;const users=userModel(d);S.users=users;
  const sim=users.filter(u=>u.line==='SIM'&&u.act),isp=users.filter(u=>u.line==='ISP'&&u.act);const poe=poeModel(d);
  const sDown=sim.reduce((a,u)=>a+u.down,0),iDown=isp.reduce((a,u)=>a+u.down,0);
  S.histSim.push(sDown);S.histIsp.push(iDown);if(S.histSim.length>28){S.histSim.shift();S.histIsp.shift()}
@@ -319,7 +327,7 @@ async function refresh(force){if((S.busy&&!force)||document.hidden)return false;
  $('updAt').textContent='update '+new Date().toLocaleTimeString();$('livePill').textContent='● LIVE';
  $('livePill').style.background='rgba(74,222,128,.14)';$('livePill').style.color='#4ade80';
 }catch(e){$('livePill').textContent='● OFFLINE';$('livePill').style.background='#450a0a';$('livePill').style.color='#fca5a5'}
-finally{S.busy=false}return $('livePill').textContent.includes('LIVE')}
+finally{S.busy=false}})();await S.refreshPromise;return $('livePill').textContent.includes('LIVE')}
 $('simCard').onclick=e=>{if(e.target.closest('.detail'))return;S.open.sim=!S.open.sim;$('simDetail').classList.toggle('open',S.open.sim)};
 $('ispCard').onclick=e=>{if(e.target.closest('.detail'))return;S.open.isp=!S.open.isp;$('ispDetail').classList.toggle('open',S.open.isp)};
 function guard(){if(S.demo){toast('Demo mode — আসল action বন্ধ');return true}return false}
@@ -334,11 +342,11 @@ async function shiftLine(name,wan){if(guard())return;const u=S.users.find(x=>x.n
  toast('⏳ '+name+' → '+(wan==='sim'?'🟠 SIM POE2':'🔵 ISP POE1')+' instant shift হচ্ছে…');
  try{const t0=performance.now();
  await exec(':global oWanData; :set oWanData "w_p'+(wan==='sim'?'s':'i')+'_'+name.replace(/["\\]/g,'')+'"; /system script run owbot-wan; :do { /system script run owbot-linesess } on-error={}');
- S.busy=false;await refresh();
+ await refresh(true);
  const now=S.users.find(x=>x.name===name);
  if(now&&now.line.toLowerCase()===wan)toast('✅ '+name+' এখন '+(wan==='sim'?'🟠 SIM POE2':'🔵 ISP POE1')+' — instant হয়ে গেছে ('+Math.max(1,Math.round(performance.now()-t0))+' ms)');
  else toast('⚠️ '+name+'-এর line এখনো '+(now?now.line:'?')+' দেখাচ্ছে — আবার চাপ দাও');
- }catch(e){u.line=oldLine;S.busy=false;await refresh();toast('হলো না: '+e.message)}}
+ }catch(e){u.line=oldLine;await refresh(true);toast('হলো না: '+e.message)}}
 async function editSpeed(name){if(guard())return;const u=S.users.find(x=>x.name===name);
  const v=await askPrompt(name+'-এর নতুন speed KB/s-এ লেখো (down, বা down/up যেমন 1250/625):',Math.round(u.capDown/8));if(!v)return;
  const p=v.split('/').map(x=>parseFloat(x));if(!p[0]||p[0]<=0){toast('সংখ্যা ঠিক হয়নি');return}
@@ -367,7 +375,7 @@ async function hsBlock(name,block){if(guard())return;const u=S.data.hsUsers.find
 async function botRestart(which){if(guard())return;if(!await askConfirm((which==='hs'?'Hotspot':'PPPoE')+' bot restart করবে? Customer disconnect হবে না।'))return;
  try{const main='owbot-'+which+'-main',flag=which==='hs'?'oHRunning':'oPRunning';await exec(':foreach j in=[/system script job find script='+main+'] do={/system script job remove $j}; :global '+flag+'; :set '+flag+' false; /system script run owbot-'+which+'-launch');toast('✅ '+(which==='hs'?'Hotspot':'PPPoE')+' bot restart হয়েছে')}catch(e){toast('Bot restart হলো না: '+e.message)}}
 async function doBackup(){if(guard())return;if(!await askConfirm('Router backup এখন নেবে?'))return;try{await api('POST','system/backup/save',{name:'app-backup'});const f=await api('GET','file?name=app-backup.backup');const one=Array.isArray(f)?f[0]:f;toast(one?'🗄 Backup হয়ে গেছে ('+fmtBytes(+one.size||0)+')':'⚠️ Backup file দেখা যাচ্ছে না')}catch(e){toast('Backup হলো না: '+e.message)}}
-const APP_VERSION='2.6';let APP_CODE=8;try{if(window.Bridge&&Bridge.appVersionCode)APP_CODE=Bridge.appVersionCode()}catch(e){}
+const APP_VERSION='2.7';let APP_CODE=9;try{if(window.Bridge&&Bridge.appVersionCode)APP_CODE=Bridge.appVersionCode()}catch(e){}
 const UPDATE_URL='https://raw.githubusercontent.com/mojahidrobi21-ctrl/mikrotik-control/main/update.json';
 let UPD=null;
 async function checkUpdate(manual){try{
