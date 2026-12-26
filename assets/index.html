@@ -49,7 +49,7 @@ canvas#wave{width:100%;height:104px;display:block;margin-top:6px}
  <div style="text-align:center;padding:30px 0 8px">
  <div class="orbit"><div class="logoO">O<small>WI-FI</small></div></div>
  <div style="font-size:12px;letter-spacing:.22em;color:#f9a8d4;font-weight:900;margin-top:18px">OPENWRT WI-FI</div>
- <div style="font-size:33px;font-weight:950;letter-spacing:-.03em">OpenWRT Control</div><div class="small">v2.10 · password শুধু এই phone-এই থাকবে</div></div>
+ <div style="font-size:33px;font-weight:950;letter-spacing:-.03em">OpenWRT Control</div><div class="small">v2.12 · password শুধু এই phone-এই থাকবে</div></div>
  <div class="panel" id="profilesPanel" style="display:none"><b style="font-size:16px">💾 Saved Router</b>
   <div class="small">একবার save — পরেরবার শুধু tap করলেই connect</div><div id="profiles"></div></div>
  <div class="panel"><label>Router Address</label><input id="addr" value="10.10.10.1">
@@ -98,7 +98,7 @@ canvas#wave{width:100%;height:104px;display:block;margin-top:6px}
    <div class="act"><button class="btn2" onclick="botRestart('hs')">🔄 Hotspot bot restart</button><button class="btn2" onclick="botRestart('ppp')">🔄 PPPoE bot restart</button></div>
    <div class="act"><button class="btn2" onclick="doBackup()">🗄 Backup এখন নাও</button><button class="btn2" onclick="checkUpdate(true)">⬆️ Update check</button></div>
    <div class="act"><button class="btn2" onclick="logout()">Logout</button></div>
-   <div class="small" style="margin-top:10px">OpenWRT Control v2.10 · Developer: Mujahid</div></div>
+   <div class="small" style="margin-top:10px">OpenWRT Control v2.12 · Developer: Mujahid</div></div>
  </section>
 </div></div>
 <div class="toast" id="toast"></div>
@@ -366,16 +366,31 @@ async function shiftLine(name,wan){if(guard())return;const u=S.users.find(x=>x.n
  if(now&&now.line.toLowerCase()===wan)toast('✅ '+name+' এখন '+(wan==='sim'?'🟠 SIM POE2':'🔵 ISP POE1')+' — instant হয়ে গেছে ('+Math.max(1,Math.round(performance.now()-t0))+' ms)');
  else toast('⚠️ '+name+'-এর line এখনো '+(now?now.line:'?')+' দেখাচ্ছে — আবার চাপ দাও');
  }catch(e){u.line=oldLine;await refresh(true);toast('হলো না: '+e.message)}}
-async function editSpeed(name,wanArg){if(guard())return;const u=S.users.find(x=>x.name===name);const wan=wanArg||u.line.toLowerCase();
- const curCap=lineCap(u,wan)[1];const v=await askPrompt(name+'-এর '+(wan==='sim'?'🟠 SIM':'🔵 ISP')+' speed KB/s-এ লেখো (down, বা down/up যেমন ১২৫০/৬২৫):',Math.round(curCap/8));if(!v)return;
+async function editSpeed(name,wanArg){if(guard())return;const u=S.users.find(x=>x.name===name);if(!u)return;const wan=wanArg||u.line.toLowerCase();
+ const current=wan===u.line.toLowerCase(),wanName=wan==='sim'?'🟠 SIM':'🔵 ISP';
+ const curCap=lineCap(u,wan)[1];
+ const v=await askPrompt(name+'-এর '+wanName+' speed KB/s-এ লেখো (down, বা down/up যেমন ১২৫০/৬২৫):'+(current?'':'\nLine বদলাবে না — '+name+' এখনকার line-এই থাকবে, এই speed ওই line-এ গেলে চলবে।'),Math.round(curCap/8));if(!v)return;
  const p=bnNum(v).split('/').map(x=>parseFloat(x));if(!p[0]||p[0]<=0){toast('সংখ্যা ঠিক হয়নি');return}
  const downK=Math.round(p[0]*8),upK=Math.round((p[1]||p[0])*8);
- let c=setTok(u.comment,wan+'K',upK+'/'+downK);
+ const c=setTok(u.comment,wan+'K',upK+'/'+downK);
  const prof=(wan==='sim'?'SIM-':'ISP-')+(upK===downK?(downK/8)+'KB-s':'Up'+(upK/8)+'-Down'+(downK/8)+'KB-s');
- try{const ex=(S.data.profiles||[]).find(x=>x.name===prof);if(ex)await api('PATCH','ppp/profile/'+ex['.id'],{'rate-limit':upK+'k/'+downK+'k'});else await api('PUT','ppp/profile',{name:prof,'rate-limit':upK+'k/'+downK+'k'});
- await api('PATCH','ppp/secret/'+u.id,wan===u.line.toLowerCase()?{comment:c,profile:prof}:{comment:c});
- await exec(':global oWanData; :set oWanData "respeed-all"; /system script run owbot-wan');
- await refresh(true);const now=S.users.find(x=>x.name===name);toast(now&&lineCap(now,wan)[1]===downK?'✅ '+name+' '+(wan==='sim'?'SIM':'ISP')+' speed '+fmtBoth(downK)+' বসেছে':'⚠️ Speed বসেছে কিনা Refresh চেপে দেখো')}catch(e){toast('হলো না: '+e.message)}}
+ try{const ex=(S.data.profiles||[]).find(x=>x.name===prof);
+  if(ex)await api('PATCH','ppp/profile/'+ex['.id'],{'rate-limit':upK+'k/'+downK+'k'});
+  else{const tpl=(S.data.profiles||[]).find(x=>x.name===u.profile)||{};const body={name:prof,'rate-limit':upK+'k/'+downK+'k'};
+   ['local-address','remote-address','on-up','only-one'].forEach(k=>{if(tpl[k])body[k]=tpl[k]});
+   if(wan==='sim')body['address-list']='ow-sim-users';
+   await api('PUT','ppp/profile',body)}
+  /* Other-line speed is only a saved cap: never run owbot-wan/respeed or
+     verify it as a line shift. Current-line speed applies instantly to
+     the secret profile and the live queue, disconnect-free. */
+  await api('PATCH','ppp/secret/'+u.id,current?{comment:c,profile:prof}:{comment:c});
+  if(current){const q=(S.data.queues||[]).find(x=>x.name==='ow-live-'+name);
+   if(q)await api('PATCH','queue/simple/'+q['.id'],{'max-limit':upK+'k/'+downK+'k'})}
+  await refresh(true);const now=S.users.find(x=>x.name===name);
+  const saved=now&&lineCap(now,wan)[0]===upK&&lineCap(now,wan)[1]===downK;
+  const liveOk=!current||(now&&now.capUp===upK&&now.capDown===downK);
+  if(saved&&liveOk)toast('✅ '+name+' '+wanName+' speed '+fmtBoth(downK)+' বসেছে'+(current?' — এখনই চালু':' — line বদলায়নি, '+name+' '+(now.line==='SIM'?'🟠 SIM':'🔵 ISP')+'-তেই আছে'));
+  else toast('⚠️ Speed save যাচাই হলো না — Refresh চেপে cap দেখো')}catch(e){toast('হলো না: '+e.message)}}
 async function blockUser(name,block){if(guard())return;const u=S.users.find(x=>x.name===name);
  if(!await askConfirm(name+(block?'-কে Block করবে?':'-কে Unblock করবে?')))return;
  try{await api('PATCH','ppp/secret/'+u.id,{disabled:block?'yes':'no'});
@@ -394,7 +409,7 @@ async function hsBlock(name,block){if(guard())return;const u=S.data.hsUsers.find
 async function botRestart(which){if(guard())return;if(!await askConfirm((which==='hs'?'Hotspot':'PPPoE')+' bot restart করবে? Customer disconnect হবে না।'))return;
  try{const main='owbot-'+which+'-main',flag=which==='hs'?'oHRunning':'oPRunning';await exec(':foreach j in=[/system script job find script='+main+'] do={/system script job remove $j}; :global '+flag+'; :set '+flag+' false; /system script run owbot-'+which+'-launch');toast('✅ '+(which==='hs'?'Hotspot':'PPPoE')+' bot restart হয়েছে')}catch(e){toast('Bot restart হলো না: '+e.message)}}
 async function doBackup(){if(guard())return;if(!await askConfirm('Router backup এখন নেবে?'))return;try{await api('POST','system/backup/save',{name:'app-backup'});const f=await api('GET','file?name=app-backup.backup');const one=Array.isArray(f)?f[0]:f;toast(one?'🗄 Backup হয়ে গেছে ('+fmtBytes(+one.size||0)+')':'⚠️ Backup file দেখা যাচ্ছে না')}catch(e){toast('Backup হলো না: '+e.message)}}
-const APP_VERSION='2.10';let APP_CODE=12;try{if(window.Bridge&&Bridge.appVersionCode)APP_CODE=Bridge.appVersionCode()}catch(e){}
+const APP_VERSION='2.12';let APP_CODE=13;try{if(window.Bridge&&Bridge.appVersionCode)APP_CODE=Bridge.appVersionCode()}catch(e){}
 const UPDATE_URL='https://raw.githubusercontent.com/mojahidrobi21-ctrl/mikrotik-control/main/update.json';
 let UPD=null;
 async function checkUpdate(manual){try{

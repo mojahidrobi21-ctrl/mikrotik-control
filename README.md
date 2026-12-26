@@ -1,4 +1,4 @@
-# OpenWRT Control v2.10
+# OpenWRT Control v2.12
 Android APK + iOS Scriptable. Colorful professional UI, real router image per
 PPPoE user with colored ring/blink, live traffic graph (SIM/ISP), up/down speed
 bars, click user/SIM/ISP detail animation, speed KB/s + Mbps both, session
@@ -27,3 +27,5 @@ in the 30s slow refresh group; session total unchanged.
 v2.10: live-line truth fix — SIM badge only when the ow-sim default route
 via SIM gateway 192.168.0.1/ether2 is active; the ISP fallback route in
 the ow-sim table no longer makes users show SIM while traffic runs ISP.
+
+v2.12: other-line speed save no longer runs respeed/line-shift verification; it only saves that line's cap and leaves the user on the current line. Current-line speed patches profile + live queue instantly.
