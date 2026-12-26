@@ -1,4 +1,4 @@
-# OpenWRT Control v2.8
+# OpenWRT Control v2.9
 Android APK + iOS Scriptable. Colorful professional UI, real router image per
 PPPoE user with colored ring/blink, live traffic graph (SIM/ISP), up/down speed
 bars, click user/SIM/ISP detail animation, speed KB/s + Mbps both, session
@@ -18,3 +18,8 @@ v2.5: manual Refresh button; online user line derives from live ow-sim-users mem
 v2.6: in-app confirm/prompt modal fixes WebView actions (line/speed/block/renew/hotspot/bot restart/backup); exact speed profile patch, hotspot active removal, backup verification, real bot-loop restart.
 
 v2.8: light refresh — fast 2.5s speed/line/CPU (5 REST calls), heavy lists/details every 20s, log/DNS/routes every 30s; Refresh and actions force all data instantly.
+
+v2.9: per-user SIM total + ISP total download/upload (today + all-time)
+from router flash/owbot-data.txt accounting (start 2026-12-16, persistent
+across reboot, owbot-data-check updates every 5m). App reads the file only
+in the 30s slow refresh group; session total unchanged.
