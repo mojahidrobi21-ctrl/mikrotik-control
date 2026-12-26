@@ -25,7 +25,7 @@ button{font-family:inherit;cursor:pointer}button:active{transform:scale(.97)}
 input{width:100%;padding:14px;border-radius:14px;border:1px solid #2b3c5c;background:#0a1120;color:#fff;font-size:16px;margin-top:8px}
 label{font-size:13px;color:#c6d2ea;font-weight:700}
 .row{display:flex;align-items:center;gap:12px;padding:12px;border-radius:19px;margin-top:9px;cursor:pointer;border:1px solid transparent;transition:transform .18s}
-.detail{display:none;margin:8px 2px 2px;padding:14px;border-radius:18px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);animation:expand .4s cubic-bezier(.2,.9,.25,1.2) both;line-height:1.8;font-size:14px}
+[data-userkey]{position:relative}.detail{display:none;margin:8px 2px 2px;padding:14px;border-radius:18px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);animation:expand .4s cubic-bezier(.2,.9,.25,1.2) both;line-height:1.8;font-size:14px}
 .detail.open{display:block}
 .ring{width:66px;height:66px;flex:none;border-radius:50%;padding:3px;position:relative}
 .ring img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;background:#0a1120}
@@ -240,7 +240,7 @@ function daysLeft(exp){if(!exp)return null;const t=new Date(exp.replace(' ','T')
  return Math.ceil((t-Date.now())/86400000)}
 function userRow(u,scope){const pct=u.capDown?Math.min(100,u.down/u.capDown*100):0,pctUp=u.capUp?Math.min(100,u.up/u.capUp*100):0;
  const key=scope+':'+u.name,open=S.open[key]?' open':'',dl=daysLeft(u.exp);
- return `<div><div class="row" style="background:${u.grad};border-color:${u.color}55" onclick="toggleDetail('${key}')">
+ return `<div data-userkey="${esc(key)}"><div class="row" style="background:${u.grad};border-color:${u.color}55" onclick="toggleDetail('${key}')">
  <div class="ring" style="background:conic-gradient(${u.color},#ec4899,#38bdf8,${u.color});box-shadow:0 0 18px ${u.color}44"><img src="${imgFor(u.name)}"><span class="led" style="background:${u.act?u.color:'#64748b'};box-shadow:0 0 12px ${u.color}"></span></div>
  <div style="flex:1;min-width:0"><b>${esc(u.name)}</b> ${u.disabled?'<span class="pill" style="background:#450a0a;color:#fca5a5">BLOCKED</span>':''}
  <div class="small" style="color:#e2e8f0">${u.line==='SIM'?'🟠 SIM POE2':'🔵 ISP POE1'}${u.act?' · session '+esc(u.act.uptime):' · offline'} · মোট ${fmtBytes(u.sessDown+u.sessUp)}</div>
@@ -263,6 +263,21 @@ function userRow(u,scope){const pct=u.capDown?Math.min(100,u.down/u.capDown*100)
  </div></div>`}
 function toggleDetail(key){S.open[key]=!S.open[key];
  const el=$('det-'+key.replace(/[^a-zA-Z0-9]/g,'_'));if(el)el.classList.toggle('open',!!S.open[key])}
+function sortUsers(list){return [...list].sort((a,b)=>((b.act?1:0)-(a.act?1:0))||((b.down+b.up)-(a.down+a.up))||a.name.localeCompare(b.name))}
+function renderUsers(id,list,scope,empty){const el=$(id);if(!el)return;
+ const html=sortUsers(list).map(u=>userRow(u,scope)).join('')||empty;
+ if(el._h===html)return;
+ const first={},oldOrder=[];
+ el.querySelectorAll('[data-userkey]').forEach(n=>{first[n.dataset.userkey]=n.getBoundingClientRect().top;oldOrder.push(n.dataset.userkey)});
+ el._h=html;el.innerHTML=html;
+ const nodes=[...el.querySelectorAll('[data-userkey]')],newOrder=nodes.map(n=>n.dataset.userkey);
+ if(!oldOrder.length||oldOrder.join('|')===newOrder.join('|'))return;
+ /* FLIP: transform-only, no layout animation, detail/open state is in S.open */
+ nodes.forEach(n=>{const old=first[n.dataset.userkey];if(old==null)return;
+  const dy=old-n.getBoundingClientRect().top;if(Math.abs(dy)<2)return;
+  n.style.transition='none';n.style.transform='translateY('+dy+'px)';n.style.zIndex='2';
+  requestAnimationFrame(()=>{n.style.transition='transform .55s cubic-bezier(.2,.9,.25,1)';n.style.transform='';
+   setTimeout(()=>{n.style.transition='';n.style.zIndex=''},600)})})}
 function smoothPath(ctx,pts){ctx.moveTo(pts[0][0],pts[0][1]);
  for(let i=0;i<pts.length-1;i++){const p0=pts[Math.max(0,i-1)],p1=pts[i],p2=pts[i+1],p3=pts[Math.min(pts.length-1,i+2)];
   ctx.bezierCurveTo(p1[0]+(p2[0]-p0[0])/6,p1[1]+(p2[1]-p0[1])/6,p2[0]-(p3[0]-p1[0])/6,p2[1]-(p3[1]-p1[1])/6,p2[0],p2[1])}}
@@ -323,8 +338,8 @@ async function refresh(force){if(document.hidden&&!force)return false;if(S.busy)
    <div style="line-height:1.9;margin-top:8px">${poeDet(a[5])}</div><div style="line-height:1.9;margin-top:8px"><b>Session</b> (router চালু থেকে ${esc(d.resource.uptime||'')})<br>⬇ Download ${fmtBytes(a[2].sessDown)} · ⬆ Upload ${fmtBytes(a[2].sessUp)}<br>মোট <b style="font-size:18px">${fmtBytes(a[2].sessDown+a[2].sessUp)}</b></div>
    <div style="line-height:1.9;margin-top:8px;border-top:1px solid rgba(255,255,255,.18);padding-top:8px"><b>এই মাস</b>${poe.start?' ('+esc(poe.start)+' থেকে)':''}<br>⬇ Download ${fmtBytes(a[2].monDown)} · ⬆ Upload ${fmtBytes(a[2].monUp)}<br>মোট <b style="font-size:18px">${fmtBytes(a[2].monDown+a[2].monUp)}</b></div></div>`).join(''));
  $('onlineCount').textContent=users.filter(u=>u.act).length+' ONLINE';
- setHTML('users',users.filter(u=>u.act).map(u=>userRow(u,'home')).join('')||'<div class="small" style="padding:10px">কেউ online নেই</div>');
- setHTML('allUsers',users.map(u=>userRow(u,'all')).join(''));
+ renderUsers('users',users.filter(u=>u.act),'home','<div class="small" style="padding:10px">কেউ online নেই</div>');
+ renderUsers('allUsers',users,'all','');
  setHTML('expiryList',users.map(u=>{const dl=daysLeft(u.exp);
   return `<div class="row" style="background:${u.grad};cursor:default"><div class="ring" style="background:${u.color}"><img src="${imgFor(u.name)}"></div>
   <div style="flex:1"><b>${esc(u.name)}</b><div class="small" style="color:#e2e8f0">${u.exp?'মেয়াদ শেষ '+esc(u.exp):'মেয়াদ set নেই — unlimited'}</div></div>
@@ -356,8 +371,8 @@ async function shiftLine(name,wan){if(guard())return;const u=S.users.find(x=>x.n
  if(u.line.toLowerCase()===wan){toast(name+' ইতিমধ্যে '+(wan==='sim'?'🟠 SIM POE2':'🔵 ISP POE1')+'-তে আছে');return}
  if(!await askConfirm(name+'-কে '+(wan==='sim'?'🟠 SIM POE2':'🔵 ISP POE1')+'-তে দেবে? Disconnect হবে না, সাথে সাথে বদলাবে।'))return;
  const oldLine=u.line;u.line=wan.toUpperCase();u.pref=wan;u.comment=setTok(u.comment,'wan',wan);
- setHTML('users',S.users.filter(x=>x.act).map(x=>userRow(x,'home')).join(''));
- setHTML('allUsers',S.users.map(x=>userRow(x,'all')).join(''));
+ renderUsers('users',S.users.filter(x=>x.act),'home','');
+ renderUsers('allUsers',S.users,'all','');
  toast('⏳ '+name+' → '+(wan==='sim'?'🟠 SIM POE2':'🔵 ISP POE1')+' instant shift হচ্ছে…');
  try{const t0=performance.now();
  await exec(':global oWanData; :set oWanData "w_p'+(wan==='sim'?'s':'i')+'_'+name.replace(/["\\]/g,'')+'"; /system script run owbot-wan; :do { /system script run owbot-linesess } on-error={}');

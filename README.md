@@ -28,4 +28,4 @@ v2.10: live-line truth fix — SIM badge only when the ow-sim default route
 via SIM gateway 192.168.0.1/ether2 is active; the ISP fallback route in
 the ow-sim table no longer makes users show SIM while traffic runs ISP.
 
-v2.12: other-line speed save no longer runs respeed/line-shift verification; it only saves that line's cap and leaves the user on the current line. Current-line speed patches profile + live queue instantly.
+v2.12: other-line speed save no longer runs respeed/line-shift verification; it only saves that line's cap and leaves the user on the current line. Current-line speed patches profile + live queue instantly. PPPoE list sorts online users by live speed descending (offline last) with transform-only FLIP animation; open detail stays open.
