@@ -16,7 +16,7 @@ import base64, json, pathlib, zipfile
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "assets"
 OUT = ROOT.parent / "your_files" / "mikrotik-control"
-VERSION = "2.12"
+VERSION = "2.17"
 
 BRIDGE_JS = r"""
 <script>
@@ -83,8 +83,8 @@ def build_html() -> str:
         html = html.replace(name, f"data:image/jpeg;base64,{b64}")
     assert "<script>\nconst $=" in html
     html = html.replace("<script>\nconst $=", BRIDGE_JS + "<script>\nconst $=", 1)
-    html = html.replace("v2.12 · password", f"v{VERSION} iOS · password")
-    html = html.replace("OpenWRT Control v2.12", f"OpenWRT Control v{VERSION} iOS")
+    html = html.replace("v2.16 · password", f"v{VERSION} iOS · password")
+    html = html.replace("OpenWRT Control v2.16", f"OpenWRT Control v{VERSION} iOS")
     return html
 
 def build_script() -> str:
@@ -106,18 +106,18 @@ def main():
     (ROOT / "ios" / "MikroTikControl.scriptable").write_text(
         json.dumps(pkg, ensure_ascii=False), encoding="utf-8")
     OUT.mkdir(parents=True, exist_ok=True)
-    sfile = OUT / f"OpenWRTControl-iOS-v{VERSION}-20261226.scriptable"
+    sfile = OUT / f"OpenWRTControl-iOS-v{VERSION}-20261227.scriptable"
     sfile.write_text(json.dumps(pkg, ensure_ascii=False), encoding="utf-8")
     steps = (
         f"OpenWRT Control v{VERSION} iOS — সহজ ধাপ\n"
         "1. Scriptable খুলে পুরোনো MikroTik Control script থাকলে আগে delete করো।\n"
         "2. PPPoE user-এর WiFi-তে iPhone connect করো।\n"
-        f"3. Zip খুলে OpenWRTControl-iOS-v{VERSION}-20261226.scriptable ফাইলে চাপ দাও।\n"
+        f"3. Zip খুলে OpenWRTControl-iOS-v{VERSION}-20261227.scriptable ফাইলে চাপ দাও।\n"
         "4. Share / Open with এলে Scriptable বেছে Add/Import করো।\n"
         f"5. Scriptable-এ নতুন OpenWRT Control v{VERSION} চালাও (পুরোনোটা নয়)।\n"
         "6. Address 10.10.10.1 রেখে username + password দিয়ে CONNECT করো।\n"
     )
-    zfile = OUT / f"OpenWRTControl-iOS-v{VERSION}-20261226.zip"
+    zfile = OUT / f"OpenWRTControl-iOS-v{VERSION}-20261227.zip"
     with zipfile.ZipFile(zfile, "w", zipfile.ZIP_DEFLATED) as z:
         z.writestr(sfile.name, sfile.read_bytes())
         z.writestr("PORO-bangla-dhap.txt", steps)
