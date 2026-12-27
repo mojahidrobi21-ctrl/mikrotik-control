@@ -1,4 +1,4 @@
-# OpenWRT Control v2.23
+# OpenWRT Control v2.25
 Android APK + iOS Scriptable. Colorful professional UI, real router image per
 PPPoE user with colored ring/blink, live traffic graph (SIM/ISP), up/down speed
 bars, click user/SIM/ISP detail animation, speed KB/s + Mbps both, session
@@ -42,3 +42,20 @@ v2.19: Renew request shows next expiry date in app + Telegram before/after Accep
 v2.22: internet-status truth (3-target ping, 2-fail debounce, live-traffic proof), Link-up vs Internet shown separately, hotspot multi-select Remove, PPPoE compact card buttons (line/Speed/Renew/Block/Remove).
 
 v2.23: expandable PPPoE user card — collapsed card only (image, name, live line, session, total, speed KB/s+Mbps, bars, option chevron); tap expands detail below, one card open at a time across Home/Users, stays open through live refresh. Detail top: ISP-only / SIM-only / ISP+SIM allow mode row with check on current mode (wanmode comment token + preference-line shift, instant, connection-safe), then Speed/Renew/Block/Remove, then SIM/ISP columns (cap, totals, today, per-line Speed). Honest limit: router scripts have no wanmode support yet — SIM-assigned users still get ISP rescue when SIM dies, and ISP-preference users get no SIM rescue; the confirm dialog says so plainly.
+
+v2.24: line-mode semantics — 🔵 ISP-only (ISP down = 🔴 Internet নেই, never
+SIM) / 🟠 SIM (ISP backup) / 🔵🟠 ISP+SIM allow (load balance, per-leg
+speed), ✓ from wanmode comment token (exact router storage
+wanmode=isp|sim|allow;wan=isp|sim;ispK/simK kbit/s, other tokens kept;
+legacy wan fallback, v2.23 wanmode=both migrates to allow), Bengali
+confirm per rule, new user default ISP-only, allow user in both live
+lists counted once with per-leg graph traffic, hotspot same modes with
+fixed speed (wanmode+wan+hswan+speedK). Honest limit: full enforcement
+needs the router line-mode installer (prepared, not yet installed —
+PC route closed); until then the app saves the exact choice, shows the
+single carrying line, and says router update is pending.
+
+v2.25: ISP-only stuck-on-SIM repair — carry never shows SIM for
+wanmode=isp; refresh auto-repairs every such PPPoE user (ISP profile,
+wan=isp, ow-sim/allow list entries removed, connections cleared,
+live lists rebuilt, session stays). ISP-only re-tap also repairs.
