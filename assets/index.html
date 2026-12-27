@@ -58,7 +58,7 @@ canvas#wave{width:100%;height:104px;display:block;margin-top:6px}
  <div style="text-align:center;padding:30px 0 8px">
  <div class="orbit"><div class="logoO">O<small>WI-FI</small></div></div>
  <div style="font-size:12px;letter-spacing:.22em;color:#f9a8d4;font-weight:900;margin-top:18px">OPENWRT WI-FI</div>
- <div style="font-size:33px;font-weight:950;letter-spacing:-.03em">OpenWRT Control</div><div class="small">v2.24 · password শুধু এই phone-এই থাকবে</div></div>
+ <div style="font-size:33px;font-weight:950;letter-spacing:-.03em">OpenWRT Control</div><div class="small">v2.28 · password শুধু এই phone-এই থাকবে</div></div>
  <div class="panel" id="profilesPanel" style="display:none"><b style="font-size:16px">💾 Saved Router</b>
   <div class="small">একবার save — পরেরবার শুধু tap করলেই connect</div><div id="profiles"></div></div>
  <div class="panel"><label>Router Address</label><input id="addr" value="10.10.10.1">
@@ -109,7 +109,7 @@ canvas#wave{width:100%;height:104px;display:block;margin-top:6px}
    <div class="act"><button class="btn2" onclick="botRestart('hs')">🔄 Hotspot bot restart</button><button class="btn2" onclick="botRestart('ppp')">🔄 PPPoE bot restart</button></div>
    <div class="act"><button class="btn2" onclick="doBackup()">🗄 Backup এখন নাও</button><button class="btn2" onclick="checkUpdate(true)">⬆️ Update check</button></div>
    <div class="act"><button class="btn2" onclick="logout()">Logout</button></div>
-   <div class="small" style="margin-top:10px">OpenWRT Control v2.24 · Developer: Mujahid</div></div>
+   <div class="small" style="margin-top:10px">OpenWRT Control v2.28 · Developer: Mujahid</div></div>
  </section>
 </div></div>
 <div class="toast" id="toast"></div>
@@ -240,6 +240,15 @@ function lineCap(u,wan){const k=tok(u.comment,wan+'K');if(k){const a=k.split('/'
  const m=tok(u.comment,wan);if(m){const a=m.split('/').map(Number);return[(a[0]||0)*1000,(a[1]||a[0]||0)*1000]}
  return (u.pref||'isp')===wan?[u.capUp,u.capDown]:[0,0]}
 function bnNum(v){return String(v||'').replace(/[০-৯]/g,c=>'০১২৩৪৫৬৭৮৯'.indexOf(c)).replace(/[^0-9.\/]/g,'')}
+/* Exact speed input, same rule as Telegram: typed KB/s, pair is
+   down/up (1250/625 = download 1250, upload 625), Bengali digits and
+   a KB/s suffix are fine. Returns [upK,downK] in kbit/s or null.
+   350 KB/s -> 2800 kbit/s exactly; nothing is rounded to a preset. */
+function parseSpeedKB(v){if(String(v||'').includes('-'))return null;const t=bnNum(String(v||'').replace(/kb\s*\/\s*s|kbps|কেবি/gi,'')).trim();if(!/^\d+(\.\d+)?(\/\d+(\.\d+)?)?$/.test(t))return null;
+ const p=t.split('/').map(Number),down=p[0],up=p.length>1?p[1]:p[0];
+ if(!(down>0)||!(up>0)||down>125000||up>125000)return null;
+ const downK=Math.round(down*8),upK=Math.round(up*8);
+ return downK>0&&upK>0?[upK,downK]:null}
 const ACCT_START='2026-12-16';
 function parseAcct(d){const out={};const f=(d.userData||[])[0];const c=f&&f.contents;
  if(!c)return out;String(c).split('\n').forEach(l=>{const m=l.match(/^ppp\|([^=]+)=([0-9,]+)$/);
@@ -483,28 +492,7 @@ async function repairLineModes(d,users){
   return true;
  }finally{S.repairing=false}
 }
-/* EMERGENCY 2026-12-27 21:00 owner order: ALL PPPoE -> ISP, 1000 KB/s,
-   strict rules cleared, proper internet (RIPON/Hridoy no-net). Runs once
-   per install on first refresh; session never drops. */
-async function emergencyAllIsp(d,users){
- if(S.demo||localStorage.getItem('mcEmerg2727'))return false;
- localStorage.setItem('mcEmerg2727','1');
- try{
-  const prof=await ensurePppProfile('isp',8000,8000);
-  for(const u of users){if(u.disabled)continue;
-   let c=modeComment(u.comment,'isp',u);c=setTok(c,'ispK','8000/8000');
-   await api('PATCH','ppp/secret/'+u.id,{profile:prof,comment:c}).catch(()=>{});
-   const q=(d.queues||[]).find(x=>x.name==='ow-live-'+u.name);
-   if(q)await api('PATCH','queue/simple/'+q['.id'],{'max-limit':'8000k/8000k',disabled:'no'}).catch(()=>{});
-  }
-  for(const e of (d.lists||[]).filter(x=>['ow-sim-users','ow-allow-users','ow-sim-or-allow-users'].includes(x.list)&&/^10\.10\.10\./.test(x.address||'')))
-   await api('DELETE','ip/firewall/address-list/'+e['.id']).catch(()=>{});
-  await exec(':do { /ip firewall filter disable [find comment="ow-pppoe-isp-no-sim"] } on-error={}; :do { /ip firewall mangle disable [find comment="ow-pppoe-strict-isp"] } on-error={}; :foreach cc in=[/ip firewall connection find where src-address~"10.10.10."] do={ :do { /ip firewall connection remove $cc } on-error={} }; :global oWanData; :set oWanData "respeed-all"; :do { /system script run owbot-wan } on-error={}; :do { /system script run ow-live-line-view } on-error={}').catch(()=>{});
-  toast('🚨 Emergency: সব PPPoE ISP-তে, 1000 KB/s, strict rule বন্ধ');
-  return true;
- }catch(e){localStorage.removeItem('mcEmerg2727');return false}
-}
-async function refresh(force){if(document.hidden&&!force)return false;if(S.busy){if(!force)return false;await S.refreshPromise;return refresh(true)}S.busy=true;S.refreshPromise=(async()=>{try{let d=await load(force);S.data=d;let users=userModel(d);if(await emergencyAllIsp(d,users)){S.cache={};d=await load(true);S.data=d;users=userModel(d)}if(await repairLineModes(d,users)){S.cache={};d=await load(true);S.data=d;users=userModel(d)}S.users=users;
+async function refresh(force){if(document.hidden&&!force)return false;if(S.busy){if(!force)return false;await S.refreshPromise;return refresh(true)}S.busy=true;S.refreshPromise=(async()=>{try{let d=await load(force);S.data=d;let users=userModel(d);if(await repairLineModes(d,users)){S.cache={};d=await load(true);S.data=d;users=userModel(d)}S.users=users;
  const sim=users.filter(u=>u.act&&(u.carry==='sim'||u.carry==='both')),isp=users.filter(u=>u.act&&(u.carry==='isp'||u.carry==='both'));const poe=poeModel(d);
  const counts=lineCounts(users);
  /* Graph traffic per carrying leg: allow user contributes its SIM leg
@@ -620,8 +608,8 @@ async function editSpeed(name,wanArg){if(guard())return;const u=S.users.find(x=>
  const current=u.carry==='both'||u.carry===wan||(u.carry==='none'&&wan===u.pref),wanName=wan==='sim'?'🟠 SIM':'🔵 ISP';
  const curCap=lineCap(u,wan)[1];
  const v=await askPrompt(name+'-এর '+wanName+' speed KB/s-এ লেখো (down, বা down/up যেমন ১২৫০/৬২৫):'+(current?'':'\nLine বদলাবে না — '+name+' এখনকার line-এই থাকবে, এই speed ওই line-এ গেলে চলবে।'),Math.round(curCap/8));if(!v)return;
- const p=bnNum(v).split('/').map(x=>parseFloat(x));if(!p[0]||p[0]<=0){toast('সংখ্যা ঠিক হয়নি');return}
- const downK=Math.round(p[0]*8),upK=Math.round((p[1]||p[0])*8);
+ const sp=parseSpeedKB(v);if(!sp){toast('সংখ্যা ঠিক হয়নি — KB/s-এ লিখো, যেমন 350 বা down/up 1250/625');return}
+ const upK=sp[0],downK=sp[1];
  const c=modeComment(setTok(u.comment,wan+'K',upK+'/'+downK),wanMode(u),u);
  const prof=(wan==='sim'?'SIM-':'ISP-')+(upK===downK?(downK/8)+'KB-s':'Up'+(upK/8)+'-Down'+(downK/8)+'KB-s');
  try{
@@ -681,8 +669,8 @@ async function hsLine(name,mode){if(guard())return;const u=S.data.hsUsers.find(x
   toast(now&&hsMode(now)===mode?'✅ '+name+' এখন '+label+' ✓'+(S.linemodeLive?'':' · router update বাকি'):'⚠️ Line যাচাই হলো না — Refresh চাপো')}catch(e){toast('হলো না: '+e.message)}}
 async function hsSpeed(name){if(guard())return;const u=S.data.hsUsers.find(x=>x.name===name);if(!u)return;
  const v=await askPrompt(name+'-এর speed বড় KB/s-এ লেখো (যেমন ১২৫০, বা down/up ১২৫০/৬২৫):',hsCapKB(u));if(!v)return;
- const p=bnNum(v).split('/').map(x=>parseFloat(x));if(!p[0]||p[0]<=0){toast('সংখ্যা ঠিক হয়নি');return}
- const downK=Math.round(p[0]*8),upK=Math.round((p[1]||p[0])*8);
+ const sp=parseSpeedKB(v);if(!sp){toast('সংখ্যা ঠিক হয়নি — KB/s-এ লিখো, যেমন 350 বা down/up 1250/625');return}
+ const upK=sp[0],downK=sp[1];
  const prof='HS-'+(upK===downK?(downK/8)+'KB-s':'Up'+(upK/8)+'-Down'+(downK/8)+'KB-s');
  try{const profs=await api('GET','ip/hotspot/user/profile');const ex=profs.find(x=>x.name===prof);
   if(ex)await api('PATCH','ip/hotspot/user/profile/'+ex['.id'],{'rate-limit':upK+'k/'+downK+'k'});
@@ -778,8 +766,8 @@ async function createPppUser(){if(guard())return;const up=await askUserPass('PPP
  const mode=await askChoice(up.name+' কোন line পাবে? (না বাছলে 🔵 ISP-only)',[['🔵 ISP-only — শুধু ISP, ISP বন্ধ হলে Internet নেই','isp'],['🟠 SIM (ISP backup) — SIM থাকলে SIM, SIM গেলে ISP','sim'],['🔵🟠 ISP+SIM allow — দুই line load balance','allow']]);if(!mode)return;
  const wan=modePref(mode);
  const v=await askPrompt(up.name+'-এর speed বড় KB/s-এ লেখো (যেমন ১২৫০, বা down/up ১২৫০/৬২৫):','1250');if(!v)return;
- const p=bnNum(v).split('/').map(x=>parseFloat(x));if(!p[0]||p[0]<=0){toast('Speed সংখ্যা ঠিক হয়নি');return}
- const downK=Math.round(p[0]*8),upK=Math.round((p[1]||p[0])*8);
+ const sp=parseSpeedKB(v);if(!sp){toast('Speed সংখ্যা ঠিক হয়নি — KB/s-এ লিখো, যেমন 350 বা down/up 1250/625');return}
+ const upK=sp[0],downK=sp[1];
  const dv=await askPrompt(up.name+'-এর মেয়াদ কত দিন? 0 = মেয়াদ নেই (unlimited)','0');if(dv===null)return;
  const days=parseInt(bnNum(dv))||0;
  if(!await askConfirm('PPPoE user তৈরি করবে?\n👤 '+up.name+' · '+modeLabel(mode)+'\n'+modeNote(mode)+routerPendingNote()+'\n🚀 প্রতি line '+(downK/8)+' KB/s · '+(downK/1000).toFixed(2)+' Mbps\n⏰ '+(days?days+' দিন':'মেয়াদ নেই')))return;
@@ -795,8 +783,8 @@ async function createHsUser(){if(guard())return;const up=await askUserPass('Hots
  if((S.data.hsUsers||[]).some(u=>u.name===up.name)){toast('⚠️ '+up.name+' নামে Hotspot user আগেই আছে');return}
  const mode=await askChoice(up.name+' কোন line পাবে? (না বাছলে 🔵 ISP-only)',[['🔵 ISP-only — শুধু ISP, ISP বন্ধ হলে Internet নেই','isp'],['🟠 SIM (ISP backup) — SIM থাকলে SIM, SIM গেলে ISP','sim'],['🔵🟠 ISP+SIM allow — দুই line load balance','allow']]);if(!mode)return;
  const v=await askPrompt(up.name+'-এর speed বড় KB/s-এ লেখো (যেমন ১২৫, বা down/up ১২৫০/৬২৫):','125');if(!v)return;
- const p=bnNum(v).split('/').map(x=>parseFloat(x));if(!p[0]||p[0]<=0){toast('Speed সংখ্যা ঠিক হয়নি');return}
- const downK=Math.round(p[0]*8),upK=Math.round((p[1]||p[0])*8);
+ const sp=parseSpeedKB(v);if(!sp){toast('Speed সংখ্যা ঠিক হয়নি — KB/s-এ লিখো, যেমন 350 বা down/up 1250/625');return}
+ const upK=sp[0],downK=sp[1];
  const dv=await askPrompt(up.name+'-এর মেয়াদ লেখো (প্রথম connect থেকে শুরু): 2m=২ মিনিট, 1d=১ দিন, 31d, 1mo, 1y','31d');if(!dv)return;
  const secs=parseDurSecs(dv);if(!secs||secs<60){toast('মেয়াদ ঠিক হয়নি — যেমন 31d');return}
  const modeTxt=modeLabel(mode);
@@ -812,7 +800,7 @@ async function zoneDel(mac,serial,block){if(guard())return;if(!await askConfirm(
 async function botRestart(which){if(guard())return;if(!await askConfirm((which==='hs'?'Hotspot':'PPPoE')+' bot restart করবে? Customer-এর সংযোগ কাটবে না।'))return;
  try{const main='owbot-'+which+'-main',flag=which==='hs'?'oHRunning':'oPRunning';await exec(':foreach j in=[/system script job find script='+main+'] do={/system script job remove $j}; :global '+flag+'; :set '+flag+' false; /system script run owbot-'+which+'-launch');toast('✅ '+(which==='hs'?'Hotspot':'PPPoE')+' bot restart হয়েছে')}catch(e){toast('Bot restart হলো না: '+e.message)}}
 async function doBackup(){if(guard())return;if(!await askConfirm('Router backup এখন নেবে?'))return;try{await api('POST','system/backup/save',{name:'app-backup'});const f=await api('GET','file?name=app-backup.backup');const one=Array.isArray(f)?f[0]:f;toast(one?'🗄 Backup হয়ে গেছে ('+fmtBytes(+one.size||0)+')':'⚠️ Backup file দেখা যাচ্ছে না')}catch(e){toast('Backup হলো না: '+e.message)}}
-const APP_VERSION='2.27';let APP_CODE=28;try{if(window.Bridge&&Bridge.appVersionCode)APP_CODE=Bridge.appVersionCode()}catch(e){}
+const APP_VERSION='2.28';let APP_CODE=29;try{if(window.Bridge&&Bridge.appVersionCode)APP_CODE=Bridge.appVersionCode()}catch(e){}
 const UPDATE_URL='https://raw.githubusercontent.com/mojahidrobi21-ctrl/mikrotik-control/main/update.json';
 let UPD=null;
 async function checkUpdate(manual){const ls=document.getElementById('loginUpdStatus');if(manual&&ls)ls.textContent='⏳ Update খুঁজছি…';try{

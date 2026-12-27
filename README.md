@@ -1,4 +1,4 @@
-# OpenWRT Control v2.25
+# OpenWRT Control v2.28
 Android APK + iOS Scriptable. Colorful professional UI, real router image per
 PPPoE user with colored ring/blink, live traffic graph (SIM/ISP), up/down speed
 bars, click user/SIM/ISP detail animation, speed KB/s + Mbps both, session
@@ -59,3 +59,5 @@ v2.25: ISP-only stuck-on-SIM repair — carry never shows SIM for
 wanmode=isp; refresh auto-repairs every such PPPoE user (ISP profile,
 wan=isp, ow-sim/allow list entries removed, connections cleared,
 live lists rebuilt, session stays). ISP-only re-tap also repairs.
+
+v2.28: exact speed — typed KB/s lands exactly (350 KB/s = 2800k profile+queue+token), pair down/up unified app+Telegram, Bengali digits/suffix, invalid pair rejected. Emergency one-time auto-reset removed so Refresh/reinstall never resets speeds or line.

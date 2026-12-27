@@ -16,7 +16,7 @@ import base64, json, pathlib, zipfile
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "assets"
 OUT = ROOT.parent / "your_files" / "mikrotik-control"
-VERSION = "2.26"
+VERSION = "2.28"
 
 BRIDGE_JS = r"""
 <script>
@@ -83,8 +83,8 @@ def build_html() -> str:
         html = html.replace(name, f"data:image/jpeg;base64,{b64}")
     assert "<script>\nconst $=" in html
     html = html.replace("<script>\nconst $=", BRIDGE_JS + "<script>\nconst $=", 1)
-    html = html.replace("v2.22 · password", f"v{VERSION} iOS · password")
-    html = html.replace("OpenWRT Control v2.22", f"OpenWRT Control v{VERSION} iOS")
+    html = html.replace("v2.28 · password", f"v{VERSION} iOS · password")
+    html = html.replace("OpenWRT Control v2.28", f"OpenWRT Control v{VERSION} iOS")
     return html
 
 def build_script() -> str:
