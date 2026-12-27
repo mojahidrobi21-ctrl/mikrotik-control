@@ -49,7 +49,7 @@ canvas#wave{width:100%;height:104px;display:block;margin-top:6px}
  <div style="text-align:center;padding:30px 0 8px">
  <div class="orbit"><div class="logoO">O<small>WI-FI</small></div></div>
  <div style="font-size:12px;letter-spacing:.22em;color:#f9a8d4;font-weight:900;margin-top:18px">OPENWRT WI-FI</div>
- <div style="font-size:33px;font-weight:950;letter-spacing:-.03em">OpenWRT Control</div><div class="small">v2.18 · password শুধু এই phone-এই থাকবে</div></div>
+ <div style="font-size:33px;font-weight:950;letter-spacing:-.03em">OpenWRT Control</div><div class="small">v2.19 · password শুধু এই phone-এই থাকবে</div></div>
  <div class="panel" id="profilesPanel" style="display:none"><b style="font-size:16px">💾 Saved Router</b>
   <div class="small">একবার save — পরেরবার শুধু tap করলেই connect</div><div id="profiles"></div></div>
  <div class="panel"><label>Router Address</label><input id="addr" value="10.10.10.1">
@@ -100,7 +100,7 @@ canvas#wave{width:100%;height:104px;display:block;margin-top:6px}
    <div class="act"><button class="btn2" onclick="botRestart('hs')">🔄 Hotspot bot restart</button><button class="btn2" onclick="botRestart('ppp')">🔄 PPPoE bot restart</button></div>
    <div class="act"><button class="btn2" onclick="doBackup()">🗄 Backup এখন নাও</button><button class="btn2" onclick="checkUpdate(true)">⬆️ Update check</button></div>
    <div class="act"><button class="btn2" onclick="logout()">Logout</button></div>
-   <div class="small" style="margin-top:10px">OpenWRT Control v2.18 · Developer: Mujahid</div></div>
+   <div class="small" style="margin-top:10px">OpenWRT Control v2.19 · Developer: Mujahid</div></div>
  </section>
 </div></div>
 <div class="toast" id="toast"></div>
@@ -367,7 +367,7 @@ async function refresh(force){if(document.hidden&&!force)return false;if(S.busy)
    '<div class="small" style="margin-top:6px">ℹ️ নতুন router connect হলেই serial দিয়ে Telegram Alert আসবে</div>'})();
  const pendRows=String(((d.renewFile||[])[0]||{}).contents||'').split('\n').map(l=>l.split('|')).filter(a=>a.length>=3&&a[0]);
  const rp=document.getElementById('hsRenewPanel');if(rp)rp.style.display=pendRows.length?'block':'none';
- setHTML('hsRenewPending',pendRows.map(a=>`<div class="row" style="background:linear-gradient(135deg,#78350f,#92400e);cursor:default;flex-wrap:wrap"><div style="font-size:26px">⏳</div><div style="flex:1;min-width:150px"><b>${esc(a[0])}</b><div class="small" style="color:#fde68a">📱 ${esc(a[1])} · 🕐 ${esc(a[2])}${a[3]?' · আগের মেয়াদ শেষ '+esc(a[3]):''}</div></div><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn" style="padding:9px" onclick="hsRenewAccept('${esc(a[0])}','a')">✅ Accept Renew</button><button class="btn2" style="padding:9px" onclick="hsRenewAccept('${esc(a[0])}','n')">🆕 নতুন মেয়াদ</button><button class="btn2" style="padding:9px;background:#7f1d1d" onclick="hsRenewAccept('${esc(a[0])}','r')">❌ Reject</button></div></div>`).join(''));
+ setHTML('hsRenewPending',pendRows.map(a=>{const hu=(d.hsUsers||[]).find(u=>u.name===a[0]),exp=hu?tok(hu.comment,'exp'):'',dur=Math.max(60,+tok(hu?hu.comment:'','dur')||2592000),fmt=t=>{const x=new Date(t);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')+' '+String(x.getHours()).padStart(2,'0')+':'+String(x.getMinutes()).padStart(2,'0')},oe=exp?Date.parse(exp.replace(' ','T')):0,rNext=fmt(Math.max(Date.now(),oe||0)+dur*1000),nNext=fmt(Date.now()+dur*1000);return `<div class="row" style="background:linear-gradient(135deg,#78350f,#92400e);cursor:default;flex-wrap:wrap"><div style="font-size:26px">⏳</div><div style="flex:1;min-width:150px"><b>${esc(a[0])}</b><div class="small" style="color:#fde68a">📱 ${esc(a[1])} · 🕐 ${esc(a[2])}${exp?' · মেয়াদ শেষ '+esc(exp.slice(0,16)):''}<br>✅ Renew Accept করলে পরের মেয়াদ শেষ: <b>${rNext}</b><br>🆕 নতুন মেয়াদ Accept করলে শেষ: <b>${nNext}</b></div></div><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn" style="padding:9px" onclick="hsRenewAccept('${esc(a[0])}','a')">✅ Accept Renew</button><button class="btn2" style="padding:9px" onclick="hsRenewAccept('${esc(a[0])}','n')">🆕 নতুন মেয়াদ</button><button class="btn2" style="padding:9px;background:#7f1d1d" onclick="hsRenewAccept('${esc(a[0])}','r')">❌ Reject</button></div></div>`}).join(''));
  setHTML('hsZone',zoneRows);
  const hsAll=[...(d.hsUsers||[])];
  (d.hsActive||[]).forEach(a=>{if(a.user&&!hsAll.some(u=>u.name===a.user))hsAll.push({name:a.user,profile:'ow-trial',comment:'',disabled:'false'})});
@@ -484,7 +484,7 @@ async function hsRenewAccept(name,act){if(guard())return;
  const lbl=act==='a'?'✅ Accept Renew (আগের মেয়াদ থেকে)':act==='n'?'🆕 Accept নতুন মেয়াদ (এখন থেকে)':'❌ Reject';
  if(!await askConfirm(name+' — '+lbl+' করবে?'))return;
  try{await exec(':global oRnMode; :set oRnMode "callback"; :global oRnCb; :set oRnCb "rn_'+act+'_'+name.replace(/["\\]/g,'')+'"; /system script run owbot-renew');
-  await refresh(true);toast(act==='r'?'❌ Reject হয়েছে':'✅ Accept হয়েছে — device-এ internet চালু হবে')}catch(e){toast('হলো না: '+e.message)}}
+  await refresh(true);const nu=(S.data.hsUsers||[]).find(u=>u.name===name),nexp=nu?tok(nu.comment,'exp'):'';toast(act==='r'?'❌ Reject হয়েছে':'✅ Accept হয়েছে — পরের মেয়াদ শেষ '+(nexp?nexp.slice(0,16):'')+' · device-এ internet চালু হবে')}catch(e){toast('হলো না: '+e.message)}}
 async function hsBlock(name,block){if(guard())return;const u=S.data.hsUsers.find(x=>x.name===name);
  if(!await askConfirm(name+(block?'-কে Block করবে?':'-কে Unblock করবে?')))return;
  try{await api('PATCH','ip/hotspot/user/'+u['.id'],{disabled:block?'yes':'no'});if(block){const a=(S.data.hsActive||[]).find(x=>x.user===name);if(a)await api('DELETE','ip/hotspot/active/'+a['.id']).catch(()=>{})}await refresh(true);toast('✅ হয়ে গেছে')}catch(e){toast('হলো না: '+e.message)}}
