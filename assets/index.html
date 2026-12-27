@@ -58,7 +58,7 @@ canvas#wave{width:100%;height:104px;display:block;margin-top:6px}
  <div style="text-align:center;padding:30px 0 8px">
  <div class="orbit"><div class="logoO">O<small>WI-FI</small></div></div>
  <div style="font-size:12px;letter-spacing:.22em;color:#f9a8d4;font-weight:900;margin-top:18px">OPENWRT WI-FI</div>
- <div style="font-size:33px;font-weight:950;letter-spacing:-.03em">OpenWRT Control</div><div class="small">v2.28 · password শুধু এই phone-এই থাকবে</div></div>
+ <div style="font-size:33px;font-weight:950;letter-spacing:-.03em">OpenWRT Control</div><div class="small">v2.29 · password শুধু এই phone-এই থাকবে</div></div>
  <div class="panel" id="profilesPanel" style="display:none"><b style="font-size:16px">💾 Saved Router</b>
   <div class="small">একবার save — পরেরবার শুধু tap করলেই connect</div><div id="profiles"></div></div>
  <div class="panel"><label>Router Address</label><input id="addr" value="10.10.10.1">
@@ -109,7 +109,7 @@ canvas#wave{width:100%;height:104px;display:block;margin-top:6px}
    <div class="act"><button class="btn2" onclick="botRestart('hs')">🔄 Hotspot bot restart</button><button class="btn2" onclick="botRestart('ppp')">🔄 PPPoE bot restart</button></div>
    <div class="act"><button class="btn2" onclick="doBackup()">🗄 Backup এখন নাও</button><button class="btn2" onclick="checkUpdate(true)">⬆️ Update check</button></div>
    <div class="act"><button class="btn2" onclick="logout()">Logout</button></div>
-   <div class="small" style="margin-top:10px">OpenWRT Control v2.28 · Developer: Mujahid</div></div>
+   <div class="small" style="margin-top:10px">OpenWRT Control v2.29 · Developer: Mujahid</div></div>
  </section>
 </div></div>
 <div class="toast" id="toast"></div>
@@ -226,7 +226,7 @@ async function load(force){if(S.demo){const d=JSON.parse(JSON.stringify(DEMO));
  const jobs=[
   cachedGet('resource','system/resource'),cachedGet('active','ppp/active'),cachedGet('queues','queue/simple'),
   cachedGet('lists','ip/firewall/address-list',[]), /* one call, all lists: ow-sim-users + ow-allow-users + live 🔵/🟠 lists */
-  cachedGet('defaultRoutes','ip/route?dst-address=0.0.0.0/0',[])];
+  cachedGet('defaultRoutes','ip/route?dst-address='+encodeURIComponent('0.0.0.0/0'),[])];
  if(needHeavy){S.heavyAt=now;jobs.push(
   cachedGet('health','system/health',[]),cachedGet('secrets','ppp/secret'),cachedGet('profiles','ppp/profile',[]),
   cachedGet('hsUsers','ip/hotspot/user',[]),cachedGet('hsActive','ip/hotspot/active',[]),
@@ -255,17 +255,31 @@ function parseAcct(d){const out={};const f=(d.userData||[])[0];const c=f&&f.cont
  if(m){const v=m[2].split(',').map(Number);
   out[m[1]]={todayIspUp:v[0]||0,todayIspDown:v[1]||0,todaySimUp:v[2]||0,todaySimDown:v[3]||0,
    ispUp:v[4]||0,ispDown:v[5]||0,simUp:v[6]||0,simDown:v[7]||0}}});return out}
+/* Default-route egress, tolerant of RouterOS REST shapes: active may be
+   boolean or 'true', gateway may be an IP, an interface name, or
+   ip%iface, immediate-gw may be absent. Unknown route data returns
+   null — it is NEVER proof that a line/user has no internet. */
+function routeEgress(routes,table){
+ const rs=(routes||[]).filter(r=>r&&String(r['dst-address']||'')==='0.0.0.0/0'
+  &&r.active!==false&&String(r.active)!=='false'&&r.disabled!==true&&String(r.disabled)!=='true'
+  &&String(r['routing-table']||'main')===table)
+  .sort((a,b)=>(+a.distance||99)-(+b.distance||99));
+ for(const r of rs){const g=String(r.gateway||'')+' '+String(r['immediate-gw']||'');
+  if(g.includes('192.168.0.1')||g.includes('ether2'))return'sim';
+  if(g.includes('192.168.1.1')||g.includes('ether1'))return'isp'}
+ return null}
+function mergeRoutes(d){const a=Array.isArray(d.defaultRoutes)?d.defaultRoutes:[];
+ const b=Array.isArray(d.routes)?d.routes:[];
+ /* An empty filtered reply must not hide the full route list. */
+ return a.length?a:b}
 function userModel(d){const acct=parseAcct(d);const now=Date.now(),dt=S.lastT?Math.min(10,(now-S.lastT)/1000):0;S.lastT=now;
- const routes=d.defaultRoutes||d.routes||[];
+ const routes=mergeRoutes(d);
  /* Router line-mode installer present? Its routing tables / allow list
     only exist after install. Before that a saved allow choice is NOT
     enforced yet, so the app must show the single carrying line. */
  S.linemodeLive=routes.some(r=>['ow-allow-isp','ow-pppoe-isp'].includes(r['routing-table']))||(d.lists||[]).some(x=>x.list==='ow-allow-users');
  const hasLive=(d.lists||[]).some(x=>x.list==='🔵 ISP POE1'||x.list==='🟠 SIM POE2');
- const egress=table=>{const rs=routes.filter(r=>r['dst-address']==='0.0.0.0/0'&&r.active==='true'&&r.disabled!=='true'&&((r['routing-table']||'main')===table)).sort((a,b)=>(+a.distance||99)-(+b.distance||99));
-  for(const r of rs){const gw=String(r.gateway||''),ig=String(r['immediate-gw']||'');
-   if(gw==='192.168.0.1'||ig.includes('%ether2'))return'sim';
-   if(gw==='192.168.1.1'||ig.includes('%ether1'))return'isp'}return null};
+ const egress=table=>routeEgress(routes,table);
  const ispRouteOk=egress('ow-allow-isp')==='isp'||egress('ow-pppoe-isp')==='isp'||egress('main')==='isp';
  const simRouteOk=egress('ow-sim')==='sim';
  return d.secrets.filter(s=>s.name&&s.name!=='000').map((s,i)=>{
@@ -323,30 +337,38 @@ function carryTxt(carry){return carry==='both'?'🔵🟠 ISP+SIM দুটোই
 /* Carrying line from live truth. isp-only never SIM; sim falls back to
    ISP when SIM is gone; allow load-balances both (one down => other). */
 function carryOf(mode,c){if(!c.act)return mode==='allow'?'both':mode;
- /* ISP-only can never carry on SIM. A SIM live-list entry for such a
-    user is stale/wrong routing (profile address-list left behind);
-    repairIspOnly() removes it — never display it as SIM. */
- if(mode==='isp')return c.ispOk===false?'none':'isp';
+ /* Carrying line is where the user is assigned/routed. A missing route
+    reply or a dead line does NOT make carry 'none': the card still
+    shows its line (so line user-counts stay true) and the separate
+    ping-based badge says Internet নেই only when ping really fails.
+    Screenshot 2026-12-28: ISP ping 6ms + traffic, yet every card said
+    Internet নেই and both lines showed 0 users because route data was
+    empty and ispOk=false was treated as carry='none'. */
+ if(mode==='isp')return'isp';
  if(c.liveIsp&&c.liveSim)return'both';
- if(c.liveIsp)return'isp';if(c.liveSim)return'sim';
- /* Absent from live lists is not proof of no internet (list can lag);
-    mode + route truth decides, ping decides the Internet নেই badge. */
- if(mode==='isp')return c.linemodeLive&&!c.ispOk?'none':'isp';
- if(mode==='sim')return c.simMember?(c.simEgress||'sim'):'isp';
- if(c.linemodeLive)return c.ispOk&&c.simOk?'both':c.simOk?'sim':c.ispOk?'isp':'none';
+ if(mode==='allow'){
+  if(c.liveIsp)return'isp';if(c.liveSim)return'sim';
+  return c.linemodeLive?'both':(c.simMember?(c.simEgress||'sim'):'isp')}
+ /* sim mode: live list / ow-sim egress decides, ISP rescue when SIM gone */
+ if(c.liveSim)return'sim';if(c.liveIsp)return'isp';
  return c.simMember?(c.simEgress||'sim'):'isp'}
-function carryDead(carry,act,ispOk,simOk){if(!act)return false;
- if(carry==='none')return true;
+function carryDead(carry,act,ispOk,simOk,trafficKbps){if(!act)return false;
+ /* Real user traffic is proof of internet even if ICMP fails. */
+ if((trafficKbps||0)>=400)return false;
  if(carry==='both')return ispOk===false&&simOk===false;
+ if(carry==='none')return ispOk===false&&simOk===false;
  return (carry==='sim'?simOk:ispOk)===false}
 /* Dedupe: an allow user is in both live lists but counts ONCE. */
 function lineCounts(users){const on=users.filter(u=>u.act);
+ /* An allow user carries on BOTH lines, so it counts in both line
+    cards; online still counts each user once. */
  return{online:on.length,allow:on.filter(u=>u.carry==='both').length,
-  sim:on.filter(u=>u.carry==='sim').length,isp:on.filter(u=>u.carry==='isp').length,
+  sim:on.filter(u=>u.carry==='sim'||u.carry==='both').length,
+  isp:on.filter(u=>u.carry==='isp'||u.carry==='both').length,
   none:on.filter(u=>u.carry==='none').length}}
 const MODES=[['isp','isp-m','🔵','ISP-only','শুধু ISP · ISP বন্ধ হলে Internet নেই'],['sim','sim-m','🟠','SIM (ISP backup)','SIM থাকলে SIM · SIM গেলে ISP'],['allow','','🔵🟠','ISP+SIM allow','দুই line load balance']];
 function userRow(u,scope){const pct=u.capDown?Math.min(100,u.down/u.capDown*100):0,pctUp=u.capUp?Math.min(100,u.up/u.capUp*100):0;
- const key=scope+':'+u.name,isOpen=!!S.open[key],open=isOpen?' open':'',dl=daysLeft(u.exp),dead=carryDead(u.carry,!!u.act,lineState('isp').ok,lineState('sim').ok);
+ const key=scope+':'+u.name,isOpen=!!S.open[key],open=isOpen?' open':'',dl=daysLeft(u.exp),dead=carryDead(u.carry,!!u.act,lineState('isp').ok,lineState('sim').ok,(u.down||0)+(u.up||0));
  const mode=wanMode(u);
  return `<div data-userkey="${esc(key)}"><div class="row" style="background:${u.grad};border-color:${u.color}55" onclick="toggleDetail('${key}')">
  <div class="ring" style="background:conic-gradient(${u.color},#ec4899,#38bdf8,${u.color});box-shadow:0 0 18px ${u.color}44"><img src="${imgFor(u.name)}"><span class="led" style="background:${u.act?u.color:'#64748b'};box-shadow:0 0 12px ${u.color}"></span></div>
@@ -505,7 +527,7 @@ async function refresh(force){if(document.hidden&&!force)return false;if(S.busy)
  $('totSpeed').textContent=fmtBoth(sDown+iDown);
  $('simSpeed').textContent=fmtKBs(sDn);$('ispSpeed').textContent=fmtKBs(iDn);$('simTot').textContent=fmtBoth(sDown);$('ispTot').textContent=fmtBoth(iDown);
  const pingTxt=line=>lineState(line).txt;
- const lineMeta=(line,total,n)=>{const st=lineState(line);return (total/1000).toFixed(2)+' Mbps · '+n+' users'+(counts.allow?' + '+counts.allow+' allow (দুটো line-এই)':'')+'<br>'+(st.ok===false?'<span class="lineDead">🔴 Internet নেই</span><br><span class="lineDead">এই line-এর user-রা net পাবে না</span>':st.txt)};
+ const lineMeta=(line,total,n)=>{const st=lineState(line);return (total/1000).toFixed(2)+' Mbps · '+n+' users<br>'+(st.ok===false?'<span class="lineDead">🔴 Internet নেই</span><br><span class="lineDead">এই line-এর user-রা net পাবে না</span>':st.txt)};
  setHTML('simMeta',lineMeta('sim',sDown,counts.sim));
  setHTML('ispMeta',lineMeta('isp',iDown,counts.isp));
  setHTML('simDetail',poeDet(poe.simDet,'sim')+poeLines(poe.sim)+'<br>'+(sim.map(u=>esc(u.name)+(u.carry==='both'?' 🔵🟠 allow':'')+' · '+fmtKBs(u.rateSim[1])).join('<br>')||'কেউ নেই'));
@@ -800,7 +822,7 @@ async function zoneDel(mac,serial,block){if(guard())return;if(!await askConfirm(
 async function botRestart(which){if(guard())return;if(!await askConfirm((which==='hs'?'Hotspot':'PPPoE')+' bot restart করবে? Customer-এর সংযোগ কাটবে না।'))return;
  try{const main='owbot-'+which+'-main',flag=which==='hs'?'oHRunning':'oPRunning';await exec(':foreach j in=[/system script job find script='+main+'] do={/system script job remove $j}; :global '+flag+'; :set '+flag+' false; /system script run owbot-'+which+'-launch');toast('✅ '+(which==='hs'?'Hotspot':'PPPoE')+' bot restart হয়েছে')}catch(e){toast('Bot restart হলো না: '+e.message)}}
 async function doBackup(){if(guard())return;if(!await askConfirm('Router backup এখন নেবে?'))return;try{await api('POST','system/backup/save',{name:'app-backup'});const f=await api('GET','file?name=app-backup.backup');const one=Array.isArray(f)?f[0]:f;toast(one?'🗄 Backup হয়ে গেছে ('+fmtBytes(+one.size||0)+')':'⚠️ Backup file দেখা যাচ্ছে না')}catch(e){toast('Backup হলো না: '+e.message)}}
-const APP_VERSION='2.28';let APP_CODE=29;try{if(window.Bridge&&Bridge.appVersionCode)APP_CODE=Bridge.appVersionCode()}catch(e){}
+const APP_VERSION='2.29';let APP_CODE=30;try{if(window.Bridge&&Bridge.appVersionCode)APP_CODE=Bridge.appVersionCode()}catch(e){}
 const UPDATE_URL='https://raw.githubusercontent.com/mojahidrobi21-ctrl/mikrotik-control/main/update.json';
 let UPD=null;
 async function checkUpdate(manual){const ls=document.getElementById('loginUpdStatus');if(manual&&ls)ls.textContent='⏳ Update খুঁজছি…';try{

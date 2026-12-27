@@ -1,4 +1,4 @@
-# OpenWRT Control v2.28
+# OpenWRT Control v2.29
 Android APK + iOS Scriptable. Colorful professional UI, real router image per
 PPPoE user with colored ring/blink, live traffic graph (SIM/ISP), up/down speed
 bars, click user/SIM/ISP detail animation, speed KB/s + Mbps both, session
@@ -61,3 +61,11 @@ wan=isp, ow-sim/allow list entries removed, connections cleared,
 live lists rebuilt, session stays). ISP-only re-tap also repairs.
 
 v2.28: exact speed — typed KB/s lands exactly (350 KB/s = 2800k profile+queue+token), pair down/up unified app+Telegram, Bengali digits/suffix, invalid pair rejected. Emergency one-time auto-reset removed so Refresh/reinstall never resets speeds or line.
+
+v2.29: false Internet নেই / 0-users fix — empty or unparseable route
+reply no longer makes every user carry='none'. Carrying line comes
+from mode/live lists/egress; Internet নেই badge only from real ping
+failure (or no user traffic). Allow users count on both line cards.
+Route query value is URL-encoded and an empty filtered reply no
+longer hides the full route list. Regression test reproduces the
+2026-12-28 screenshot state (ping ok, routes empty, 5 online).
