@@ -1,4 +1,4 @@
-# OpenWRT Control v2.19
+# OpenWRT Control v2.23
 Android APK + iOS Scriptable. Colorful professional UI, real router image per
 PPPoE user with colored ring/blink, live traffic graph (SIM/ISP), up/down speed
 bars, click user/SIM/ISP detail animation, speed KB/s + Mbps both, session
@@ -40,3 +40,5 @@ v2.18: hotspot Renew request waiting section; device gets no internet until Tele
 v2.19: Renew request shows next expiry date in app + Telegram before/after Accept.
 
 v2.22: internet-status truth (3-target ping, 2-fail debounce, live-traffic proof), Link-up vs Internet shown separately, hotspot multi-select Remove, PPPoE compact card buttons (line/Speed/Renew/Block/Remove).
+
+v2.23: expandable PPPoE user card — collapsed card only (image, name, live line, session, total, speed KB/s+Mbps, bars, option chevron); tap expands detail below, one card open at a time across Home/Users, stays open through live refresh. Detail top: ISP-only / SIM-only / ISP+SIM allow mode row with check on current mode (wanmode comment token + preference-line shift, instant, connection-safe), then Speed/Renew/Block/Remove, then SIM/ISP columns (cap, totals, today, per-line Speed). Honest limit: router scripts have no wanmode support yet — SIM-assigned users still get ISP rescue when SIM dies, and ISP-preference users get no SIM rescue; the confirm dialog says so plainly.

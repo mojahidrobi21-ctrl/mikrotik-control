@@ -25,8 +25,17 @@ button{font-family:inherit;cursor:pointer}button:active{transform:scale(.97)}
 input{width:100%;padding:14px;border-radius:14px;border:1px solid #2b3c5c;background:#0a1120;color:#fff;font-size:16px;margin-top:8px}
 label{font-size:13px;color:#c6d2ea;font-weight:700}
 .row{display:flex;align-items:center;gap:12px;padding:12px;border-radius:19px;margin-top:9px;cursor:pointer;border:1px solid transparent;transition:transform .18s}
-[data-userkey]{position:relative}.detail{display:none;margin:7px 2px 2px;padding:10px;border-radius:16px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);animation:expand .4s cubic-bezier(.2,.9,.25,1.2) both;line-height:1.55;font-size:13px}.detail .act{margin-top:7px}.detail .act button{padding:9px 6px}
-.detail.open{display:block}
+[data-userkey]{position:relative}.detail{display:none;margin:7px 2px 2px;padding:10px;border-radius:16px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);line-height:1.55;font-size:13px}.detail .act{margin-top:7px}.detail .act button{padding:9px 6px}
+.detail.open{display:block}.detail.anim{animation:expand .4s cubic-bezier(.2,.9,.25,1.2) both}
+.chev{display:inline-flex;align-items:center;gap:4px;margin-top:7px;font-size:12px;font-weight:850;color:#0b0f18;background:rgba(255,255,255,.9);padding:3px 10px;border-radius:99px;white-space:nowrap}
+.chev i{font-style:normal;transition:transform .35s ease;display:inline-block}.chev.on i{transform:rotate(180deg)}
+.modes{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:8px}
+.mode{position:relative;border-radius:16px;padding:11px 4px 9px;min-height:72px;background:rgba(17,24,39,.85);border:2px solid rgba(255,255,255,.14);color:#f4f7ff;font-weight:850;font-size:14px;line-height:1.3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+.mode small{font-size:11px;font-weight:600;color:#93a4c4}.mode .icons{font-size:18px;line-height:1}
+.mode .check{position:absolute;top:5px;right:5px;width:22px;height:22px;border-radius:50%;background:#4ade80;color:#062b15;font-size:14px;font-weight:950;display:none;align-items:center;justify-content:center;box-shadow:0 3px 10px rgba(74,222,128,.55)}
+.mode.sel{border-color:#4ade80;background:rgba(22,101,52,.35)}.mode.sel .check{display:flex}
+.mode.sel.isp-m{border-color:#38bdf8;background:rgba(14,116,233,.28)}.mode.sel.sim-m{border-color:#f59e0b;background:rgba(245,158,11,.24)}
+@media (prefers-reduced-motion:reduce){.detail.anim,.chev i{transition:none;animation:none}}
 .ring{width:66px;height:66px;flex:none;border-radius:50%;padding:3px;position:relative}
 .ring img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;background:#0a1120}
 .led{position:absolute;right:1px;bottom:3px;width:13px;height:13px;border-radius:50%;border:2px solid #070d1a;animation:blink 1.7s infinite}
@@ -49,7 +58,7 @@ canvas#wave{width:100%;height:104px;display:block;margin-top:6px}
  <div style="text-align:center;padding:30px 0 8px">
  <div class="orbit"><div class="logoO">O<small>WI-FI</small></div></div>
  <div style="font-size:12px;letter-spacing:.22em;color:#f9a8d4;font-weight:900;margin-top:18px">OPENWRT WI-FI</div>
- <div style="font-size:33px;font-weight:950;letter-spacing:-.03em">OpenWRT Control</div><div class="small">v2.22 · password শুধু এই phone-এই থাকবে</div></div>
+ <div style="font-size:33px;font-weight:950;letter-spacing:-.03em">OpenWRT Control</div><div class="small">v2.23 · password শুধু এই phone-এই থাকবে</div></div>
  <div class="panel" id="profilesPanel" style="display:none"><b style="font-size:16px">💾 Saved Router</b>
   <div class="small">একবার save — পরেরবার শুধু tap করলেই connect</div><div id="profiles"></div></div>
  <div class="panel"><label>Router Address</label><input id="addr" value="10.10.10.1">
@@ -100,7 +109,7 @@ canvas#wave{width:100%;height:104px;display:block;margin-top:6px}
    <div class="act"><button class="btn2" onclick="botRestart('hs')">🔄 Hotspot bot restart</button><button class="btn2" onclick="botRestart('ppp')">🔄 PPPoE bot restart</button></div>
    <div class="act"><button class="btn2" onclick="doBackup()">🗄 Backup এখন নাও</button><button class="btn2" onclick="checkUpdate(true)">⬆️ Update check</button></div>
    <div class="act"><button class="btn2" onclick="logout()">Logout</button></div>
-   <div class="small" style="margin-top:10px">OpenWRT Control v2.22 · Developer: Mujahid</div></div>
+   <div class="small" style="margin-top:10px">OpenWRT Control v2.23 · Developer: Mujahid</div></div>
  </section>
 </div></div>
 <div class="toast" id="toast"></div>
@@ -263,33 +272,54 @@ function userModel(d){const acct=parseAcct(d);const now=Date.now(),dt=S.lastT?Ma
   sessDown,sessUp,acct:acct[s.name]||null,exp:tok(s.comment,'pexp'),pref:tok(s.comment,'wan')}})}
 function daysLeft(exp){if(!exp)return null;const t=new Date(exp.replace(' ','T'));if(isNaN(t))return null;
  return Math.ceil((t-Date.now())/86400000)}
+function wanMode(u){const m=tok(u.comment,'wanmode');
+ if(m==='isp'||m==='sim'||m==='both')return m;
+ /* No token yet: existing asymmetric strict rule — ISP-assigned is
+    ISP-only (no SIM rescue), SIM-assigned already has ISP rescue. */
+ return u.pref==='isp'?'isp':'both'}
+const MODES=[['isp','isp-m','🔵','ISP-only','শুধু ISP line'],['sim','sim-m','🟠','SIM-only','শুধু SIM line'],['both','','🔵🟠','ISP+SIM allow','দুই line-ই চলবে']];
 function userRow(u,scope){const pct=u.capDown?Math.min(100,u.down/u.capDown*100):0,pctUp=u.capUp?Math.min(100,u.up/u.capUp*100):0;
- const key=scope+':'+u.name,open=S.open[key]?' open':'',dl=daysLeft(u.exp),dead=lineState(u.line.toLowerCase()).ok===false;
+ const key=scope+':'+u.name,isOpen=!!S.open[key],open=isOpen?' open':'',dl=daysLeft(u.exp),dead=lineState(u.line.toLowerCase()).ok===false;
+ const mode=wanMode(u);
  return `<div data-userkey="${esc(key)}"><div class="row" style="background:${u.grad};border-color:${u.color}55" onclick="toggleDetail('${key}')">
  <div class="ring" style="background:conic-gradient(${u.color},#ec4899,#38bdf8,${u.color});box-shadow:0 0 18px ${u.color}44"><img src="${imgFor(u.name)}"><span class="led" style="background:${u.act?u.color:'#64748b'};box-shadow:0 0 12px ${u.color}"></span></div>
  <div style="flex:1;min-width:0"><b>${esc(u.name)}</b> ${u.disabled?'<span class="pill deadBadge">BLOCKED</span>':''} ${dead?'<span class="pill deadBadge">🔴 Internet নেই</span>':''}
  <div class="small" style="color:#e2e8f0">${u.line==='SIM'?'🟠 SIM POE2':'🔵 ISP POE1'}${u.act?' · session '+esc(u.act.uptime):' · offline'} · মোট ${fmtBytes(u.sessDown+u.sessUp)}</div>
  <div class="bar"><i style="width:${pct}%;background:linear-gradient(90deg,${u.color},#ec4899)"></i></div>
  <div class="bar"><i style="width:${pctUp}%;background:linear-gradient(90deg,#38bdf8,#a78bfa)"></i></div></div>
- <div style="text-align:right"><b>⬇ ${fmtKBs(u.down)}</b><div class="small">${(u.down/1000).toFixed(2)} Mbps</div><div class="small">⬆ ${fmtKBs(u.up)}</div></div></div>
- <div style="display:flex;gap:6px;flex-wrap:wrap;margin:-2px 0 8px 4px" onclick="event.stopPropagation()">${u.line==='SIM'?`<button class="btn2" style="padding:8px" onclick="shiftLine('${esc(u.name)}','isp')">🔵 ISP-only</button>`:`<button class="btn2" style="padding:8px" onclick="shiftLine('${esc(u.name)}','sim')">🟠 SIM-এ দাও</button>`}<button class="btn2" style="padding:8px" onclick="editSpeed('${esc(u.name)}')">🚀 Speed KB/s</button><button class="btn2" style="padding:8px" onclick="renewUser('${esc(u.name)}')">⏰ Renew</button><button class="btn2" style="padding:8px" onclick="blockUser('${esc(u.name)}',${u.disabled?'false':'true'})">${u.disabled?'Unblock':'Block'}</button><button class="btn2" style="padding:8px;background:#7f1d1d" onclick="pppRemove('${esc(u.name)}')">🗑 Remove</button></div>
- <div class="detail${open}" id="det-${key.replace(/[^a-zA-Z0-9]/g,'_')}"><b style="color:${u.color}">${esc(u.name)}</b> · এখন <b>${u.line==='SIM'?'🟠 SIM POE2':'🔵 ISP POE1'}</b>${dead?' · <span class="lineDead">🔴 Internet নেই — net পাবে না</span>':''}<br>
+ <div style="text-align:right"><b>⬇ ${fmtKBs(u.down)}</b><div class="small">${(u.down/1000).toFixed(2)} Mbps</div><div class="small">⬆ ${fmtKBs(u.up)}</div>
+ <span class="chev${isOpen?' on':''}">${isOpen?'বন্ধ করুন':'option দেখুন'} <i>▼</i></span></div></div>
+ <div class="detail${open}" data-detkey="${esc(key)}" id="det-${key.replace(/[^a-zA-Z0-9]/g,'_')}"><b style="color:${u.color}">${esc(u.name)}</b> · এখন <b>${u.line==='SIM'?'🟠 SIM POE2':'🔵 ISP POE1'}</b>${dead?' · <span class="lineDead">🔴 Internet নেই — net পাবে না</span>':''}<br>
  ⬇ ${fmtBoth(u.down)} · ⬆ ${fmtBoth(u.up)} · Session ${u.act?esc(u.act.uptime):'offline'} · মোট ⬇ ${fmtBytes(u.sessDown)} ⬆ ${fmtBytes(u.sessUp)}${u.exp?'<br>মেয়াদ শেষ: '+esc(u.exp)+(dl!=null?' ('+(dl<0?'শেষ হয়ে গেছে':dl+' দিন বাকি')+')':''):''}
+ <div style="margin-top:9px;font-weight:900">🌐 Line কোনটা চলবে? <span class="small">— একটা বাছো</span></div>
+ <div class="modes">${MODES.map(m=>`<button class="mode${m[1]?' '+m[1]:''}${mode===m[0]?' sel':''}" onclick="setMode('${esc(u.name)}','${m[0]}')"><span class="check">✓</span><span class="icons">${m[2]}</span>${m[3]}<small>${m[4]}</small></button>`).join('')}</div>
+ <div class="act"><button class="btn2" onclick="editSpeed('${esc(u.name)}')">🚀 Speed KB/s</button>
+ <button class="btn2" onclick="renewUser('${esc(u.name)}')">⏰ Renew</button>
+ <button class="btn2" onclick="blockUser('${esc(u.name)}',${u.disabled?'false':'true'})">${u.disabled?'✅ Unblock':'⛔ Block'}</button>
+ <button class="btn2" style="background:#7f1d1d" onclick="pppRemove('${esc(u.name)}')">🗑️ Remove</button></div>
  <div class="lineCols">
   <div class="lineCol" style="background:rgba(245,158,11,.16);border-color:rgba(251,191,36,.5)"><b>🟠 SIM POE2</b><br>Cap ⬇ ${fmtBoth(lineCap(u,'sim')[1])}<br>Cap ⬆ ${fmtBoth(lineCap(u,'sim')[0])}<br><b>মোট ⬇ ${u.acct?fmtBytes(u.acct.simDown):'--'} · ⬆ ${u.acct?fmtBytes(u.acct.simUp):'--'}</b><br>আজ ⬇ ${u.acct?fmtBytes(u.acct.todaySimDown):'--'} · ⬆ ${u.acct?fmtBytes(u.acct.todaySimUp):'--'}
-  <div class="lineBtns"><button class="btn2" onclick="shiftLine('${esc(u.name)}','sim')">SIM-এ দাও</button>
-  <button class="btn2" onclick="editSpeed('${esc(u.name)}','sim')">🚀 Speed</button></div></div>
+  <button class="btn2" onclick="editSpeed('${esc(u.name)}','sim')">🚀 SIM Speed</button></div>
   <div class="lineCol" style="background:rgba(56,189,248,.16);border-color:rgba(125,211,252,.55)"><b>🔵 ISP POE1</b><br>Cap ⬇ ${fmtBoth(lineCap(u,'isp')[1])}<br>Cap ⬆ ${fmtBoth(lineCap(u,'isp')[0])}<br><b>মোট ⬇ ${u.acct?fmtBytes(u.acct.ispDown):'--'} · ⬆ ${u.acct?fmtBytes(u.acct.ispUp):'--'}</b><br>আজ ⬇ ${u.acct?fmtBytes(u.acct.todayIspDown):'--'} · ⬆ ${u.acct?fmtBytes(u.acct.todayIspUp):'--'}
-  <div class="lineBtns"><button class="btn2" onclick="shiftLine('${esc(u.name)}','isp')">ISP-তে দাও</button>
-  <button class="btn2" onclick="editSpeed('${esc(u.name)}','isp')">🚀 Speed</button></div></div>
+  <button class="btn2" onclick="editSpeed('${esc(u.name)}','isp')">🚀 ISP Speed</button></div>
  </div>
- <div class="act"><button class="btn2" onclick="renewUser('${esc(u.name)}')">🔄 Renew</button>
- <button class="btn2" onclick="blockUser('${esc(u.name)}',${u.disabled?'false':'true'})">${u.disabled?'✅ Unblock':'⛔ Block'}</button>
- <button class="btn2" style="background:#7f1d1d" onclick="pppRemove('${esc(u.name)}')">🗑 Remove</button></div>
  </div></div>`}
-function toggleDetail(key){S.open[key]=!S.open[key];
- const el=$('det-'+key.replace(/[^a-zA-Z0-9]/g,'_'));if(el){el.classList.toggle('open',!!S.open[key]);
- if(S.open[key])setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'nearest'}),60)}}
+function toggleDetail(key){const willOpen=!S.open[key];
+ /* One PPPoE card open at a time across home + all lists (keys are
+    scope:name; SIM/ISP card keys have no colon and stay untouched).
+    S.open persists, so live refresh re-renders keep it open. */
+ Object.keys(S.open).forEach(k=>{if(k.includes(':'))delete S.open[k]});
+ if(willOpen)S.open[key]=true;
+ document.querySelectorAll('[data-detkey]').forEach(el=>{
+  const on=el.dataset.detkey===key&&willOpen;
+  el.classList.toggle('open',on);el.classList.toggle('anim',on)});
+ document.querySelectorAll('[data-userkey]').forEach(el=>{
+  const ch=el.querySelector('.chev');if(!ch)return;
+  const on=el.dataset.userkey===key&&willOpen;
+  ch.classList.toggle('on',on);
+  ch.innerHTML=(on?'বন্ধ করুন':'option দেখুন')+' <i>▼</i>'});
+ if(willOpen){const el=$('det-'+key.replace(/[^a-zA-Z0-9]/g,'_'));
+  if(el)setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'nearest'}),80)}}
 function sortUsers(list){return [...list].sort((a,b)=>((b.act?1:0)-(a.act?1:0))||((b.down+b.up)-(a.down+a.up))||a.name.localeCompare(b.name))}
 function renderUsers(id,list,scope,empty){const el=$(id);if(!el)return;
  const html=sortUsers(list).map(u=>userRow(u,scope)).join('')||empty;
@@ -413,20 +443,42 @@ $('ispCard').onclick=e=>{if(e.target.closest('.detail'))return;S.open.isp=!S.ope
 function guard(){if(S.demo){toast('Demo mode — আসল action বন্ধ');return true}return false}
 async function exec(script){return api('POST','execute',{script})}
 function setTok(c,k,v){c=String(c||'');const re=new RegExp(k+'=[^;]*');return re.test(c)?c.replace(re,k+'='+v):(c?c.replace(/;?$/,';'):';')+k+'='+v}
-async function shiftLine(name,wan){if(guard())return;const u=S.users.find(x=>x.name===name);if(!u)return;
- if(u.line.toLowerCase()===wan){toast(name+' ইতিমধ্যে '+(wan==='sim'?'🟠 SIM POE2':'🔵 ISP POE1')+'-তে আছে');return}
- if(!await askConfirm(name+'-কে '+(wan==='sim'?'🟠 SIM POE2':'🔵 ISP POE1')+'-তে দেবে? Disconnect হবে না, সাথে সাথে বদলাবে।'))return;
- const oldLine=u.line;u.line=wan.toUpperCase();u.pref=wan;u.comment=setTok(u.comment,'wan',wan);
+async function setMode(name,mode){if(guard())return;const u=S.users.find(x=>x.name===name);if(!u)return;
+ if(wanMode(u)===mode){toast(name+' ইতিমধ্যে '+(mode==='isp'?'🔵 ISP-only':mode==='sim'?'🟠 SIM-only':'🔵🟠 ISP+SIM allow')+'-তে আছে');return}
+ /* Honest limits (audited 2026-12-27): router scripts have no wanmode
+    support. ISP-assigned = strict ISP-only; SIM-assigned gets ISP
+    rescue via ow-sim fallback. App sets wanmode token + preference
+    line only; it cannot by itself stop that rescue. */
+ const txt=mode==='isp'
+  ?'🔵 ISP-only করবে?\nশুধু ISP line চলবে, SIM rescue পাবে না। ISP বন্ধ হলে '+name+'-এর internet বন্ধ থাকবে।\nসংযোগ কাটবে না, সাথে সাথে বদলাবে।'
+  :mode==='sim'
+  ?'🟠 SIM-only করবে?\n'+name+' SIM line-এ যাবে।\n⚠️ সত্যি কথা: SIM বন্ধ হলে router নিজে ISP দিয়ে rescue চালাতে পারে — app থেকে পুরোপুরি বন্ধ করা যায় না, ওটা বন্ধ করতে router-side guard change লাগবে।\nসংযোগ কাটবে না, সাথে সাথে বদলাবে।'
+  :(u.pref==='isp'
+   ?'🔵🟠 ISP+SIM allow করবে?\n'+name+' এখনকার ISP line-এই থাকবে।\n⚠️ সত্যি কথা: ISP বন্ধ হলে SIM rescue পাওয়া router guard-এর উপর নির্ভর করে — ISP-assigned user-কে guard এখন SIM rescue দেয় না, app থেকে এটা নিশ্চিত করা যায় না।\nসংযোগ কাটবে না।'
+   :'🔵🟠 ISP+SIM allow করবে?\nSIM প্রধান line থাকবে, SIM বন্ধ হলে ISP দিয়ে rescue চলবে।\nসংযোগ কাটবে না, সাথে সাথে বদলাবে।');
+ if(!await askConfirm(name+' — '+txt))return;
+ const oldComment=u.comment,oldLine=u.line,oldPref=u.pref;
+ const target=mode==='both'?null:mode; /* both keeps preference line */
+ u.comment=setTok(u.comment,'wanmode',mode);
+ if(target){u.comment=setTok(u.comment,'wan',target);u.pref=target;u.line=target.toUpperCase()}
+ /* ✓ moves at once (optimistic), then verify from live data */
  renderUsers('users',S.users.filter(x=>x.act),'home','');
  renderUsers('allUsers',S.users,'all','');
- toast('⏳ '+name+' → '+(wan==='sim'?'🟠 SIM POE2':'🔵 ISP POE1')+' instant shift হচ্ছে…');
+ const label=mode==='isp'?'🔵 ISP-only':mode==='sim'?'🟠 SIM-only':'🔵🟠 ISP+SIM allow';
+ toast('⏳ '+name+' → '+label+' হচ্ছে…');
  try{const t0=performance.now();
- await exec(':global oWanData; :set oWanData "w_p'+(wan==='sim'?'s':'i')+'_'+name.replace(/["\\]/g,'')+'"; /system script run owbot-wan; :set oWanData "respeed-all"; /system script run owbot-wan; :do { /system script run owbot-linesess } on-error={}; :do { /system script run ow-live-line-view } on-error={}');
- await refresh(true);
- const now=S.users.find(x=>x.name===name);
- if(now&&now.line.toLowerCase()===wan)toast('✅ '+name+' এখন '+(wan==='sim'?'🟠 SIM POE2':'🔵 ISP POE1')+' — instant হয়ে গেছে ('+Math.max(1,Math.round(performance.now()-t0))+' ms)');
- else toast('⚠️ '+name+'-এর line এখনো '+(now?now.line:'?')+' দেখাচ্ছে — আবার চাপ দাও');
- }catch(e){u.line=oldLine;await refresh(true);toast('হলো না: '+e.message)}}
+  await api('PATCH','ppp/secret/'+u.id,{comment:u.comment});
+  if(target&&oldLine.toLowerCase()!==target)
+   await exec(':global oWanData; :set oWanData "w_p'+(target==='sim'?'s':'i')+'_'+name.replace(/["\\]/g,'')+'"; /system script run owbot-wan; :set oWanData "respeed-all"; /system script run owbot-wan; :do { /system script run owbot-linesess } on-error={}; :do { /system script run ow-live-line-view } on-error={}');
+  await refresh(true);
+  let now=S.users.find(x=>x.name===name);
+  if(now&&tok(now.comment,'wanmode')!==mode){ /* shift script rewrote comment: restore token once */
+   await api('PATCH','ppp/secret/'+now.id,{comment:setTok(now.comment,'wanmode',mode)});
+   await refresh(true);now=S.users.find(x=>x.name===name)}
+  if(now&&wanMode(now)===mode)
+   toast('✅ '+name+' এখন '+label+' · live line '+(now.line==='SIM'?'🟠 SIM POE2':'🔵 ISP POE1')+' ('+Math.max(1,Math.round(performance.now()-t0))+' ms)');
+  else toast('⚠️ '+name+'-এর mode যাচাই হলো না — Refresh চেপে ✓ দেখো');
+ }catch(e){u.comment=oldComment;u.line=oldLine;u.pref=oldPref;await refresh(true);toast('হলো না: '+e.message)}}
 async function editSpeed(name,wanArg){if(guard())return;const u=S.users.find(x=>x.name===name);if(!u)return;const wan=wanArg||u.line.toLowerCase();
  const current=wan===u.line.toLowerCase(),wanName=wan==='sim'?'🟠 SIM':'🔵 ISP';
  const curCap=lineCap(u,wan)[1];
@@ -443,7 +495,7 @@ async function editSpeed(name,wanArg){if(guard())return;const u=S.users.find(x=>
    await api('PUT','ppp/profile',body)}
   /* Other-line speed is only a saved cap: never run owbot-wan/respeed or
      verify it as a line shift. Current-line speed applies instantly to
-     the secret profile and the live queue, disconnect-free. */
+     the secret profile and the live queue, connection-safe. */
   await api('PATCH','ppp/secret/'+u.id,current?{comment:c,profile:prof}:{comment:c});
   if(current){const q=(S.data.queues||[]).find(x=>x.name==='ow-live-'+name);
    if(q)await api('PATCH','queue/simple/'+q['.id'],{'max-limit':upK+'k/'+downK+'k'})}
@@ -470,7 +522,7 @@ function hsCapKB(u){const m=String(u.profile||'').match(/HS-(?:Up)?([0-9.]+)(?:-
 async function hsLine(name,mode){if(guard())return;const u=S.data.hsUsers.find(x=>x.name===name);if(!u)return;
  if(hsMode(u)===mode){toast(name+' ইতিমধ্যে ওই line-এ আছে');return}
  const t=mode==='isp'?'🔵 ISP-only (ISP না থাকলে net বন্ধ, SIM পাবে না)':mode==='sim'?'🟠 SIM (SIM না থাকলে ISP দিয়ে চলবে)':'🌐 ISP+SIM দুটোই Allow (একটা বন্ধ হলে অন্যটা চলবে)';
- if(!await askConfirm(name+'-কে '+t+' করবে? Disconnect হবে না, সাথে সাথে বদলাবে।'))return;
+ if(!await askConfirm(name+'-কে '+t+' করবে? সংযোগ কাটবে না, সাথে সাথে বদলাবে।'))return;
  try{await exec(':global oHsLineData; :set oHsLineData "hl_'+(mode==='isp'?'i':mode==='sim'?'s':'b')+'_'+name.replace(/["\\]/g,'')+'"; /system script run owbot-hsline');
   await refresh(true);const now=S.data.hsUsers.find(x=>x.name===name);
   toast(now&&hsMode(now)===mode?'✅ '+name+' এখন '+t:'⚠️ Line যাচাই হলো না — Refresh চাপো')}catch(e){toast('হলো না: '+e.message)}}
@@ -602,10 +654,10 @@ async function createHsUser(){if(guard())return;const up=await askUserPass('Hots
  catch(e){toast('তৈরি হলো না: '+e.message)}}
 async function zoneDel(mac,serial,block){if(guard())return;if(!await askConfirm(serial+' নম্বর zone router '+(block?'Block':'Delete')+' করবে?\n📱 '+mac+'\n'+(block?'Block করলে আর কখনো zone list-এ আসবে না।':'Delete করলে list থেকে মুছবে, আবার connect হলে নতুন serial পেতে পারে।')))return;
  try{await exec(':global oZoneData; :set oZoneData "'+(block?'hz_blk:':'hz_del:')+mac+'"; /system script run owbot-zone');await refresh(true);toast('✅ '+serial+' নম্বর zone router '+(block?'Block':'Delete')+' হয়েছে')}catch(e){toast('হলো না: '+e.message)}}
-async function botRestart(which){if(guard())return;if(!await askConfirm((which==='hs'?'Hotspot':'PPPoE')+' bot restart করবে? Customer disconnect হবে না।'))return;
+async function botRestart(which){if(guard())return;if(!await askConfirm((which==='hs'?'Hotspot':'PPPoE')+' bot restart করবে? Customer-এর সংযোগ কাটবে না।'))return;
  try{const main='owbot-'+which+'-main',flag=which==='hs'?'oHRunning':'oPRunning';await exec(':foreach j in=[/system script job find script='+main+'] do={/system script job remove $j}; :global '+flag+'; :set '+flag+' false; /system script run owbot-'+which+'-launch');toast('✅ '+(which==='hs'?'Hotspot':'PPPoE')+' bot restart হয়েছে')}catch(e){toast('Bot restart হলো না: '+e.message)}}
 async function doBackup(){if(guard())return;if(!await askConfirm('Router backup এখন নেবে?'))return;try{await api('POST','system/backup/save',{name:'app-backup'});const f=await api('GET','file?name=app-backup.backup');const one=Array.isArray(f)?f[0]:f;toast(one?'🗄 Backup হয়ে গেছে ('+fmtBytes(+one.size||0)+')':'⚠️ Backup file দেখা যাচ্ছে না')}catch(e){toast('Backup হলো না: '+e.message)}}
-const APP_VERSION='2.22';let APP_CODE=23;try{if(window.Bridge&&Bridge.appVersionCode)APP_CODE=Bridge.appVersionCode()}catch(e){}
+const APP_VERSION='2.23';let APP_CODE=24;try{if(window.Bridge&&Bridge.appVersionCode)APP_CODE=Bridge.appVersionCode()}catch(e){}
 const UPDATE_URL='https://raw.githubusercontent.com/mojahidrobi21-ctrl/mikrotik-control/main/update.json';
 let UPD=null;
 async function checkUpdate(manual){const ls=document.getElementById('loginUpdStatus');if(manual&&ls)ls.textContent='⏳ Update খুঁজছি…';try{
