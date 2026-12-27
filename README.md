@@ -38,3 +38,5 @@ v2.14: asymmetric strict line — ISP-assigned PPPoE shows ISP/no SIM rescue whe
 v2.18: hotspot Renew request waiting section; device gets no internet until Telegram/app Accept.
 
 v2.19: Renew request shows next expiry date in app + Telegram before/after Accept.
+
+v2.22: internet-status truth (3-target ping, 2-fail debounce, live-traffic proof), Link-up vs Internet shown separately, hotspot multi-select Remove, PPPoE compact card buttons (line/Speed/Renew/Block/Remove).
