@@ -49,7 +49,7 @@ canvas#wave{width:100%;height:104px;display:block;margin-top:6px}
  <div style="text-align:center;padding:30px 0 8px">
  <div class="orbit"><div class="logoO">O<small>WI-FI</small></div></div>
  <div style="font-size:12px;letter-spacing:.22em;color:#f9a8d4;font-weight:900;margin-top:18px">OPENWRT WI-FI</div>
- <div style="font-size:33px;font-weight:950;letter-spacing:-.03em">OpenWRT Control</div><div class="small">v2.13 · password শুধু এই phone-এই থাকবে</div></div>
+ <div style="font-size:33px;font-weight:950;letter-spacing:-.03em">OpenWRT Control</div><div class="small">v2.14 · password শুধু এই phone-এই থাকবে</div></div>
  <div class="panel" id="profilesPanel" style="display:none"><b style="font-size:16px">💾 Saved Router</b>
   <div class="small">একবার save — পরেরবার শুধু tap করলেই connect</div><div id="profiles"></div></div>
  <div class="panel"><label>Router Address</label><input id="addr" value="10.10.10.1">
@@ -98,7 +98,7 @@ canvas#wave{width:100%;height:104px;display:block;margin-top:6px}
    <div class="act"><button class="btn2" onclick="botRestart('hs')">🔄 Hotspot bot restart</button><button class="btn2" onclick="botRestart('ppp')">🔄 PPPoE bot restart</button></div>
    <div class="act"><button class="btn2" onclick="doBackup()">🗄 Backup এখন নাও</button><button class="btn2" onclick="checkUpdate(true)">⬆️ Update check</button></div>
    <div class="act"><button class="btn2" onclick="logout()">Logout</button></div>
-   <div class="small" style="margin-top:10px">OpenWRT Control v2.13 · Developer: Mujahid</div></div>
+   <div class="small" style="margin-top:10px">OpenWRT Control v2.14 · Developer: Mujahid</div></div>
  </section>
 </div></div>
 <div class="toast" id="toast"></div>
@@ -227,10 +227,10 @@ function userModel(d){const acct=parseAcct(d);const now=Date.now(),dt=S.lastT?Ma
    if(gw==='192.168.0.1'||ig.includes('%ether2'))return'SIM';
    if(gw==='192.168.1.1'||ig.includes('%ether1'))return'ISP'}return null};
  const simMember=!!act&&(d.lists||[]).some(x=>x.list==='ow-sim-users'&&x.disabled!=='true'&&(x.address===act.address||x.comment==='ow-live-'+s.name));
- /* Live truth: SIM members use ow-sim table; everyone else uses main.
-    Either table can fail over to the other line, so membership alone
-    must never decide the badge/graph. */
- const liveLine=simMember?egress('ow-sim'):egress('main');
+ /* Asymmetric strict rule: ISP-assigned PPPoE never gets SIM rescue,
+    so non-SIM members are ISP even when main fails over via SIM for
+    hotspot/router. SIM members keep ISP rescue via ow-sim fallback. */
+ const liveLine=simMember?egress('ow-sim'):'ISP';
  const line=act?(liveLine||(simMember?'SIM':'ISP')):(tok(s.comment,'wan')==='isp'?'ISP':'SIM');
  const rate=q?parseRate(q.rate):[0,0],cap=q?parseRate(q['max-limit']):[0,0];
  const qb=q?String(q.bytes||'0/0').split('/').map(Number):[0,0];
@@ -382,7 +382,7 @@ async function shiftLine(name,wan){if(guard())return;const u=S.users.find(x=>x.n
  renderUsers('allUsers',S.users,'all','');
  toast('⏳ '+name+' → '+(wan==='sim'?'🟠 SIM POE2':'🔵 ISP POE1')+' instant shift হচ্ছে…');
  try{const t0=performance.now();
- await exec(':global oWanData; :set oWanData "w_p'+(wan==='sim'?'s':'i')+'_'+name.replace(/["\\]/g,'')+'"; /system script run owbot-wan; :do { /system script run owbot-linesess } on-error={}');
+ await exec(':global oWanData; :set oWanData "w_p'+(wan==='sim'?'s':'i')+'_'+name.replace(/["\\]/g,'')+'"; /system script run owbot-wan; :set oWanData "respeed-all"; /system script run owbot-wan; :do { /system script run owbot-linesess } on-error={}; :do { /system script run ow-live-line-view } on-error={}');
  await refresh(true);
  const now=S.users.find(x=>x.name===name);
  if(now&&now.line.toLowerCase()===wan)toast('✅ '+name+' এখন '+(wan==='sim'?'🟠 SIM POE2':'🔵 ISP POE1')+' — instant হয়ে গেছে ('+Math.max(1,Math.round(performance.now()-t0))+' ms)');
@@ -431,7 +431,7 @@ async function hsBlock(name,block){if(guard())return;const u=S.data.hsUsers.find
 async function botRestart(which){if(guard())return;if(!await askConfirm((which==='hs'?'Hotspot':'PPPoE')+' bot restart করবে? Customer disconnect হবে না।'))return;
  try{const main='owbot-'+which+'-main',flag=which==='hs'?'oHRunning':'oPRunning';await exec(':foreach j in=[/system script job find script='+main+'] do={/system script job remove $j}; :global '+flag+'; :set '+flag+' false; /system script run owbot-'+which+'-launch');toast('✅ '+(which==='hs'?'Hotspot':'PPPoE')+' bot restart হয়েছে')}catch(e){toast('Bot restart হলো না: '+e.message)}}
 async function doBackup(){if(guard())return;if(!await askConfirm('Router backup এখন নেবে?'))return;try{await api('POST','system/backup/save',{name:'app-backup'});const f=await api('GET','file?name=app-backup.backup');const one=Array.isArray(f)?f[0]:f;toast(one?'🗄 Backup হয়ে গেছে ('+fmtBytes(+one.size||0)+')':'⚠️ Backup file দেখা যাচ্ছে না')}catch(e){toast('Backup হলো না: '+e.message)}}
-const APP_VERSION='2.13';let APP_CODE=14;try{if(window.Bridge&&Bridge.appVersionCode)APP_CODE=Bridge.appVersionCode()}catch(e){}
+const APP_VERSION='2.14';let APP_CODE=15;try{if(window.Bridge&&Bridge.appVersionCode)APP_CODE=Bridge.appVersionCode()}catch(e){}
 const UPDATE_URL='https://raw.githubusercontent.com/mojahidrobi21-ctrl/mikrotik-control/main/update.json';
 let UPD=null;
 async function checkUpdate(manual){try{
