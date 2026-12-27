@@ -49,7 +49,7 @@ canvas#wave{width:100%;height:104px;display:block;margin-top:6px}
  <div style="text-align:center;padding:30px 0 8px">
  <div class="orbit"><div class="logoO">O<small>WI-FI</small></div></div>
  <div style="font-size:12px;letter-spacing:.22em;color:#f9a8d4;font-weight:900;margin-top:18px">OPENWRT WI-FI</div>
- <div style="font-size:33px;font-weight:950;letter-spacing:-.03em">OpenWRT Control</div><div class="small">v2.17 · password শুধু এই phone-এই থাকবে</div></div>
+ <div style="font-size:33px;font-weight:950;letter-spacing:-.03em">OpenWRT Control</div><div class="small">v2.18 · password শুধু এই phone-এই থাকবে</div></div>
  <div class="panel" id="profilesPanel" style="display:none"><b style="font-size:16px">💾 Saved Router</b>
   <div class="small">একবার save — পরেরবার শুধু tap করলেই connect</div><div id="profiles"></div></div>
  <div class="panel"><label>Router Address</label><input id="addr" value="10.10.10.1">
@@ -90,7 +90,7 @@ canvas#wave{width:100%;height:104px;display:block;margin-top:6px}
 
  <section class="screen" id="scr-users"><div class="panel"><b style="font-size:18px">➕ নতুন User তৈরি</b><div class="small" style="margin:6px 0">Username, password, line, speed KB/s, মেয়াদ — ধাপে ধাপে আসবে</div><div class="act"><button class="btn" style="flex:1" onclick="createPppUser()">👤 PPPoE user তৈরি</button><button class="btn2" style="flex:1" onclick="createHsUser()">📶 Hotspot user তৈরি</button></div></div><div class="panel"><b style="font-size:18px">👥 সব PPPoE User</b><div id="allUsers"></div></div>
   <div class="panel"><b style="font-size:18px">⏳ মেয়াদ তালিকা</b><div id="expiryList" style="margin-top:6px"></div></div></section>
- <section class="screen" id="scr-hotspot"><div class="panel"><b style="font-size:18px">📡 Hotspot Zone Router</b><div id="hsZone"></div></div><div class="panel"><b style="font-size:18px">📶 Hotspot User</b><div class="act"><button class="btn" style="flex:1" onclick="createHsUser()">➕ Hotspot user তৈরি</button></div><div id="hsUsers"></div></div></section>
+ <section class="screen" id="scr-hotspot"><div class="panel" id="hsRenewPanel" style="display:none;border:2px solid #f59e0b"><b style="font-size:18px">🔔 Renew অনুরোধ — অনুমোদনের অপেক্ষায়</b><div class="small" style="margin:6px 0">Accept না করা পর্যন্ত ওই device internet পাবে না</div><div id="hsRenewPending"></div></div><div class="panel"><b style="font-size:18px">📡 Hotspot Zone Router</b><div id="hsZone"></div></div><div class="panel"><b style="font-size:18px">📶 Hotspot User</b><div class="act"><button class="btn" style="flex:1" onclick="createHsUser()">➕ Hotspot user তৈরি</button></div><div id="hsUsers"></div></div></section>
  <section class="screen" id="scr-report"><div class="panel"><b style="font-size:18px">📡 POE1 / POE2 হিসাব</b><div class="small">Session = router চালু হওয়ার পর থেকে · Monthly = এই মাসের মোট, reboot হলেও হিসাব থাকে</div><div id="poeReport" style="margin-top:10px"></div></div>
  <div class="panel"><b style="font-size:18px">📊 User Data Report</b><div class="small">Session total live বাড়ে · 🟠 SIM / 🔵 ISP মোট হিসাব <span id="acctStart">2026-12-16</span> থেকে (router-এ save থাকে, reboot হলেও হারায় না)</div><div id="report"></div></div>
   <div class="panel"><b style="font-size:18px">🔔 Alerts / Log</b><div id="alerts" style="font-size:13px;line-height:1.75;margin-top:8px"></div></div></section>
@@ -100,7 +100,7 @@ canvas#wave{width:100%;height:104px;display:block;margin-top:6px}
    <div class="act"><button class="btn2" onclick="botRestart('hs')">🔄 Hotspot bot restart</button><button class="btn2" onclick="botRestart('ppp')">🔄 PPPoE bot restart</button></div>
    <div class="act"><button class="btn2" onclick="doBackup()">🗄 Backup এখন নাও</button><button class="btn2" onclick="checkUpdate(true)">⬆️ Update check</button></div>
    <div class="act"><button class="btn2" onclick="logout()">Logout</button></div>
-   <div class="small" style="margin-top:10px">OpenWRT Control v2.17 · Developer: Mujahid</div></div>
+   <div class="small" style="margin-top:10px">OpenWRT Control v2.18 · Developer: Mujahid</div></div>
  </section>
 </div></div>
 <div class="toast" id="toast"></div>
@@ -206,7 +206,7 @@ async function load(force){if(S.demo){const d=JSON.parse(JSON.stringify(DEMO));
   cachedGet('health','system/health',[]),cachedGet('secrets','ppp/secret'),cachedGet('profiles','ppp/profile',[]),
   cachedGet('hsUsers','ip/hotspot/user',[]),cachedGet('hsActive','ip/hotspot/active',[]),
   cachedGet('ifaces','interface/ethernet',[]),cachedGet('poeScript','system/script?name=owbot-poeacct',[]),
-  cachedGet('addrs','ip/address',[]),cachedGet('dhcp','ip/dhcp-client',[]),cachedGet('zoneFile','file?name=flash/owbot-zone.txt',[]),cachedGet('bridgeHosts','interface/bridge/host',[]))}
+  cachedGet('addrs','ip/address',[]),cachedGet('dhcp','ip/dhcp-client',[]),cachedGet('zoneFile','file?name=flash/owbot-zone.txt',[]),cachedGet('renewFile','file?name=flash/owbot-renew-pending.txt',[]),cachedGet('bridgeHosts','interface/bridge/host',[]))}
  if(needSlow){S.slowAt=now;jobs.push(
   cachedGet('log','log',[]),cachedGet('dns','ip/dns',{}),cachedGet('routes','ip/route',[]),
   cachedGet('userData','file?name=flash/owbot-data.txt',[]))}
@@ -365,6 +365,9 @@ async function refresh(force){if(document.hidden&&!force)return false;if(S.busy)
   return '<div class="small" style="color:#e2e8f0;margin:6px 0">🟢 এখন connected: <b>'+conn+'টা router</b> · 📋 মোট registered: <b>'+rows.length+'টা</b></div>'+
    (rows.map(a=>`<div class="row" style="background:${GRADS[(+a[0])%GRADS.length]};cursor:default"><div style="font-size:24px">📡</div><div style="flex:1;min-width:0"><b>${esc(a[0])} নম্বর · ${esc(a[2])}</b> ${live.has(a[1])?'<span class="pill" style="background:rgba(74,222,128,.18);color:#4ade80">🟢 connected</span>':'<span class="pill">⚪ offline</span>'}<div class="small" style="color:#e2e8f0">🔌 ${esc(a[3])} · 🌐 ${esc(a[6]||'--')}<br>📱 ${esc(a[1])} · 🕐 শেষ দেখা ${esc(a[5])}</div></div></div>`).join('')||'<div class="small">এখনো কোনো hotspot router পাওয়া যায়নি</div>')+
    '<div class="small" style="margin-top:6px">ℹ️ নতুন router connect হলেই serial দিয়ে Telegram Alert আসবে</div>'})();
+ const pendRows=String(((d.renewFile||[])[0]||{}).contents||'').split('\n').map(l=>l.split('|')).filter(a=>a.length>=3&&a[0]);
+ const rp=document.getElementById('hsRenewPanel');if(rp)rp.style.display=pendRows.length?'block':'none';
+ setHTML('hsRenewPending',pendRows.map(a=>`<div class="row" style="background:linear-gradient(135deg,#78350f,#92400e);cursor:default;flex-wrap:wrap"><div style="font-size:26px">⏳</div><div style="flex:1;min-width:150px"><b>${esc(a[0])}</b><div class="small" style="color:#fde68a">📱 ${esc(a[1])} · 🕐 ${esc(a[2])}${a[3]?' · আগের মেয়াদ শেষ '+esc(a[3]):''}</div></div><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn" style="padding:9px" onclick="hsRenewAccept('${esc(a[0])}','a')">✅ Accept Renew</button><button class="btn2" style="padding:9px" onclick="hsRenewAccept('${esc(a[0])}','n')">🆕 নতুন মেয়াদ</button><button class="btn2" style="padding:9px;background:#7f1d1d" onclick="hsRenewAccept('${esc(a[0])}','r')">❌ Reject</button></div></div>`).join(''));
  setHTML('hsZone',zoneRows);
  const hsAll=[...(d.hsUsers||[])];
  (d.hsActive||[]).forEach(a=>{if(a.user&&!hsAll.some(u=>u.name===a.user))hsAll.push({name:a.user,profile:'ow-trial',comment:'',disabled:'false'})});
@@ -477,6 +480,11 @@ async function hsRenew(name){if(guard())return;const u=S.data.hsUsers.find(x=>x.
  try{await exec(':global oHsLineData; :set oHsLineData "hl_x_'+m[1].toLowerCase()+'_'+secs+'_'+name.replace(/["\\]/g,'')+'"; /system script run owbot-hsline');
   await refresh(true);const now=S.data.hsUsers.find(x=>x.name===name);
   toast('✅ '+name+' '+(m[1].toLowerCase()==='r'?'🔄 Renew (আগের মেয়াদ থেকে)':'🆕 নতুন মেয়াদ (এখন থেকে)')+' — মেয়াদ শেষ '+(now?tok(now.comment,'exp'):'?'))}catch(e){toast('হলো না: '+e.message)}}
+async function hsRenewAccept(name,act){if(guard())return;
+ const lbl=act==='a'?'✅ Accept Renew (আগের মেয়াদ থেকে)':act==='n'?'🆕 Accept নতুন মেয়াদ (এখন থেকে)':'❌ Reject';
+ if(!await askConfirm(name+' — '+lbl+' করবে?'))return;
+ try{await exec(':global oRnMode; :set oRnMode "callback"; :global oRnCb; :set oRnCb "rn_'+act+'_'+name.replace(/["\\]/g,'')+'"; /system script run owbot-renew');
+  await refresh(true);toast(act==='r'?'❌ Reject হয়েছে':'✅ Accept হয়েছে — device-এ internet চালু হবে')}catch(e){toast('হলো না: '+e.message)}}
 async function hsBlock(name,block){if(guard())return;const u=S.data.hsUsers.find(x=>x.name===name);
  if(!await askConfirm(name+(block?'-কে Block করবে?':'-কে Unblock করবে?')))return;
  try{await api('PATCH','ip/hotspot/user/'+u['.id'],{disabled:block?'yes':'no'});if(block){const a=(S.data.hsActive||[]).find(x=>x.user===name);if(a)await api('DELETE','ip/hotspot/active/'+a['.id']).catch(()=>{})}await refresh(true);toast('✅ হয়ে গেছে')}catch(e){toast('হলো না: '+e.message)}}
@@ -537,7 +545,7 @@ async function createHsUser(){if(guard())return;const up=await askUserPass('Hots
 async function botRestart(which){if(guard())return;if(!await askConfirm((which==='hs'?'Hotspot':'PPPoE')+' bot restart করবে? Customer disconnect হবে না।'))return;
  try{const main='owbot-'+which+'-main',flag=which==='hs'?'oHRunning':'oPRunning';await exec(':foreach j in=[/system script job find script='+main+'] do={/system script job remove $j}; :global '+flag+'; :set '+flag+' false; /system script run owbot-'+which+'-launch');toast('✅ '+(which==='hs'?'Hotspot':'PPPoE')+' bot restart হয়েছে')}catch(e){toast('Bot restart হলো না: '+e.message)}}
 async function doBackup(){if(guard())return;if(!await askConfirm('Router backup এখন নেবে?'))return;try{await api('POST','system/backup/save',{name:'app-backup'});const f=await api('GET','file?name=app-backup.backup');const one=Array.isArray(f)?f[0]:f;toast(one?'🗄 Backup হয়ে গেছে ('+fmtBytes(+one.size||0)+')':'⚠️ Backup file দেখা যাচ্ছে না')}catch(e){toast('Backup হলো না: '+e.message)}}
-const APP_VERSION='2.17';let APP_CODE=18;try{if(window.Bridge&&Bridge.appVersionCode)APP_CODE=Bridge.appVersionCode()}catch(e){}
+const APP_VERSION='2.18';let APP_CODE=19;try{if(window.Bridge&&Bridge.appVersionCode)APP_CODE=Bridge.appVersionCode()}catch(e){}
 const UPDATE_URL='https://raw.githubusercontent.com/mojahidrobi21-ctrl/mikrotik-control/main/update.json';
 let UPD=null;
 async function checkUpdate(manual){const ls=document.getElementById('loginUpdStatus');if(manual&&ls)ls.textContent='⏳ Update খুঁজছি…';try{
