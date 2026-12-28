@@ -54,17 +54,8 @@ canvas#wave{width:100%;height:104px;display:block;margin-top:6px}
 .orbit:before{content:"";position:absolute;inset:0;border-radius:50%;border:1px dashed rgba(125,211,252,.45);animation:spin 14s linear infinite}
 .orbit:after{content:"";position:absolute;inset:12px;border-radius:50%;border:1px solid rgba(236,72,153,.35);animation:spin 9s linear infinite reverse}
 
-/* v2.39 themes: 10 best, selectable anytime, saved */
+/* v2.40 themes: 10 best, selectable anytime, saved */
 body{--bg:#04060d;--panel:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.03));--row:rgba(255,255,255,.05);--text:#f4f7ff;--muted:#93a4c4;--accent:#ec4899;--accent2:#8b5cf6;--border:rgba(148,184,255,.22);--radius:24px;--font:Inter,system-ui,'Noto Sans Bengali',sans-serif;--nav:rgba(4,6,13,.94);--input:#0a1120}
-body[data-theme=ivory]{--bg:#f7f1e3;--panel:#fffdf7;--row:#fff8ea;--text:#2b2118;--muted:#7a6a55;--accent:#c99700;--accent2:#e7c65a;--border:#e5d5ae;--radius:20px;--font:Georgia,serif;--nav:rgba(255,253,247,.96);--input:#fff}
-body[data-theme=sunset]{--bg:#2a0e1e;--panel:linear-gradient(160deg,rgba(255,122,89,.22),rgba(120,20,70,.25));--row:rgba(255,140,90,.13);--text:#fff3ec;--muted:#f3b8a6;--accent:#ff7a59;--accent2:#ffb347;--border:rgba(255,160,110,.4);--radius:28px;--nav:rgba(42,14,30,.95);--input:#3a1428}
-body[data-theme=ocean]{--bg:#eef7ff;--panel:#ffffff;--row:#f0f8ff;--text:#0b2a4a;--muted:#5b7a99;--accent:#0ea5e9;--accent2:#2563eb;--border:#c7e3f7;--radius:22px;--nav:rgba(255,255,255,.96);--input:#fff}
-body[data-theme=violet]{--bg:#150826;--panel:linear-gradient(160deg,rgba(139,92,246,.28),rgba(76,29,149,.22));--row:rgba(167,139,250,.14);--text:#f3efff;--muted:#bda8f5;--accent:#a855f7;--accent2:#ec4899;--border:rgba(192,132,252,.42);--radius:18px;--nav:rgba(21,8,38,.95);--input:#22103f}
-body[data-theme=sapphire]{--bg:#020b24;--panel:linear-gradient(160deg,rgba(37,99,235,.30),rgba(8,47,120,.22));--row:rgba(59,130,246,.14);--text:#eaf2ff;--muted:#9db9e8;--accent:#3b82f6;--accent2:#06b6d4;--border:rgba(96,165,250,.42);--radius:26px;--nav:rgba(2,11,36,.95);--input:#071638}
-body[data-theme=champagne]{--bg:#100d08;--panel:linear-gradient(160deg,rgba(212,175,55,.18),rgba(40,32,16,.35));--row:rgba(212,175,55,.10);--text:#faf3dd;--muted:#c9b98a;--accent:#d4af37;--accent2:#f1d27a;--border:rgba(212,175,55,.42);--radius:16px;--font:Georgia,serif;--nav:rgba(16,13,8,.96);--input:#1c1710}
-body[data-theme=pearl]{--bg:#f4f4f8;--panel:#ffffff;--row:#fafaff;--text:#23233a;--muted:#7b7b96;--accent:#7c6cf0;--accent2:#f0a6c8;--border:#e2e2f2;--radius:24px;--nav:rgba(255,255,255,.96);--input:#fff}
-body[data-theme=prism]{--bg:#0a0618;--panel:linear-gradient(135deg,rgba(236,72,153,.20),rgba(56,189,248,.18),rgba(74,222,128,.14));--row:rgba(255,255,255,.07);--text:#ffffff;--muted:#c4c9f5;--accent:#ec4899;--accent2:#38bdf8;--border:rgba(255,255,255,.30);--radius:30px;--nav:rgba(10,6,24,.95);--input:#171233}
-body[data-theme=rgb]{--bg:#050505;--panel:linear-gradient(160deg,rgba(255,0,80,.16),rgba(0,255,170,.10),rgba(0,140,255,.16));--row:rgba(255,255,255,.06);--text:#f5fff9;--muted:#a8c8b8;--accent:#00ffaa;--accent2:#ff0050;--border:rgba(0,255,170,.38);--radius:14px;--font:'Courier New',monospace;--nav:rgba(5,5,5,.96);--input:#101010}
 body{background:var(--bg);color:var(--text);font-family:var(--font);transition:background .35s,color .35s}
 .panel{background:var(--panel);border-color:var(--border);border-radius:var(--radius)}
 .row{background:var(--row)!important;border:1px solid var(--border)!important}
@@ -81,37 +72,283 @@ label{color:var(--muted)}
 .themeBtn{padding:13px 10px;border-radius:16px;border:2px solid var(--border);background:var(--row);color:var(--text);font-weight:900;font-size:13px;text-align:left}
 .themeBtn.sel{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset}
 .themeBtn .sw{display:block;height:22px;border-radius:9px;margin-bottom:7px}
+
+/* v2.40 TRUE LAYOUT themes: nav/card/graph positions differ, not only color */
+.screen.on{display:flex;flex-direction:column}
+#scr-home>*{width:100%}
+/* 1 Aurora: floating bottom pill, graph first */
+body[data-theme=aurora] .nav{left:14px;right:14px;bottom:12px;border-radius:28px;border:1px solid var(--border);box-shadow:0 18px 44px rgba(0,0,0,.45)}
+body[data-theme=aurora] #wave{height:128px}
+/* 2 Ivory: TOP nav, users first, graph last, editorial rows */
+body[data-theme=ivory] .nav{top:0;bottom:auto;border-bottom:2px solid var(--border);border-top:0}
+body[data-theme=ivory] .wrap{padding-top:92px}
+body[data-theme=ivory] #scr-home>.panel:nth-child(1){order:4}body[data-theme=ivory] #scr-home>.grid2{order:2}body[data-theme=ivory] #scr-home>.panel:nth-child(4){order:1}body[data-theme=ivory] #health{order:3}
+body[data-theme=ivory] .row{border-radius:6px!important;border-left:5px solid var(--accent)!important}body[data-theme=ivory] #wave{height:72px}
+/* 3 Sunset: right vertical floating nav, line cards stacked, graph bottom */
+body[data-theme=sunset] .nav{left:auto;right:10px;top:50%;bottom:auto;transform:translateY(-50%);flex-direction:column;border-radius:30px;padding:12px 7px;gap:10px}
+body[data-theme=sunset] .wrap{padding-right:76px}
+body[data-theme=sunset] #scr-home>.grid2{grid-template-columns:1fr;order:1}body[data-theme=sunset] #scr-home>.panel:nth-child(1){order:4}body[data-theme=sunset] #scr-home>.panel:nth-child(4){order:2}body[data-theme=sunset] #health{order:3;grid-template-columns:1fr}
+body[data-theme=sunset] .row{border-radius:34px!important}body[data-theme=sunset] #wave{height:150px}
+/* 4 Ocean: top segmented nav, line cards first, graph second, clean list */
+body[data-theme=ocean] .nav{top:12px;left:14px;right:14px;bottom:auto;border-radius:20px;border:1px solid var(--border);box-shadow:0 12px 30px rgba(14,165,233,.22)}
+body[data-theme=ocean] .wrap{padding-top:100px}
+body[data-theme=ocean] #scr-home>.grid2{order:1}body[data-theme=ocean] #scr-home>.panel:nth-child(1){order:2}body[data-theme=ocean] #scr-home>.panel:nth-child(4){order:3}body[data-theme=ocean] #health{order:4}
+body[data-theme=ocean] .panel{box-shadow:0 8px 24px rgba(14,165,233,.14)}body[data-theme=ocean] #wave{height:92px}
+/* 5 Violet Gaming: LEFT side rail, users 2-column grid, graph right-tall */
+body[data-theme=violet] .nav{right:auto;left:10px;top:50%;bottom:auto;transform:translateY(-50%);flex-direction:column;border-radius:24px;padding:12px 7px;gap:10px}
+body[data-theme=violet] .wrap{padding-left:78px}
+body[data-theme=violet] #users{display:grid;grid-template-columns:1fr 1fr;gap:9px}body[data-theme=violet] #users .row{flex-direction:column;align-items:flex-start}
+body[data-theme=violet] #scr-home>.panel:nth-child(4){order:1}body[data-theme=violet] #scr-home>.panel:nth-child(1){order:2}body[data-theme=violet] #scr-home>.grid2{order:3}body[data-theme=violet] #wave{height:140px}
+/* 6 Sapphire: bottom nav square dock, health first, graph tall center */
+body[data-theme=sapphire] .nav{left:0;right:0;border-radius:0;padding:12px 2px}
+body[data-theme=sapphire] #health{order:1}body[data-theme=sapphire] #scr-home>.panel:nth-child(1){order:2}body[data-theme=sapphire] #scr-home>.grid2{order:3}body[data-theme=sapphire] #scr-home>.panel:nth-child(4){order:4}
+body[data-theme=sapphire] .panel{border-radius:10px}body[data-theme=sapphire] #wave{height:170px}
+/* 7 Champagne: top thin nav, arch cards, line cards vertical, graph middle */
+body[data-theme=champagne] .nav{top:0;bottom:auto;border-bottom:1px solid var(--accent)}
+body[data-theme=champagne] .wrap{padding-top:88px;max-width:430px}
+body[data-theme=champagne] .panel{border-radius:42px 42px 12px 12px}body[data-theme=champagne] #scr-home>.grid2{grid-template-columns:1fr;order:1}body[data-theme=champagne] #scr-home>.panel:nth-child(1){order:2}body[data-theme=champagne] #scr-home>.panel:nth-child(4){order:3}
+body[data-theme=champagne] .row{border-radius:28px 28px 8px 8px!important}body[data-theme=champagne] #wave{height:86px}
+/* 8 Pearl Bento: bottom nav, bento 2-col home tiles */
+body[data-theme=pearl] .nav{left:18px;right:18px;bottom:14px;border-radius:24px;box-shadow:0 16px 38px rgba(80,70,160,.22)}
+body[data-theme=pearl] #scr-home.on{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+body[data-theme=pearl] #scr-home>.panel:nth-child(1){grid-column:1/-1}body[data-theme=pearl] #scr-home>.grid2{grid-column:1/-1}body[data-theme=pearl] #scr-home>.panel:nth-child(4){grid-column:1/-1}body[data-theme=pearl] #health{grid-column:1/-1}
+body[data-theme=pearl] .panel{margin-top:0}body[data-theme=pearl] #wave{height:80px}
+/* 9 Prism: floating center nav, graph last big, users horizontal cards */
+body[data-theme=prism] .nav{left:50%;right:auto;transform:translateX(-50%);bottom:14px;border-radius:99px;padding:8px 14px;gap:8px;border:1px solid var(--border)}
+body[data-theme=prism] #scr-home>.grid2{order:1}body[data-theme=prism] #scr-home>.panel:nth-child(4){order:2}body[data-theme=prism] #health{order:3}body[data-theme=prism] #scr-home>.panel:nth-child(1){order:4}
+body[data-theme=prism] #users{display:flex;overflow-x:auto;gap:10px;padding-bottom:6px}body[data-theme=prism] #users .row{min-width:240px}
+body[data-theme=prism] #wave{height:160px}
+/* 10 RGB: right rail, square terminal, graph bottom, compact users */
+body[data-theme=rgb] .nav{left:auto;right:0;top:0;bottom:0;flex-direction:column;justify-content:center;gap:16px;border-left:2px solid var(--accent);padding:10px 6px}
+body[data-theme=rgb] .wrap{padding-right:72px;max-width:500px}
+body[data-theme=rgb] .panel,.row{border-radius:4px!important}body[data-theme=rgb] #scr-home>.panel:nth-child(4){order:1}body[data-theme=rgb] #scr-home>.grid2{order:2}body[data-theme=rgb] #health{order:3}body[data-theme=rgb] #scr-home>.panel:nth-child(1){order:4}
+body[data-theme=rgb] #wave{height:64px}body[data-theme=rgb] .row{padding:8px}
+
+/* v2.41 exact Best-10 themes: demo palette + FULL layout per theme (all screens) */
+.appHeader{display:flex;justify-content:space-between;align-items:center;gap:10px}
+body{--bg:#04060d}
+body[data-theme=aurora]{--bg:linear-gradient(160deg,#0b1026,#112233 55%,#0a2e2a);--panel:rgba(255,255,255,.09);--row:rgba(255,255,255,.07);--text:#f4f7ff;--muted:#a9b6d8;--accent:#38e1c6;--accent2:#7c6cff;--border:rgba(255,255,255,.22);--radius:26px;--nav:rgba(20,24,40,.72);--input:rgba(10,16,38,.78)}
+body[data-theme=ivory]{--bg:linear-gradient(165deg,#fffaf0,#f6ecd9);--panel:rgba(255,255,255,.85);--row:rgba(255,255,255,.72);--text:#2b2118;--muted:#8a7a63;--accent:#c9971c;--accent2:#2f7d5b;--border:rgba(160,130,70,.32);--radius:20px;--nav:rgba(255,250,240,.96);--input:#fff}
+body[data-theme=sunset]{--bg:linear-gradient(165deg,#2b1055,#7597de 130%);--panel:rgba(255,255,255,.14);--row:rgba(255,255,255,.10);--text:#fff7ef;--muted:#ffd9c2;--accent:#ff8a3d;--accent2:#ff3d7e;--border:rgba(255,220,190,.38);--radius:30px;--nav:rgba(43,16,85,.78);--input:rgba(43,16,85,.62)}
+body[data-theme=ocean]{--bg:linear-gradient(170deg,#eaf6ff,#ffffff);--panel:#ffffff;--row:#f4faff;--text:#0c2d48;--muted:#6b87a0;--accent:#0a84ff;--accent2:#00c2a8;--border:rgba(10,132,255,.20);--radius:22px;--nav:rgba(255,255,255,.96);--input:#fff;--font:-apple-system,Inter,system-ui,'Noto Sans Bengali',sans-serif}
+body[data-theme=violet]{--bg:linear-gradient(160deg,#170a33,#2d0a5e 60%,#0d1b4c);--panel:rgba(255,255,255,.08);--row:rgba(255,255,255,.07);--text:#f3efff;--muted:#b7a8e8;--accent:#a855f7;--accent2:#22d3ee;--border:rgba(190,150,255,.36);--radius:18px;--nav:rgba(23,10,51,.82);--input:rgba(35,16,80,.78)}
+body[data-theme=sapphire]{--bg:linear-gradient(155deg,#04122e,#073763 65%,#065a60);--panel:rgba(180,220,255,.10);--row:rgba(180,220,255,.08);--text:#eaf6ff;--muted:#9fc3e8;--accent:#38bdf8;--accent2:#34d399;--border:rgba(125,211,252,.38);--radius:28px;--nav:rgba(4,18,46,.88);--input:rgba(4,25,58,.78)}
+body[data-theme=champagne]{--bg:linear-gradient(160deg,#111111,#241c10 70%,#000000);--panel:rgba(255,220,150,.07);--row:rgba(255,220,150,.06);--text:#fdf6e3;--muted:#c9b48a;--accent:#e7c46a;--accent2:#b98a2f;--border:rgba(231,196,106,.42);--radius:16px;--nav:rgba(17,17,17,.96);--input:#1c1710}
+body[data-theme=pearl]{--bg:linear-gradient(170deg,#fdfbf7,#eef3f6);--panel:#ffffff;--row:#fbfcfd;--text:#17242e;--muted:#74828e;--accent:#0ea5a4;--accent2:#f59e0b;--border:rgba(23,36,46,.14);--radius:24px;--nav:rgba(255,255,255,.96);--input:#fff}
+body[data-theme=prism]{--bg:linear-gradient(150deg,#0f0c29,#302b63 55%,#24243e);--panel:rgba(255,255,255,.10);--row:rgba(255,255,255,.08);--text:#ffffff;--muted:#c7c9ff;--accent:#ff6ec7;--accent2:#4de3ff;--border:rgba(255,255,255,.32);--radius:32px;--nav:rgba(15,12,41,.80);--input:rgba(24,20,64,.78)}
+body[data-theme=rgb]{--bg:linear-gradient(155deg,#050505,#101828 60%,#1a0533);--panel:rgba(255,255,255,.07);--row:rgba(255,255,255,.06);--text:#f8fafc;--muted:#94a3b8;--accent:#22ff88;--accent2:#ff2ea6;--border:rgba(34,255,136,.40);--radius:14px;--nav:rgba(5,5,5,.94);--input:#101010;--font:Consolas,'Courier New',monospace}
+body{background:var(--bg);background-attachment:fixed}
+.panel{backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.nav{backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.nav button{min-width:0;line-height:1.25}
+.screen.on{display:flex;flex-direction:column}
+.screen>.panel,.screen>.grid2,.screen>.grid3,#ispRestore{width:100%}
+#ispRestore{order:2}
+.themeBtn .sw{border:1px solid var(--border)}
+/* 1 Aurora Glass: floating pill bottom, graph>lines>users>health, glass list */
+body[data-theme=aurora] .wrap{max-width:460px;padding:20px 16px 112px}
+body[data-theme=aurora] .nav{left:14px;right:14px;top:auto;bottom:12px;transform:none;flex-direction:row;border-radius:28px}
+body[data-theme=aurora] .homeGraph{order:1}body[data-theme=aurora] .homeLines{order:2}body[data-theme=aurora] #ispRestore{order:3}body[data-theme=aurora] .homeUsers{order:4}body[data-theme=aurora] #health{order:5}
+body[data-theme=aurora] #wave{height:128px}body[data-theme=aurora] .row{border-radius:24px!important}
+body[data-theme=aurora] .themeGrid{grid-template-columns:1fr 1fr}
+/* 2 Ivory Gold: editorial top nav, users>lines>health>graph, square ledger rows, picker list */
+body[data-theme=ivory] .wrap{max-width:470px;padding:96px 18px 34px}
+body[data-theme=ivory] .nav{left:0;right:0;top:0;bottom:auto;transform:none;flex-direction:row;border-radius:0}
+body[data-theme=ivory] .appHeader{border-bottom:2px solid var(--border);padding-bottom:14px}
+body[data-theme=ivory] .homeUsers{order:1}body[data-theme=ivory] .homeLines{order:2}body[data-theme=ivory] #ispRestore{order:3}body[data-theme=ivory] #health{order:4}body[data-theme=ivory] .homeGraph{order:5}
+body[data-theme=ivory] #wave{height:72px}body[data-theme=ivory] .panel{border-radius:8px;box-shadow:none}
+body[data-theme=ivory] .row{border-radius:6px!important;border-left:5px solid var(--accent)!important}
+body[data-theme=ivory] .themeGrid{grid-template-columns:1fr}body[data-theme=ivory] .themeBtn{border-radius:8px}
+/* 3 Sunset Warm: right floating rail, stacked lines>users>health>graph, pill rows */
+body[data-theme=sunset] .wrap{max-width:480px;padding:20px 82px 34px 16px}
+body[data-theme=sunset] .nav{left:auto;right:10px;top:50%;bottom:auto;transform:translateY(-50%);flex-direction:column;width:62px;border-radius:30px;padding:12px 5px;gap:12px}
+body[data-theme=sunset] .nav button{font-size:10px;padding:6px 1px}
+body[data-theme=sunset] .homeLines{order:1;grid-template-columns:1fr}body[data-theme=sunset] #ispRestore{order:2}body[data-theme=sunset] .homeUsers{order:3}body[data-theme=sunset] #health{order:4;grid-template-columns:1fr}body[data-theme=sunset] .homeGraph{order:5}
+body[data-theme=sunset] #wave{height:150px}body[data-theme=sunset] .row{border-radius:34px!important}
+body[data-theme=sunset] .themeGrid{grid-template-columns:1fr}body[data-theme=sunset] .act{flex-direction:column}
+/* 4 Ocean Clean: top segmented nav, lines>graph>users>health, clean white list */
+body[data-theme=ocean] .wrap{max-width:460px;padding:104px 16px 34px}
+body[data-theme=ocean] .nav{left:14px;right:14px;top:12px;bottom:auto;transform:none;flex-direction:row;border-radius:20px;border:1px solid var(--border)}
+body[data-theme=ocean] .homeLines{order:1}body[data-theme=ocean] #ispRestore{order:2}body[data-theme=ocean] .homeGraph{order:3}body[data-theme=ocean] .homeUsers{order:4}body[data-theme=ocean] #health{order:5}
+body[data-theme=ocean] #wave{height:92px}body[data-theme=ocean] .row{border-radius:18px!important}
+body[data-theme=ocean] .themeGrid{grid-template-columns:1fr 1fr}body[data-theme=ocean] .panel{box-shadow:0 8px 24px rgba(10,132,255,.13)}
+/* 5 Violet Gaming: left rail, users first as 2-col game cards, graph>lines>health */
+body[data-theme=violet] .wrap{max-width:500px;padding:20px 16px 34px 84px}
+body[data-theme=violet] .nav{left:10px;right:auto;top:50%;bottom:auto;transform:translateY(-50%);flex-direction:column;width:62px;border-radius:24px;padding:12px 5px;gap:12px}
+body[data-theme=violet] .nav button{font-size:10px;padding:6px 1px}
+body[data-theme=violet] .homeUsers{order:1}body[data-theme=violet] .homeGraph{order:2}body[data-theme=violet] .homeLines{order:3}body[data-theme=violet] #ispRestore{order:4}body[data-theme=violet] #health{order:5}
+body[data-theme=violet] #users,body[data-theme=violet] #allUsers,body[data-theme=violet] #hsUsers{display:grid;grid-template-columns:1fr 1fr;gap:9px;align-items:start}
+body[data-theme=violet] #users .row,body[data-theme=violet] #allUsers .row,body[data-theme=violet] #hsUsers .row{flex-direction:column;align-items:flex-start;border-radius:18px!important}
+body[data-theme=violet] #wave{height:140px}body[data-theme=violet] .themeGrid{grid-template-columns:1fr 1fr}
+/* 6 Liquid Sapphire: square bottom dock, health>graph tall>lines>users */
+body[data-theme=sapphire] .wrap{max-width:460px;padding:20px 16px 104px}
+body[data-theme=sapphire] .nav{left:0;right:0;top:auto;bottom:0;transform:none;flex-direction:row;border-radius:0;padding:12px 2px calc(12px + env(safe-area-inset-bottom))}
+body[data-theme=sapphire] #health{order:1}body[data-theme=sapphire] .homeGraph{order:2}body[data-theme=sapphire] .homeLines{order:3}body[data-theme=sapphire] #ispRestore{order:4}body[data-theme=sapphire] .homeUsers{order:5}
+body[data-theme=sapphire] #wave{height:170px}body[data-theme=sapphire] .panel{border-radius:12px}body[data-theme=sapphire] .row{border-radius:12px!important}
+body[data-theme=sapphire] .themeGrid{grid-template-columns:1fr 1fr 1fr}body[data-theme=sapphire] .themeBtn{font-size:11px;padding:10px 7px}
+/* 7 Champagne Noir: thin top nav, narrow arch luxury, stacked lines>graph>users>health */
+body[data-theme=champagne] .wrap{max-width:430px;padding:92px 18px 34px}
+body[data-theme=champagne] .nav{left:0;right:0;top:0;bottom:auto;transform:none;flex-direction:row;border-radius:0;border-bottom:1px solid var(--accent)}
+body[data-theme=champagne] .appHeader{text-align:center;flex-direction:column}
+body[data-theme=champagne] .homeLines{order:1;grid-template-columns:1fr}body[data-theme=champagne] #ispRestore{order:2}body[data-theme=champagne] .homeGraph{order:3}body[data-theme=champagne] .homeUsers{order:4}body[data-theme=champagne] #health{order:5;grid-template-columns:1fr}
+body[data-theme=champagne] #wave{height:86px}body[data-theme=champagne] .panel{border-radius:42px 42px 12px 12px}
+body[data-theme=champagne] .row{border-radius:28px 28px 8px 8px!important}body[data-theme=champagne] .themeGrid{grid-template-columns:1fr}
+/* 8 Pearl Bento: bottom pill, bento tiles, 2-col user/report tiles */
+body[data-theme=pearl] .wrap{max-width:480px;padding:20px 16px 112px}
+body[data-theme=pearl] .nav{left:18px;right:18px;top:auto;bottom:14px;transform:none;flex-direction:row;border-radius:24px}
+body[data-theme=pearl] #scr-home.on{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+body[data-theme=pearl] .homeGraph{grid-column:1/-1}body[data-theme=pearl] .homeLines{grid-column:1/-1;margin-top:0!important}
+body[data-theme=pearl] #ispRestore{grid-column:1/-1;margin-top:0!important}body[data-theme=pearl] .homeUsers{grid-column:1/-1}body[data-theme=pearl] #health{grid-column:1/-1;margin-top:0!important}
+body[data-theme=pearl] #scr-home .panel{margin-top:0}body[data-theme=pearl] #wave{height:80px}
+body[data-theme=pearl] #users,body[data-theme=pearl] #allUsers,body[data-theme=pearl] #hsUsers{display:grid;grid-template-columns:1fr 1fr;gap:9px;align-items:start}
+body[data-theme=pearl] #users .row,body[data-theme=pearl] #allUsers .row,body[data-theme=pearl] #hsUsers .row{flex-direction:column;align-items:flex-start;border-radius:22px!important}
+body[data-theme=pearl] .themeGrid{grid-template-columns:1fr 1fr}
+/* 9 Quantum Prism: center floating capsule, lines>horizontal users>health>big graph last */
+body[data-theme=prism] .wrap{max-width:470px;padding:20px 16px 112px}
+body[data-theme=prism] .nav{left:50%;right:auto;top:auto;bottom:14px;transform:translateX(-50%);flex-direction:row;width:min(430px,calc(100vw - 24px));border-radius:99px;padding:8px 10px;gap:4px;border:1px solid var(--border)}
+body[data-theme=prism] .homeLines{order:1}body[data-theme=prism] #ispRestore{order:2}body[data-theme=prism] .homeUsers{order:3}body[data-theme=prism] #health{order:4}body[data-theme=prism] .homeGraph{order:5}
+body[data-theme=prism] #users,body[data-theme=prism] #allUsers,body[data-theme=prism] #hsUsers{display:flex;overflow-x:auto;gap:10px;padding-bottom:8px;align-items:flex-start}
+body[data-theme=prism] #users .row,body[data-theme=prism] #allUsers .row,body[data-theme=prism] #hsUsers .row{min-width:248px;border-radius:30px!important}
+body[data-theme=prism] #wave{height:160px}body[data-theme=prism] .themeGrid{grid-template-columns:1fr 1fr}
+/* 10 RGB Overdrive: full right terminal rail, users>lines>health>compact graph, square mono */
+body[data-theme=rgb] .wrap{max-width:500px;padding:20px 78px 34px 14px}
+body[data-theme=rgb] .nav{left:auto;right:0;top:0;bottom:0;transform:none;flex-direction:column;justify-content:center;width:64px;gap:16px;border-left:2px solid var(--accent);padding:10px 4px;border-radius:0}
+body[data-theme=rgb] .nav button{font-size:10px;padding:6px 1px}
+body[data-theme=rgb] .homeUsers{order:1}body[data-theme=rgb] .homeLines{order:2}body[data-theme=rgb] #ispRestore{order:3}body[data-theme=rgb] #health{order:4}body[data-theme=rgb] .homeGraph{order:5}
+body[data-theme=rgb] #wave{height:64px}body[data-theme=rgb] .panel,body[data-theme=rgb] .row,body[data-theme=rgb] .btn,body[data-theme=rgb] .btn2,body[data-theme=rgb] input{border-radius:4px!important}
+body[data-theme=rgb] .row{padding:8px}body[data-theme=rgb] .themeGrid{grid-template-columns:1fr}body[data-theme=rgb] .themeBtn{border-radius:4px}
+
+/* v2.42 login: beautiful per selected theme, full layout (not color only) */
+#login{display:flex;flex-direction:column;gap:12px;min-height:calc(100vh - 54px);justify-content:center;padding:10px 0 28px;position:relative}
+#login:before,#login:after{content:"";position:absolute;border-radius:50%;pointer-events:none;filter:blur(2px);opacity:.75}
+#login:before{width:190px;height:190px;right:-72px;top:18px;background:radial-gradient(circle,var(--accent),transparent 68%)}
+#login:after{width:160px;height:160px;left:-70px;bottom:70px;background:radial-gradient(circle,var(--accent2),transparent 68%)}
+.loginHero,.loginPanel{position:relative;z-index:1}
+.loginHero{text-align:center;padding:18px 8px 4px;animation:rise .65s ease both}
+.loginEyebrow{font-size:12px;letter-spacing:.24em;color:var(--accent);font-weight:950;margin-top:16px}
+.loginTitle{font-size:36px;line-height:1.05;font-weight:950;letter-spacing:-.035em;color:var(--text)}
+.loginSub{margin-top:6px}
+.loginThemeBadge{display:inline-flex;gap:7px;align-items:center;margin-top:11px;padding:6px 11px;border:1px solid var(--border);border-radius:99px;background:var(--row);color:var(--text);font-size:12px;font-weight:900;backdrop-filter:blur(10px)}
+.loginThemeBadge i{width:9px;height:9px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 0 12px var(--accent)}
+#login .orbit{width:126px;height:126px}
+#login .logoO{inset:13px;width:auto;height:auto;background:radial-gradient(circle at 32% 26%,#fff8,var(--accent) 42%,var(--accent2) 78%);border-color:var(--accent);box-shadow:0 18px 48px var(--border),0 0 34px var(--accent)}
+#login .orbit:before{border-color:var(--accent)}#login .orbit:after{border-color:var(--accent2)}
+.loginPanel{margin-top:0!important;padding:18px}
+.loginPanelTitle{font-size:17px;font-weight:950;display:flex;align-items:center;gap:8px}
+.loginField{margin-top:13px}.loginField:first-child{margin-top:0}
+.loginField label{display:flex;justify-content:space-between;align-items:center}
+#login input{padding:15px 16px;border-radius:16px;outline:none;transition:border-color .2s,box-shadow .2s,transform .2s}
+#login input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--border);transform:translateY(-1px)}
+.loginActions{display:grid;gap:10px;margin-top:17px}
+.loginConnect{width:100%;padding:16px;font-size:16px;letter-spacing:.08em;box-shadow:0 14px 32px var(--border)}
+.loginSecondary{display:grid;grid-template-columns:1fr 1.35fr;gap:10px}
+.loginSecondary button{width:100%}
+#loginUpdBtn{border-color:var(--accent);color:var(--accent)}
+#loginErr{min-height:20px;color:#f87171;margin-top:10px;font-size:14px;text-align:center;font-weight:750}
+#profiles .row{background:linear-gradient(135deg,var(--row),transparent)!important;border-color:var(--border)!important}
+.loginThemePicker{position:relative;z-index:1;display:flex;gap:8px;overflow-x:auto;padding:3px 2px 7px;scrollbar-width:none}
+.loginThemePicker::-webkit-scrollbar{display:none}
+.loginThemeDot{flex:0 0 auto;width:42px;height:42px;border-radius:50%;border:2px solid var(--border);padding:3px;background:var(--panel);box-shadow:0 8px 20px rgba(0,0,0,.16)}
+.loginThemeDot span{display:block;width:100%;height:100%;border-radius:50%}
+.loginThemeDot.sel{border-color:var(--accent);transform:scale(1.1);box-shadow:0 0 0 3px var(--border),0 10px 24px rgba(0,0,0,.22)}
+/* 1 Aurora Glass: centered floating glass, pill actions */
+body[data-theme=aurora] #login .loginPanel{border-radius:30px;background:linear-gradient(160deg,rgba(255,255,255,.15),rgba(255,255,255,.05))}
+body[data-theme=aurora] #login input,body[data-theme=aurora] .loginConnect,body[data-theme=aurora] .loginSecondary button{border-radius:99px}
+/* 2 Ivory Gold: editorial left, square ledger, saved first */
+body[data-theme=ivory] #login{justify-content:flex-start;padding-top:8px;margin-top:-62px}
+body[data-theme=ivory] .loginHero{text-align:left;border-bottom:2px solid var(--border);padding-bottom:16px}
+body[data-theme=ivory] #login .orbit{margin:0;width:82px;height:82px}body[data-theme=ivory] #login .logoO{inset:8px;border-radius:8px;font-size:38px}body[data-theme=ivory] #login .logoO small{bottom:9px;font-size:8px}
+body[data-theme=ivory] .loginTitle{font-family:Georgia,serif;font-size:39px}body[data-theme=ivory] #profilesPanel{order:2}body[data-theme=ivory] .loginForm{order:3}body[data-theme=ivory] .loginThemePicker{order:4}
+body[data-theme=ivory] .loginPanel,body[data-theme=ivory] #login input,body[data-theme=ivory] .loginConnect,body[data-theme=ivory] .loginSecondary button{border-radius:7px;box-shadow:none}
+body[data-theme=ivory] .loginSecondary{grid-template-columns:1fr}
+/* 3 Sunset Warm: right rail space, sun logo, pill stacked */
+body[data-theme=sunset] #login{padding-right:0}
+body[data-theme=sunset] #login .orbit{width:142px;height:142px}body[data-theme=sunset] #login .logoO{border-radius:50% 50% 46% 54%}
+body[data-theme=sunset] .loginPanel{border-radius:36px}body[data-theme=sunset] #login input,body[data-theme=sunset] .loginConnect,body[data-theme=sunset] .loginSecondary button{border-radius:99px}
+body[data-theme=sunset] .loginSecondary{grid-template-columns:1fr}body[data-theme=sunset] .loginThemePicker{flex-direction:column;position:absolute;right:-64px;top:50%;transform:translateY(-50%);overflow:visible}
+/* 4 Ocean Clean: compact top brand, white card, segmented secondary */
+body[data-theme=ocean] #login{justify-content:flex-start;padding-top:4px;margin-top:-72px}
+body[data-theme=ocean] .loginHero{display:grid;grid-template-columns:76px 1fr;text-align:left;align-items:center;column-gap:14px}
+body[data-theme=ocean] #login .orbit{width:76px;height:76px;grid-row:1/5;margin:0}body[data-theme=ocean] #login .logoO{inset:7px;border-radius:24px;font-size:36px}body[data-theme=ocean] #login .logoO small{bottom:8px;font-size:8px}
+body[data-theme=ocean] .loginEyebrow{margin-top:0}body[data-theme=ocean] .loginTitle{font-size:31px}.loginThemeBadge{justify-self:start}
+body[data-theme=ocean] .loginPanel{border-radius:24px;box-shadow:0 16px 42px rgba(10,132,255,.14)}body[data-theme=ocean] .loginSecondary{background:var(--row);padding:5px;border-radius:17px}body[data-theme=ocean] .loginSecondary button{border:0}
+/* 5 Violet Gaming: left rail, angled game panels */
+body[data-theme=violet] #login{padding-left:0}
+body[data-theme=violet] .loginHero{text-align:left}body[data-theme=violet] #login .orbit{margin:0;width:112px;height:112px}body[data-theme=violet] #login .logoO{border-radius:26px;transform:rotate(-4deg)}
+body[data-theme=violet] .loginPanel{border-radius:18px;clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px))}
+body[data-theme=violet] .loginThemePicker{flex-direction:column;position:absolute;left:-66px;top:50%;transform:translateY(-50%);overflow:visible}
+body[data-theme=violet] .loginConnect{text-transform:uppercase;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)}
+/* 6 Liquid Sapphire: health-like top badge, tall glass, square dock actions */
+body[data-theme=sapphire] #login .orbit{width:150px;height:150px}body[data-theme=sapphire] #login .logoO{clip-path:polygon(50% 0,93% 25%,93% 75%,50% 100%,7% 75%,7% 25%);border-radius:0}
+body[data-theme=sapphire] .loginPanel{border-radius:14px;background:linear-gradient(165deg,rgba(125,211,252,.18),rgba(255,255,255,.04))}
+body[data-theme=sapphire] #login input,body[data-theme=sapphire] .loginConnect,body[data-theme=sapphire] .loginSecondary button{border-radius:10px}
+body[data-theme=sapphire] .loginThemePicker{justify-content:center}
+/* 7 Champagne Noir: narrow arch luxury, serif center */
+body[data-theme=champagne] #login{max-width:390px;margin:-58px auto 0;width:100%}
+body[data-theme=champagne] .loginTitle{font-family:Georgia,serif;font-weight:700}
+body[data-theme=champagne] #login .logoO{border-radius:50% 50% 14px 14px}
+body[data-theme=champagne] .loginPanel{border-radius:44px 44px 14px 14px;padding-top:24px}
+body[data-theme=champagne] #login input,body[data-theme=champagne] .loginConnect,body[data-theme=champagne] .loginSecondary button{border-radius:12px}
+body[data-theme=champagne] .loginSecondary{grid-template-columns:1fr}
+/* 8 Pearl Bento: bento tiles, blob logo, two-column fields/actions */
+body[data-theme=pearl] #login .logoO{border-radius:58% 42% 55% 45%/48% 58% 42% 52%}
+body[data-theme=pearl] .loginPanel{border-radius:26px;box-shadow:0 14px 36px rgba(23,36,46,.10)}
+body[data-theme=pearl] .loginForm{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+body[data-theme=pearl] .loginField{margin-top:0}body[data-theme=pearl] .loginField.passField,body[data-theme=pearl] .loginActions,body[data-theme=pearl] #loginErr{grid-column:1/-1}
+body[data-theme=pearl] .loginThemePicker{justify-content:center}
+/* 9 Quantum Prism: capsule, horizontal saved, iridescent */
+body[data-theme=prism] #login .logoO{background:conic-gradient(from 210deg,#ff6ec7,#7c6cff,#4de3ff,#34d399,#facc15,#ff6ec7)}
+body[data-theme=prism] .loginPanel{border-radius:34px;background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.05))}
+body[data-theme=prism] #login input,body[data-theme=prism] .loginConnect,body[data-theme=prism] .loginSecondary button{border-radius:99px}
+body[data-theme=prism] .loginThemePicker{justify-content:center}
+/* 10 RGB Overdrive: right terminal rail, square mono, compact left */
+body[data-theme=rgb] #login{padding-right:0;justify-content:flex-start}
+body[data-theme=rgb] .loginHero{text-align:left}body[data-theme=rgb] #login .orbit{margin:0;width:92px;height:92px}body[data-theme=rgb] #login .logoO{inset:8px;border-radius:4px;font-size:42px}body[data-theme=rgb] #login .logoO small{bottom:10px}
+body[data-theme=rgb] .loginTitle{text-transform:uppercase;font-size:30px}
+body[data-theme=rgb] .loginPanel,body[data-theme=rgb] #login input,body[data-theme=rgb] .loginConnect,body[data-theme=rgb] .loginSecondary button,body[data-theme=rgb] .loginThemeBadge{border-radius:4px!important}
+body[data-theme=rgb] .loginThemePicker{flex-direction:column;position:absolute;right:-62px;top:50%;transform:translateY(-50%);overflow:visible}
+body[data-theme=rgb] .loginThemeDot,body[data-theme=rgb] .loginThemeDot span{border-radius:4px}
+@media(max-width:380px){.loginTitle{font-size:32px}.loginSecondary{grid-template-columns:1fr}body[data-theme=pearl] .loginForm{grid-template-columns:1fr}body[data-theme=pearl] .loginField{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){#login .orbit:before,#login .orbit:after{animation:none}}
 </style></head><body><div class="wrap">
 <div id="login">
- <div style="text-align:center;padding:30px 0 8px">
- <div class="orbit"><div class="logoO">O<small>WI-FI</small></div></div>
- <div style="font-size:12px;letter-spacing:.22em;color:#f9a8d4;font-weight:900;margin-top:18px">OPENWRT WI-FI</div>
- <div style="font-size:33px;font-weight:950;letter-spacing:-.03em">OpenWRT Control</div><div class="small">v2.39 · password শুধু এই phone-এই থাকবে</div></div>
- <div class="panel" id="profilesPanel" style="display:none"><b style="font-size:16px">💾 Saved Router</b>
+ <div class="loginHero">
+  <div class="orbit"><div class="logoO">O<small>WI-FI</small></div></div>
+  <div class="loginEyebrow">OPENWRT WI-FI</div>
+  <div class="loginTitle">OpenWRT Control</div>
+  <div class="small loginSub">v2.42 · password শুধু এই phone-এই থাকবে</div>
+  <div class="loginThemeBadge"><i></i><span id="loginThemeName">Theme</span></div>
+ </div>
+ <div class="loginThemePicker" id="loginThemePicker" aria-label="Theme বাছো"></div>
+ <div class="panel loginPanel" id="profilesPanel" style="display:none"><div class="loginPanelTitle">💾 Saved Router</div>
   <div class="small">একবার save — পরেরবার শুধু tap করলেই connect</div><div id="profiles"></div></div>
- <div class="panel"><label>Router Address</label><input id="addr" value="10.10.10.1">
- <label style="display:block;margin-top:12px">Username</label><input id="user" value="mojahid">
- <label style="display:block;margin-top:12px">Password</label><input id="pass" type="password" placeholder="MikroTik password">
- <button class="btn" style="width:100%;margin-top:16px" onclick="doLogin()">CONNECT</button>
- <button class="btn2" style="width:100%;margin-top:10px" onclick="demo()">Demo দেখুন</button>
- <button class="btn2" id="loginUpdBtn" style="width:100%;margin-top:10px;border-color:#38bdf8;color:#7dd3fc" onclick="checkUpdate(true)">⬆️ Update check (mobile data-তেও চলবে)</button>
- <div id="loginUpdStatus" class="small" style="margin-top:8px;text-align:center"></div>
- <div id="loginErr" style="color:#fca5a5;margin-top:10px;font-size:14px"></div></div>
+ <div class="panel loginPanel loginForm">
+  <div class="loginField"><label for="addr">Router Address <span>📡</span></label><input id="addr" value="10.10.10.1" autocomplete="off"></div>
+  <div class="loginField"><label for="user">Username <span>👤</span></label><input id="user" value="mojahid" autocomplete="username"></div>
+  <div class="loginField passField"><label for="pass">Password <span>🔐</span></label><input id="pass" type="password" placeholder="MikroTik password" autocomplete="current-password"></div>
+  <div class="loginActions">
+   <button class="btn loginConnect" onclick="doLogin()">CONNECT</button>
+   <div class="loginSecondary"><button class="btn2" onclick="demo()">Demo দেখুন</button>
+   <button class="btn2" id="loginUpdBtn" onclick="checkUpdate(true)">⬆️ Update check</button></div>
+   <div id="loginUpdStatus" class="small" style="text-align:center"></div>
+  </div>
+  <div id="loginErr"></div>
+ </div>
 </div>
 
 <div id="app" style="display:none">
- <div style="display:flex;justify-content:space-between;align-items:center">
+ <div class="appHeader">
   <div><div style="font-size:11px;letter-spacing:.22em;color:#7dd3fc;font-weight:900">OPENWRT WI-FI</div>
   <div style="font-size:27px;font-weight:950;letter-spacing:-.03em">OpenWRT Control</div><div class="small" id="sub">hEX S · live network</div></div>
   <div style="display:flex;gap:8px;align-items:center"><button class="btn2" style="padding:10px 12px;border-radius:99px" onclick="go('more',document.querySelectorAll('.nav button')[4])">🎨</button><button id="refreshBtn" class="btn2" style="padding:10px 14px;border-radius:99px" onclick="manualRefresh()">🔄 Refresh</button><span class="pill" id="livePill" style="background:rgba(74,222,128,.14);color:#4ade80;border:1px solid rgba(74,222,128,.4)">● LIVE</span></div></div>
  <div id="demoBanner" style="display:none;margin-top:12px;background:#451a03;color:#fbbf24;border-radius:14px;padding:10px 14px;font-weight:800">DEMO — আসল data না, action বন্ধ</div>
 
  <section class="screen on" id="scr-home">
-  <div class="panel">
+  <div class="panel homeGraph">
    <div style="display:flex;justify-content:space-between;align-items:baseline"><span class="small" style="font-weight:800">Live traffic</span><b id="totSpeed" style="font-size:17px">--</b></div>
    <canvas id="wave"></canvas>
    <div style="display:flex;gap:16px;font-size:13px;font-weight:800"><span style="color:#fbbf24">● SIM POE2 <b id="simTot">--</b></span><span style="color:#38bdf8">● ISP POE1 <b id="ispTot">--</b></span><span style="margin-left:auto" class="small" id="updAt"></span></div></div>
-  <div class="grid2" style="margin-top:12px">
+  <div class="grid2 homeLines" style="margin-top:12px">
    <div class="panel" id="simCard" style="margin:0;cursor:pointer;background:linear-gradient(150deg,rgba(245,158,11,.34),rgba(239,68,68,.14));border-color:rgba(251,191,36,.5)">
     <div style="display:flex;justify-content:space-between;align-items:center"><b>🟠 SIM</b><span class="pill" style="background:rgba(255,247,237,.92);color:#9a3412">POE2</span></div>
     <div style="font-size:27px;font-weight:950;margin-top:10px" id="simSpeed">--</div><div style="color:#fde68a;font-size:12px;line-height:1.6" id="simMeta">tap করো</div>
@@ -121,7 +358,7 @@ label{color:var(--muted)}
     <div style="font-size:27px;font-weight:950;margin-top:10px" id="ispSpeed">--</div><div style="color:#bae6fd;font-size:12px;line-height:1.6" id="ispMeta">tap করো</div>
     <div class="detail" id="ispDetail"></div></div></div>
   <div id="ispRestore" style="display:none;margin-top:12px;background:linear-gradient(135deg,rgba(56,189,248,.28),rgba(34,197,94,.16));border:1px solid #38bdf8;border-radius:18px;padding:14px"><b style="font-size:16px">🔵 ISP internet আছে, কিন্তু user SIM দিয়ে চলছে</b><div class="small" id="ispRestoreTxt" style="margin:6px 0"></div><button class="btn" style="width:100%" onclick="allToIsp()">🔵 সবাইকে ISP-তে দাও</button></div>
-  <div class="panel"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:17px">PPPoE users</b><span class="pill" style="background:rgba(148,184,255,.14);color:#c6d2ea" id="onlineCount">-- ONLINE</span></div>
+  <div class="panel homeUsers"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:17px">PPPoE users</b><span class="pill" style="background:rgba(148,184,255,.14);color:#c6d2ea" id="onlineCount">-- ONLINE</span></div>
    <div id="users"></div></div>
   <div class="grid3" style="margin-top:12px" id="health"></div>
  </section>
@@ -139,7 +376,7 @@ label{color:var(--muted)}
    <div class="act"><button class="btn2" onclick="botRestart('hs')">🔄 Hotspot bot restart</button><button class="btn2" onclick="botRestart('ppp')">🔄 PPPoE bot restart</button></div>
    <div class="act"><button class="btn2" onclick="doBackup()">🗄 Backup এখন নাও</button><button class="btn2" onclick="checkUpdate(true)">⬆️ Update check</button></div>
    <div class="act"><button class="btn2" onclick="logout()">Logout</button></div>
-   <div class="small" style="margin-top:10px">OpenWRT Control v2.39 · Developer: Mujahid</div></div>
+   <div class="small" style="margin-top:10px">OpenWRT Control v2.42 · Developer: Mujahid</div></div>
  </section>
 </div></div>
 <div class="toast" id="toast"></div>
@@ -197,7 +434,7 @@ function saveProfile(){const i=PROFILES.findIndex(p=>p.addr===S.addr&&p.user===S
  if(i>=0)PROFILES[i]=rec;else PROFILES.push(rec);persistProfiles();renderProfiles()}
 function renderProfiles(){const box=$('profiles');if(!box)return;
  $('profilesPanel').style.display=PROFILES.length?'block':'none';
- box.innerHTML=PROFILES.map((p,i)=>`<div class="row" style="background:linear-gradient(135deg,rgba(56,189,248,.20),rgba(168,85,247,.12));border-color:rgba(125,211,252,.4)">
+ box.innerHTML=PROFILES.map((p,i)=>`<div class="row">
   <div style="font-size:26px">📡</div><div style="flex:1" onclick="connectProfile(${i})"><b>${esc(p.addr)}</b>
   <div class="small">${esc(p.user)} · tap করলেই connect</div></div>
   <button class="btn2" style="padding:8px 11px" onclick="delProfile(${i})">🗑</button></div>`).join('')}
@@ -993,7 +1230,7 @@ async function zoneDel(mac,serial,block){if(guard())return;if(!await askConfirm(
 async function botRestart(which){if(guard())return;if(!await askConfirm((which==='hs'?'Hotspot':'PPPoE')+' bot restart করবে? Customer-এর সংযোগ কাটবে না।'))return;
  try{const main='owbot-'+which+'-main',flag=which==='hs'?'oHRunning':'oPRunning';await exec(':foreach j in=[/system script job find script='+main+'] do={/system script job remove $j}; :global '+flag+'; :set '+flag+' false; /system script run owbot-'+which+'-launch');toast('✅ '+(which==='hs'?'Hotspot':'PPPoE')+' bot restart হয়েছে')}catch(e){toast('Bot restart হলো না: '+e.message)}}
 async function doBackup(){if(guard())return;if(!await askConfirm('Router backup এখন নেবে?'))return;try{await api('POST','system/backup/save',{name:'app-backup'});const f=await api('GET','file?name=app-backup.backup');const one=Array.isArray(f)?f[0]:f;toast(one?'🗄 Backup হয়ে গেছে ('+fmtBytes(+one.size||0)+')':'⚠️ Backup file দেখা যাচ্ছে না')}catch(e){toast('Backup হলো না: '+e.message)}}
-const APP_VERSION='2.39';let APP_CODE=40;try{if(window.Bridge&&Bridge.appVersionCode)APP_CODE=Bridge.appVersionCode()}catch(e){}
+const APP_VERSION='2.42';let APP_CODE=43;try{if(window.Bridge&&Bridge.appVersionCode)APP_CODE=Bridge.appVersionCode()}catch(e){}
 const UPDATE_URL='https://raw.githubusercontent.com/mojahidrobi21-ctrl/mikrotik-control/main/update.json';
 let UPD=null,UPD_CHECKING=false,UPD_DOWNLOADING=false,UPD_WATCH=null;
 async function checkUpdate(manual){if(UPD_CHECKING)return;UPD_CHECKING=true;const ls=document.getElementById('loginUpdStatus');if(manual&&ls)ls.textContent='⏳ Update খুঁজছি…';const ctl=('AbortController' in window)?new AbortController():null;const timer=ctl?setTimeout(()=>ctl.abort(),8000):null;try{
@@ -1019,6 +1256,6 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdat
 
 const THEMES=[['aurora','1. Aurora Glass','linear-gradient(90deg,#38bdf8,#ec4899,#8b5cf6)'],['ivory','2. Ivory Gold','linear-gradient(90deg,#f7f1e3,#c99700)'],['sunset','3. Sunset Warm','linear-gradient(90deg,#ff7a59,#ffb347)'],['ocean','4. Ocean Clean','linear-gradient(90deg,#0ea5e9,#2563eb)'],['violet','5. Violet Gaming','linear-gradient(90deg,#a855f7,#ec4899)'],['sapphire','6. Liquid Sapphire','linear-gradient(90deg,#2563eb,#06b6d4)'],['champagne','7. Champagne Noir','linear-gradient(90deg,#100d08,#d4af37)'],['pearl','8. Pearl Bento','linear-gradient(90deg,#ffffff,#7c6cf0,#f0a6c8)'],['prism','9. Quantum Prism','linear-gradient(90deg,#ec4899,#38bdf8,#4ade80)'],['rgb','10. RGB Overdrive','linear-gradient(90deg,#ff0050,#00ffaa,#008cff)']];
 function applyTheme(n){if(!THEMES.some(t=>t[0]===n))n='aurora';document.body.dataset.theme=n;try{localStorage.setItem('mcTheme',n)}catch(e){}renderThemes()}
-function renderThemes(){const g=$('themeGrid');if(!g)return;const cur=document.body.dataset.theme||'aurora';g.innerHTML=THEMES.map(t=>`<button class="themeBtn${t[0]===cur?' sel':''}" onclick="applyTheme('${t[0]}')"><span class="sw" style="background:${t[2]}"></span>${t[1]}${t[0]===cur?' ✓':''}</button>`).join('')}
+function renderThemes(){const cur=document.body.dataset.theme||'aurora';const g=$('themeGrid');if(g)g.innerHTML=THEMES.map(t=>`<button class="themeBtn${t[0]===cur?' sel':''}" onclick="applyTheme('${t[0]}')"><span class="sw" style="background:${t[2]}"></span>${t[1]}${t[0]===cur?' ✓':''}</button>`).join('');const lp=$('loginThemePicker');if(lp)lp.innerHTML=THEMES.map(t=>`<button class="loginThemeDot${t[0]===cur?' sel':''}" title="${t[1]}" aria-label="${t[1]}" onclick="applyTheme('${t[0]}')"><span style="background:${t[2]}"></span></button>`).join('');const ln=$('loginThemeName');if(ln){const t=THEMES.find(x=>x[0]===cur);ln.textContent=t?t[1]:'Theme'}}
 try{applyTheme(localStorage.getItem('mcTheme')||'aurora')}catch(e){applyTheme('aurora')}
 </script></body></html>
