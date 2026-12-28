@@ -58,7 +58,7 @@ canvas#wave{width:100%;height:104px;display:block;margin-top:6px}
  <div style="text-align:center;padding:30px 0 8px">
  <div class="orbit"><div class="logoO">O<small>WI-FI</small></div></div>
  <div style="font-size:12px;letter-spacing:.22em;color:#f9a8d4;font-weight:900;margin-top:18px">OPENWRT WI-FI</div>
- <div style="font-size:33px;font-weight:950;letter-spacing:-.03em">OpenWRT Control</div><div class="small">v2.34 · password শুধু এই phone-এই থাকবে</div></div>
+ <div style="font-size:33px;font-weight:950;letter-spacing:-.03em">OpenWRT Control</div><div class="small">v2.35 · password শুধু এই phone-এই থাকবে</div></div>
  <div class="panel" id="profilesPanel" style="display:none"><b style="font-size:16px">💾 Saved Router</b>
   <div class="small">একবার save — পরেরবার শুধু tap করলেই connect</div><div id="profiles"></div></div>
  <div class="panel"><label>Router Address</label><input id="addr" value="10.10.10.1">
@@ -110,7 +110,7 @@ canvas#wave{width:100%;height:104px;display:block;margin-top:6px}
    <div class="act"><button class="btn2" onclick="botRestart('hs')">🔄 Hotspot bot restart</button><button class="btn2" onclick="botRestart('ppp')">🔄 PPPoE bot restart</button></div>
    <div class="act"><button class="btn2" onclick="doBackup()">🗄 Backup এখন নাও</button><button class="btn2" onclick="checkUpdate(true)">⬆️ Update check</button></div>
    <div class="act"><button class="btn2" onclick="logout()">Logout</button></div>
-   <div class="small" style="margin-top:10px">OpenWRT Control v2.34 · Developer: Mujahid</div></div>
+   <div class="small" style="margin-top:10px">OpenWRT Control v2.35 · Developer: Mujahid</div></div>
  </section>
 </div></div>
 <div class="toast" id="toast"></div>
@@ -426,23 +426,20 @@ function carryTxt(carry){return carry==='both'?'🔵🟠 ISP+SIM দুটোই
 /* Carrying line from live truth. isp-only never SIM; sim falls back to
    ISP when SIM is gone; allow load-balances both (one down => other). */
 function carryOf(mode,c){if(!c.act)return mode==='allow'?'both':mode;
- /* Carrying line is where the user is assigned/routed. A missing route
-    reply or a dead line does NOT make carry 'none': the card still
-    shows its line (so line user-counts stay true) and the separate
-    ping-based badge says Internet নেই only when ping really fails.
-    Screenshot 2026-12-28: ISP ping 6ms + traffic, yet every card said
-    Internet নেই and both lines showed 0 users because route data was
-    empty and ispOk=false was treated as carry='none'. */
- if(mode==='isp'){if(c.liveSim&&!c.liveIsp)return'sim';if(c.simMember)return c.simEgress||'sim';if(c.mainEgress==='sim')return'sim';return'isp'}
- if(c.liveIsp&&c.liveSim)return'both';
+ /* Owner rule 2026-12-28, exact: ISP-only user stays on ISP — never
+    SIM, even if a stale live list/main route says SIM; ISP down =>
+    card still shows ISP POE1 + separate Internet nei badge.
+    SIM user: SIM while SIM route egress is SIM; SIM gone (egress
+    ISP) => ISP rescue at once. Allow: both lines load balance. */
+ if(mode==='isp')return'isp';
  if(mode==='allow'){
-  if(c.liveIsp)return'isp';if(c.liveSim)return'sim';
-  return c.linemodeLive?'both':(c.simMember?(c.simEgress||'sim'):'isp')}
- /* sim mode: ow-sim route egress is traffic truth and overrides a
-    stale live display list; ISP rescue when SIM gone */
- if(c.simMember&&c.simEgress)return c.simEgress;
- if(c.liveSim&&!c.liveIsp)return'sim';if(c.liveIsp&&!c.liveSim)return'isp';
- return c.simMember?'sim':'isp'}
+  if(c.liveIsp&&c.liveSim)return'both';
+  if(c.liveIsp&&!c.liveSim&&c.hasLive)return'isp';
+  if(c.liveSim&&!c.liveIsp&&c.hasLive)return'sim';
+  return c.linemodeLive?'both':'isp'}
+ if(c.simEgress)return c.simEgress;
+ if(c.liveIsp&&!c.liveSim)return'isp';
+ return'sim'}
 function carryDead(carry,act,ispOk,simOk,trafficKbps){if(!act)return false;
  /* Real user traffic is proof of internet even if ICMP fails. */
  if((trafficKbps||0)>=400)return false;
@@ -646,7 +643,7 @@ async function refresh(force){if(document.hidden&&!force)return false;if(S.busy)
    <div style="line-height:1.9;margin-top:8px;border-top:1px solid rgba(255,255,255,.18);padding-top:8px"><b>এই মাস</b>${poe.start?' ('+esc(poe.start)+' থেকে)':''}<br>⬇ Download ${fmtBytes(a[2].monDown)} · ⬆ Upload ${fmtBytes(a[2].monUp)}<br>মোট <b style="font-size:18px">${fmtBytes(a[2].monDown+a[2].monUp)}</b></div></div>`).join(''));
  $('onlineCount').textContent=counts.online+' ONLINE';
  const simOn=users.filter(u=>u.act&&u.carry==='sim');
- const showRestore=lineState('isp').ok===true&&simOn.length>0;
+ const showRestore=false; /* manual line choice: no mass-move banner */
  $('ispRestore').style.display=showRestore?'block':'none';
  if(showRestore)$('ispRestoreTxt').textContent='SIM-এ আছে: '+simOn.map(u=>u.name).join(', ')+' · speed আগেরটাই থাকবে, সংযোগ কাটবে না';
  renderUsers('users',users.filter(u=>u.act),'home','<div class="small" style="padding:10px">কেউ online নেই</div>');
@@ -686,7 +683,7 @@ async function refresh(force){if(document.hidden&&!force)return false;if(S.busy)
   const lb=(m,t)=>`<button class="btn2" style="padding:9px${mode===m?';border-color:#4ade80;background:rgba(22,101,52,.4)':''}" onclick="hsLine('${esc(u.name)}','${m}')">${mode===m?'✓ ':''}${t}</button>`;
   return `<div class="row" style="background:${GRADS[i%GRADS.length]};cursor:default;flex-wrap:wrap">${u['.id']?`<label style="display:flex;align-items:center;padding:4px" title="Select"><input type="checkbox" style="width:22px;height:22px;accent-color:#f43f5e" ${S.hsSel[u.name]?'checked':''} onchange="hsSelToggle('${esc(u.name)}',this.checked)"></label>`:''}<div class="ring" style="background:conic-gradient(${COLORS[i%8]},#38bdf8,${COLORS[i%8]})"><img src="router.jpg"><span class="led" style="background:${act?'#4ade80':'#64748b'}"></span></div>
   <div style="flex:1;min-width:150px"><b>${(u.profile==='ow-trial'||String(u.name).startsWith('T-'))?'🎁 Free trial · '+esc(String(u.name).slice(-8)):esc(u.name)}</b><div class="small" style="color:#e2e8f0">${modeTxt} ✓${act?' · এখন '+carryTxt(hsCarry):''}${hsDead?' · <span class="lineDead">🔴 Internet নেই</span>':''} · 🚀 ${kb} KB/s · ${(kb*8/1000).toFixed(2)} Mbps · ${act?'online '+esc(act.uptime)+(act['session-time-left']?' · বাকি '+esc(act['session-time-left']):'')+' · মোট '+fmtBytes((+act['bytes-out']||0)+(+act['bytes-in']||0)):'offline'}${exp?' · মেয়াদ '+esc(exp)+(dl!=null?' ('+dl+' দিন)':''):''}</div></div>
-  <div style="display:flex;gap:6px;flex-wrap:wrap">${lb('isp','🔵 ISP')}${lb('sim','🟠 SIM')}<button class="btn2" style="padding:9px" onclick="hsSpeed('${esc(u.name)}')">🚀 Speed KB/s</button><button class="btn2" style="padding:9px" onclick="hsRenew('${esc(u.name)}')">⏰ Renew</button><button class="btn2" style="padding:9px" onclick="hsBlock('${esc(u.name)}',${u.disabled==='true'?'false':'true'})">${u.disabled==='true'?'Unblock':'Block'}</button>${u['.id']?`<button class="btn2" style="padding:9px;background:#7f1d1d" onclick="hsRemove('${esc(u.name)}')">🗑 Remove</button>`:''}</div></div>`}).join('')||'<div class="small">Hotspot user নেই</div>');
+  <div style="display:flex;gap:6px;flex-wrap:wrap">${lb('isp','🔵 ISP')}${lb('sim','🟠 SIM')}${lb('allow','🔵🟠 Allow')}<button class="btn2" style="padding:9px" onclick="hsSpeed('${esc(u.name)}')">🚀 Speed KB/s</button><button class="btn2" style="padding:9px" onclick="hsRenew('${esc(u.name)}')">⏰ Renew</button><button class="btn2" style="padding:9px" onclick="hsBlock('${esc(u.name)}',${u.disabled==='true'?'false':'true'})">${u.disabled==='true'?'Unblock':'Block'}</button>${u['.id']?`<button class="btn2" style="padding:9px;background:#7f1d1d" onclick="hsRemove('${esc(u.name)}')">🗑 Remove</button>`:''}</div></div>`}).join('')||'<div class="small">Hotspot user নেই</div>');
  setHTML('report',users.map(u=>`<div class="row" style="background:${u.grad};cursor:default"><div class="ring" style="background:${u.color}"><img src="${imgFor(u.name)}"></div>
   <div style="flex:1"><b>${esc(u.name)}</b><div class="small" style="color:#e2e8f0">${modeLabel(u.mode)} ✓${u.act?' · এখন '+carryTxt(u.carry):''} · session ${u.act?esc(u.act.uptime):'offline'} · ⬇ ${fmtBytes(u.sessDown)} ⬆ ${fmtBytes(u.sessUp)}<br>🟠 SIM মোট ⬇ ${u.acct?fmtBytes(u.acct.simDown):'--'} ⬆ ${u.acct?fmtBytes(u.acct.simUp):'--'}<br>🔵 ISP মোট ⬇ ${u.acct?fmtBytes(u.acct.ispDown):'--'} ⬆ ${u.acct?fmtBytes(u.acct.ispUp):'--'}</div></div>
   <div style="text-align:right"><b>${fmtBytes(u.sessDown+u.sessUp)}</b><div class="small">session total</div></div></div>`).join(''));
@@ -965,7 +962,7 @@ async function zoneDel(mac,serial,block){if(guard())return;if(!await askConfirm(
 async function botRestart(which){if(guard())return;if(!await askConfirm((which==='hs'?'Hotspot':'PPPoE')+' bot restart করবে? Customer-এর সংযোগ কাটবে না।'))return;
  try{const main='owbot-'+which+'-main',flag=which==='hs'?'oHRunning':'oPRunning';await exec(':foreach j in=[/system script job find script='+main+'] do={/system script job remove $j}; :global '+flag+'; :set '+flag+' false; /system script run owbot-'+which+'-launch');toast('✅ '+(which==='hs'?'Hotspot':'PPPoE')+' bot restart হয়েছে')}catch(e){toast('Bot restart হলো না: '+e.message)}}
 async function doBackup(){if(guard())return;if(!await askConfirm('Router backup এখন নেবে?'))return;try{await api('POST','system/backup/save',{name:'app-backup'});const f=await api('GET','file?name=app-backup.backup');const one=Array.isArray(f)?f[0]:f;toast(one?'🗄 Backup হয়ে গেছে ('+fmtBytes(+one.size||0)+')':'⚠️ Backup file দেখা যাচ্ছে না')}catch(e){toast('Backup হলো না: '+e.message)}}
-const APP_VERSION='2.34';let APP_CODE=35;try{if(window.Bridge&&Bridge.appVersionCode)APP_CODE=Bridge.appVersionCode()}catch(e){}
+const APP_VERSION='2.35';let APP_CODE=36;try{if(window.Bridge&&Bridge.appVersionCode)APP_CODE=Bridge.appVersionCode()}catch(e){}
 const UPDATE_URL='https://raw.githubusercontent.com/mojahidrobi21-ctrl/mikrotik-control/main/update.json';
 let UPD=null;
 async function checkUpdate(manual){const ls=document.getElementById('loginUpdStatus');if(manual&&ls)ls.textContent='⏳ Update খুঁজছি…';try{

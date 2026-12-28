@@ -75,9 +75,9 @@ const base = { act: true, liveIsp: false, liveSim: false, hasLive: false,
 assert.strictEqual(carryOf('allow', { ...base, liveIsp: true, liveSim: true, hasLive: true }), 'both');
 assert.strictEqual(carryOf('allow', { ...base, liveSim: true, hasLive: true }), 'sim');
 // isp-only stuck on SIM live list (Hridoy): never displays SIM
-assert.strictEqual(carryOf('isp', { ...base, liveSim: true, simMember: true, hasLive: true }), 'sim'); // rescue truth matches Telegram live list
-assert.strictEqual(carryOf('isp', { ...base, liveSim: true, simMember: true, hasLive: true, ispOk: false }), 'sim');
-assert.strictEqual(carryOf('isp', { ...base, mainEgress: 'sim' }), 'sim');
+assert.strictEqual(carryOf('isp', { ...base, liveSim: true, simMember: true, hasLive: true }), 'isp'); // ISP-only NEVER SIM (owner 2026-12-28)
+assert.strictEqual(carryOf('isp', { ...base, liveSim: true, simMember: true, hasLive: true, ispOk: false }), 'isp');
+assert.strictEqual(carryOf('isp', { ...base, mainEgress: 'sim' }), 'isp');
 assert.strictEqual(carryOf('isp', { ...base, liveIsp: true, hasLive: true }), 'isp');
 assert(!html.includes('await repairLineModes'), 'v2.32 refresh read-only, no auto-repair');
 assert(html.includes('ISP+SIM Allow'), 'v2.34 allow button');
@@ -89,7 +89,7 @@ assert.strictEqual(carryOf('isp', base), 'isp');
 // sim: SIM present => sim, SIM gone (egress ISP) => isp fallback
 assert.strictEqual(carryOf('sim', { ...base, simMember: true, simEgress: 'sim' }), 'sim');
 assert.strictEqual(carryOf('sim', { ...base, simMember: true, simEgress: 'isp' }), 'isp');
-assert.strictEqual(carryOf('sim', base), 'isp');
+assert.strictEqual(carryOf('sim', base), 'sim'); // SIM user stays SIM; rescue only when egress proves ISP
 // allow before router installer: single carrying line, no fake both
 assert.strictEqual(carryOf('allow', { ...base, linemodeLive: false }), 'isp');
 assert.strictEqual(carryOf('allow', { ...base, ispOk: false }), 'both');
@@ -137,7 +137,7 @@ assert.deepStrictEqual(S.open, { sim: true });
 assert(!/disconnect/i.test(html), 'no Disconnect option/word');
 assert(!/(^|[^a-zA-Z])confirm\(/.test(html), 'no native confirm()');
 assert(!/(^|[^a-zA-Z])prompt\(/.test(html), 'no native prompt()');
-assert(html.includes("APP_VERSION='2.34'") && html.includes('APP_CODE=35'));
+assert(html.includes("APP_VERSION='2.35'") && html.includes('APP_CODE=36'));
 assert(html.includes('ISP+SIM Allow') && html.includes('wanmode'), 'v2.34 allow restored');
 assert(html.includes('SIM-only') && html.includes('ISP-only'), 'v2.34 mode labels');
 assert(html.includes('🔴 Internet নেই'));
@@ -281,7 +281,7 @@ console.log('isp-graph attribution regression passed');
 // v2.33 ISP-present-but-SIM-carrying restore: banner + gated mass move
 {
   assert(html.includes('সবাইকে ISP-তে দাও'), 'restore button present');
-  assert(html.includes("lineState('isp').ok===true&&simOn.length>0"), 'banner only when ISP proven + SIM users');
+  assert(html.includes('const showRestore=false'), 'no mass-move banner: manual SIM users stay');
   assert(html.includes("const ms=await pingOne('ether1')"), 're-proves ISP before moving');
   assert(html.includes('কাউকে সরানো হয়নি'), 'aborts when ISP not proven');
   assert(html.includes("modeComment(u.comment,'isp',u)"), 'mode token set ISP, speed tokens preserved');
