@@ -6,32 +6,28 @@ const ids=['aurora','ivory','neon','sunset','ocean','violet','forest','crimson',
 names.forEach((n,i)=>{
   assert(demo.includes(n),'demo theme '+(i+1)+' '+n);
   assert(html.includes("'"+(i+1)+'. '+n+"'"),'app picker theme '+(i+1));
-  assert(html.includes('body[data-theme='+ids[i]+']{--bg:'),'app palette '+ids[i]);
-  assert(html.includes('body[data-theme='+ids[i]+'] .nav'),'app nav layout '+ids[i]);
-  assert(html.includes('body[data-theme='+ids[i]+'] #login')||html.includes('body[data-theme='+ids[i]+'] .login'),'login layout '+ids[i]);
+  // exact demo CSS ported, scoped under .dp
+  assert(html.includes('.dp.d'+(i+1)+'{'),'demo css .d'+(i+1));
 });
-const finalCss=html.slice(html.indexOf('v2.43 FINAL'));assert.strictEqual((finalCss.match(/body\[data-theme=(aurora|ivory|neon|sunset|ocean|violet|forest|crimson|mono|clay)\]\{--bg:/g)||[]).length,10,'exact 10 demo palettes');
-// Full-layout proof: distinct nav + section order/card arrangement, not color only.
-[
- 'body[data-theme=aurora] .nav{left:16px;right:16px;bottom:16px;border-radius:26px',
- 'body[data-theme=ivory] .nav{top:0;bottom:auto',
- 'body[data-theme=neon] .nav{left:auto;right:10px;top:50%',
- 'body[data-theme=sunset] .nav{left:16px;right:16px;bottom:16px;border-radius:999px',
- 'body[data-theme=ocean] .homeLines{order:1}',
- 'body[data-theme=violet] #users,body[data-theme=violet] #allUsers',
- 'body[data-theme=forest] .panel{border-radius:17px 36px 17px 36px',
- 'body[data-theme=crimson] .panel{border-left:7px solid #dc2626',
- 'body[data-theme=mono] .panel{border:2px solid #111;box-shadow:5px 5px 0 #111',
- 'body[data-theme=clay] .homeUsers{order:2}',
- "localStorage.setItem('mcTheme',n)","localStorage.getItem('mcTheme')",'id="themeGrid"',
- "sapphire:'neon'","rgb:'clay'"
-].forEach(x=>assert(html.includes(x),'missing layout marker: '+x));
-// Settings + update check + live 1s
+// demo CSS verbatim markers (scoped)
+['/*DEMO-PORT-CSS-START*/','.dp .hero{','.dp .st,.dp .panel{','.dp .u{','.dp .quick button{','.dp .nav{',
+ '.dp.d2 .nav{top:112px','.dp.d3 .nav{left:auto;right:10px;top:270px','.dp.d4 .donut{','.dp.d6 .gauge{',
+ '.dp.d8 .rings{','.dp.d9 .dots{','.dp.d10 .nav{'].forEach(x=>assert(html.includes(x),'demo css marker: '+x));
+// demo markup ported + real data wiring
+['id="demoHome"','function renderHome()','function paintDemo(','function paintGraph(','DEMO_GRAPHS','DEMO_ICONS',
+ 'class="statusbar"','class="hero"','class="status"','PPPoE Users','Line বাছো','paintDemo({users,counts,poe',
+ "class=\"u${isOpen?' open':''}\"",'· Set ${fmtKBs(cap)}','↓ LIVE',"'Session '+fmtBytes(u.sessDown+u.sessUp)",
+ "w.className='wrap dp phone d'+THEME_IDX[n]"].forEach(x=>assert(html.includes(x),'demo port wiring: '+x));
+// graph variants per theme
+const graphs=JSON.parse(html.match(/const DEMO_GRAPHS=(\[.*?\]);\nconst DEMO_ICONS/s)[1]);
+assert.strictEqual(graphs.length,10,'10 graph templates');
+assert(graphs[1].includes('class="bars"')&&graphs[3].includes('class="donut"')&&graphs[5].includes('class="gauge"')&&graphs[7].includes('class="rings"')&&graphs[8].includes('class="dots"'),'graph variants');
+// settings + update check + live 1s preserved
 ['id="setUpdStatus"','↻ Update check করো','id="setAnim"','id="setCompact"','id="setLarge"','id="setAutoUpdate"','id="setConfirm"',
  "localStorage.setItem('mcSettings'","S.timer=setInterval(refresh,1000)"].forEach(x=>assert(html.includes(x),'missing settings/live: '+x));
 assert(!html.includes('setInterval(refresh,2500)'),'live refresh must be 1s');
-assert(html.includes("APP_VERSION='2.43'")&&html.includes('APP_CODE=44'));
+assert(html.includes("APP_VERSION='2.44'")&&html.includes('APP_CODE=45'));
 const upd=JSON.parse(fs.readFileSync(__dirname+'/../update.json','utf8'));
-assert.strictEqual(upd.version,'2.42','not published until Allow');
+assert.strictEqual(upd.version,'2.43','not published until Allow');
 ['id="loginThemePicker"','id="loginThemeName"','class="loginHero"','class="panel loginPanel loginForm"','id="profilesPanel"','id="addr" value="10.10.10.1"','id="user" value="mojahid"','id="pass" type="password"','onclick="doLogin()"','onclick="demo()"','onclick="checkUpdate(true)"','connectProfile(${i})','delProfile(${i})','Bridge.saveSecret','Bridge.loadSecret'].forEach(x=>assert(html.includes(x),'login preserved: '+x));
-console.log('themes.test.js PASS: exact 10 demos Theme1-10, full layouts, themed login, settings, live 1s, unpublished');
+console.log('themes.test.js PASS: exact demo HTML/CSS ported (.dp scoped), 10 themes, real-data paint, settings, live 1s, unpublished');
