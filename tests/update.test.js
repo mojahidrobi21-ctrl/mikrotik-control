@@ -2,8 +2,8 @@ const fs=require('fs'),assert=require('assert');
 const html=fs.readFileSync(__dirname+'/../assets/index.html','utf8');
 const java=fs.readFileSync(__dirname+'/../android/src/com/mojahid/mikrotikcontrol/MainActivity.java','utf8');
 const manifest=fs.readFileSync(__dirname+'/../android/AndroidManifest.xml','utf8');
-assert(html.includes("APP_VERSION='2.46'")&&html.includes('APP_CODE=47'));
-assert(manifest.includes('versionCode="47"')&&manifest.includes('versionName="2.46"'));
+assert(html.includes("APP_VERSION='2.47'")&&html.includes('APP_CODE=48'));
+assert(manifest.includes('versionCode="48"')&&manifest.includes('versionName="2.47"'));
 // check: 8s abort + in-flight guard, status always cleared in finally
 assert(html.includes('setTimeout(()=>ctl.abort(),8000)'));
 assert(html.includes('if(UPD_CHECKING)return')&&html.includes('UPD_CHECKING=false'));
@@ -18,5 +18,5 @@ assert(java.includes('getResponseCode()')&&java.includes('SocketTimeoutException
 assert(java.includes('updating.set(false)'));
 // no publish: live manifest stays previous version until Allow-ready
 const upd=JSON.parse(fs.readFileSync(__dirname+'/../update.json','utf8'));
-assert.strictEqual(upd.version,'2.44');
+assert.strictEqual(upd.version,'2.46');
 console.log('update.test.js PASS');

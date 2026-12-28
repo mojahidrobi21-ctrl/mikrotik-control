@@ -26,10 +26,25 @@ assert(graphs[1].includes('class="bars"')&&graphs[3].includes('class="donut"')&&
 ['id="setUpdStatus"','↻ Update check করো','id="setAnim"','id="setCompact"','id="setLarge"','id="setAutoUpdate"','id="setConfirm"',
  "localStorage.setItem('mcSettings'","S.timer=setInterval(refresh,1000)"].forEach(x=>assert(html.includes(x),'missing settings/live: '+x));
 assert(!html.includes('setInterval(refresh,2500)'),'live refresh must be 1s');
-assert(html.includes("APP_VERSION='2.46'")&&html.includes('APP_CODE=47'));
+assert(html.includes("APP_VERSION='2.47'")&&html.includes('APP_CODE=48'));
 ['class="statusbar"','class="batt"','dpClock','THEME ${n}','DEMO_SUBS','9:41'].forEach(x=>assert(!html.includes(x),'unwanted demo decoration removed: '+x));
 const upd=JSON.parse(fs.readFileSync(__dirname+'/../update.json','utf8'));
-assert.strictEqual(upd.version,'2.44','not published until Allow');
+assert.strictEqual(upd.version,'2.46','not published until Allow');
 ['id="loginThemePicker"','id="loginThemeName"','class="loginHero"','class="panel loginPanel loginForm"','id="profilesPanel"','id="addr" value="10.10.10.1"','id="user" value="mojahid"','id="pass" type="password"','onclick="doLogin()"','onclick="demo()"','onclick="checkUpdate(true)"','connectProfile(${i})','delProfile(${i})','Bridge.saveSecret','Bridge.loadSecret'].forEach(x=>assert(html.includes(x),'login preserved: '+x));
 ['id="themeFab"','id="themeFabNum"','id="themeSheet"','id="quickThemeGrid"','function openThemeSheet()','function closeThemeSheet()',"onclick=\"openThemeSheet()\"","$('themeFab').style.display='inline-flex'",'Theme 1–10 · tap'].forEach(x=>assert(html.includes(x),'quick theme picker: '+x));
+// v2.47 approved demo: ISP+SIM total, POE running-session small lines, bottom 5 tabs all themes
+['id="heroTotal"','id="ispSess"','id="simSess"','ISP+SIM মোট ↓','function sessionTotals(','sess:sessionTotals(users)',
+ '.dp .mini{font-size:11px','.dp.d2,.dp.d7,.dp.d9{padding-top:18px}',
+ '.dp.d3 .nav span em{display:block}','<em>Home</em>','<em>Users</em>','<em>Hotspot</em>','<em>Reports</em>','<em>Settings</em>',
+ "data-scr=\"more\" onclick=\"go('more',this)\""].forEach(x=>assert(html.includes(x),'v2.47 approved demo: '+x));
+assert(html.indexOf('.dp.d2 .nav{top:112px')<html.indexOf('tab/section nav always at bottom'),'bottom-nav override must come after theme nav');
+// running-session sums reconcile with demo example (ISP 1277/127.2, SIM 356/40 MB)
+const sessSrc=html.match(/function sessionTotals\(users\)\{[\s\S]*?\n return t\}/)[0];
+const sessionTotals=eval('('+sessSrc.replace('function sessionTotals','function')+')');
+const demoUsers=[['isp',820,84],['isp',310,28],['isp',130,14],['isp',17,1.2],['sim',356,40]]
+ .map(a=>({act:{},carry:a[0],sessDown:a[1]*1e6,sessUp:a[2]*1e6,rateIsp:[0,0],rateSim:[0,0]}));
+const st=sessionTotals(demoUsers);
+assert.strictEqual(Math.round(st.isp.down/1e6),1277);assert.strictEqual(Math.round(st.isp.up/1e5)/10,127.2);
+assert.strictEqual(Math.round(st.sim.down/1e6),356);assert.strictEqual(Math.round(st.sim.up/1e6),40);
+['.spDn{color:#0ea5e9','.spUp{color:#f97316','.spTot{color:#a855f7','class="spDn">↓','class="spUp">↑','class="spTot">মোট'].forEach(x=>assert(html.includes(x),'speed colour: '+x));
 console.log('themes.test.js PASS: exact demo HTML/CSS ported (.dp scoped), 10 themes, real-data paint, settings, live 1s, unpublished');

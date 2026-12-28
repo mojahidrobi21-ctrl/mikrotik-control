@@ -366,7 +366,7 @@ body[data-large=on]{font-size:17px}body[data-large=on] .small{font-size:13.5px}b
 .dp .hero b{font-size:40px}}
 @media(prefers-reduced-motion:reduce){.dp *:before,.dp *:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
-/* ===== v2.46 DEMO PORT: exact demo HTML/CSS (openwrt-control-10-demos) ===== */
+/* ===== v2.47 DEMO PORT: exact demo HTML/CSS (openwrt-control-10-demos) ===== */
 body{background:#070d1a!important}
 body:before{display:none!important}
 .dp.phone{max-width:460px;margin:8px auto;min-height:calc(100vh - 16px)}
@@ -398,6 +398,25 @@ body:before{display:none!important}
 .dp.d3 .nav{left:auto;right:max(18px,calc(50vw - 212px));top:256px;bottom:auto;transform:none;width:auto}
 .dp.d8 .nav{width:min(460px,calc(100vw - 16px));bottom:8px}
 
+/* approved demo v2.47: small total/session line inside existing hero/cards; main design untouched */
+.dp .mini{font-size:11px;line-height:1.45;opacity:.88;margin-top:4px;font-variant-numeric:tabular-nums;position:relative}
+.dp .hero .mini{font-weight:800}
+/* speed text colours: download / upload / total each distinct */
+.spDn{color:#0ea5e9;font-weight:900}.spUp{color:#f97316;font-weight:900}.spTot{color:#a855f7;font-weight:950}
+.dp .live b{color:#0ea5e9}
+/* all themes: tab/section nav always at bottom; each theme keeps its own nav colour/shape */
+.dp.d2,.dp.d7,.dp.d9{padding-top:18px}
+.dp .nav,.dp.d1 .nav,.dp.d2 .nav,.dp.d3 .nav,.dp.d4 .nav,.dp.d5 .nav,.dp.d6 .nav,.dp.d7 .nav,.dp.d9 .nav,.dp.d10 .nav{top:auto;bottom:24px;left:50%;right:auto;transform:translateX(-50%);width:min(428px,calc(100vw - 48px));flex-direction:row}
+.dp.d3 .nav{padding:11px 8px;gap:4px}
+.dp.d3 .nav span em{display:block}
+.dp.d3 .users,.dp.d3 .quick{margin-right:0}
+.dp.d8 .nav{top:auto;bottom:8px}
+/* bottom tabs: Home Users Hotspot Reports Settings, all themes */
+.dp .nav{gap:2px;padding:9px 6px}
+.dp .nav span{flex:1;padding:7px 3px;font-size:10.5px;min-width:0}
+.dp .nav span em{white-space:nowrap}
+.dp .nav span .ic{width:19px;height:19px}
+.dp.d8 .nav{padding:11px 6px}
 /*DEMO-PORT-CSS-END*/
 </style></head><body><div class="wrap dp phone d1" id="wrap">
 <div id="login">
@@ -405,7 +424,7 @@ body:before{display:none!important}
   <div class="orbit"><div class="logoO">O<small>WI-FI</small></div></div>
   <div class="loginEyebrow">OPENWRT WI-FI</div>
   <div class="loginTitle">OpenWRT Control</div>
-  <div class="small loginSub">v2.46 · password শুধু এই phone-এই থাকবে</div>
+  <div class="small loginSub">v2.47 · password শুধু এই phone-এই থাকবে</div>
   <div class="loginThemeBadge"><i></i><span id="loginThemeName">Theme</span></div>
  </div>
  <div class="loginThemePicker" id="loginThemePicker" aria-label="Theme বাছো"></div>
@@ -440,7 +459,7 @@ body:before{display:none!important}
  <div class="panel"><b style="font-size:18px">📊 User Data Report</b><div class="small">Session total live বাড়ে · 🟠 SIM / 🔵 ISP মোট হিসাব <span id="acctStart">2026-12-16</span> থেকে (router-এ save থাকে, reboot হলেও হারায় না)</div><div id="report"></div></div>
   <div class="panel"><b style="font-size:18px">🔔 Alerts / Log</b><div id="alerts" style="font-size:13px;line-height:1.75;margin-top:8px"></div></div></section>
  <section class="screen" id="scr-more">
-  <div class="panel"><b style="font-size:18px">⬆️ Update</b><div class="small">এখনকার version <b>v2.46</b> · button চাপলেই নতুন update আছে কিনা দেখবে</div>
+  <div class="panel"><b style="font-size:18px">⬆️ Update</b><div class="small">এখনকার version <b>v2.47</b> · button চাপলেই নতুন update আছে কিনা দেখবে</div>
    <button class="btn updBig" onclick="checkUpdate(true)">↻ Update check করো</button>
    <div id="setUpdStatus" class="small" style="text-align:center;margin-top:8px"></div></div>
   <div class="panel"><b style="font-size:18px">⚙️ Settings</b><div class="small">Live speed প্রতি <b>১ সেকেন্ডে</b> বদলাবে (router যত দ্রুত দেয়)</div>
@@ -456,10 +475,10 @@ body:before{display:none!important}
    <div class="act"><button class="btn2" onclick="botRestart('hs')">🔄 Hotspot bot restart</button><button class="btn2" onclick="botRestart('ppp')">🔄 PPPoE bot restart</button></div>
    <div class="act"><button class="btn2" onclick="doBackup()">🗄 Backup এখন নাও</button><button class="btn2" onclick="checkUpdate(true)">⬆️ Update check</button></div>
    <div class="act"><button class="btn2" onclick="logout()">Logout</button></div>
-   <div class="small" style="margin-top:10px">OpenWRT Control v2.46 · Developer: Mujahid</div></div>
+   <div class="small" style="margin-top:10px">OpenWRT Control v2.47 · Developer: Mujahid</div></div>
  </section>
 <nav class="nav" id="nav" style="display:none">
- <span class="on" data-scr="home" onclick="go('home',this)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/></svg><em>Home</em></span><span data-scr="users" onclick="go('users',this)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3 2.8-4.5 5.5-4.5S13.9 16 14.5 19"/><circle cx="17" cy="9" r="2.6"/><path d="M16.5 14.6c2.2.2 3.7 1.6 4.2 4"/></svg><em>Users</em></span><span data-scr="hotspot" onclick="go('hotspot',this)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10a13 13 0 0 1 18 0M6 13.5a8.5 8.5 0 0 1 12 0M9 17a4 4 0 0 1 6 0"/><circle cx="12" cy="19.6" r="1.3" fill="currentColor" stroke="none"/></svg><em>Hotspot</em></span><span data-scr="report" onclick="go('report',this)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2" transform="translate(-1 0)"/></svg><em>Report</em></span></nav>
+ <span class="on" data-scr="home" onclick="go('home',this)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/></svg><em>Home</em></span><span data-scr="users" onclick="go('users',this)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3 2.8-4.5 5.5-4.5S13.9 16 14.5 19"/><circle cx="17" cy="9" r="2.6"/><path d="M16.5 14.6c2.2.2 3.7 1.6 4.2 4"/></svg><em>Users</em></span><span data-scr="hotspot" onclick="go('hotspot',this)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10a13 13 0 0 1 18 0M6 13.5a8.5 8.5 0 0 1 12 0M9 17a4 4 0 0 1 6 0"/><circle cx="12" cy="19.6" r="1.3" fill="currentColor" stroke="none"/></svg><em>Hotspot</em></span><span data-scr="report" onclick="go('report',this)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2" transform="translate(-1 0)"/></svg><em>Reports</em></span><span data-scr="more" onclick="go('more',this)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg><em>Settings</em></span></nav>
 </div></div>
 <button class="themeFab" id="themeFab" onclick="openThemeSheet()" aria-label="Theme বাছো">🎨 Theme <span class="tn" id="themeFabNum">1</span></button>
 <div class="themeSheet" id="themeSheet" onclick="if(event.target===this)closeThemeSheet()"><div class="themeSheetBox" role="dialog" aria-label="Theme বাছো">
@@ -752,7 +771,7 @@ function userModel(d){const acct=parseAcct(d);const now=Date.now(),dt=S.lastT?Ma
   sessDown=Math.max(sessDown,a.baseDown+a.down);sessUp=Math.max(sessUp,a.baseUp+a.up)}
  return{id:s['.id'],name:s.name,profile:s.profile,comment:s.comment||'',disabled:s.disabled==='true',act,line,mode,carry,
   up:rate[0],down:rate[1],capUp:cap[0],capDown:cap[1],rateIsp,rateSim,color:COLORS[i%COLORS.length],grad:GRADS[i%GRADS.length],
-  sessDown,sessUp,acct:acct[s.name]||null,exp:tok(s.comment,'pexp'),pref}})}
+  sessDown,sessUp,legBytes:{isp:qIsp?String(qIsp.bytes||'0/0').split('/').map(Number):null,sim:qSim?String(qSim.bytes||'0/0').split('/').map(Number):null},acct:acct[s.name]||null,exp:tok(s.comment,'pexp'),pref}})}
 function daysLeft(exp){if(!exp)return null;const t=new Date(exp.replace(' ','T'));if(isNaN(t))return null;
  return Math.ceil((t-Date.now())/86400000)}
 /* Line-mode storage (router sync authoritative):
@@ -890,7 +909,7 @@ function poeModel(d){const eth=n=>(d.ifaces||[]).find(x=>x.name===n)||{},all=n=>
   isp:{sessDown:b1.rx,sessUp:b1.tx,monDown:live(tok(c,'p1d'),b1.rx,tok(c,'l1r')),monUp:live(tok(c,'p1u'),b1.tx,tok(c,'l1t'))},
   sim:{sessDown:b2.rx,sessUp:b2.tx,monDown:live(tok(c,'p2d'),b2.rx,tok(c,'l2r')),monUp:live(tok(c,'p2u'),b2.tx,tok(c,'l2t'))}}}
 function poeDet(x,line){const st=line?lineState(line):null;return 'WAN IP: <b>'+esc(x.ip)+'</b><br>Gateway: '+esc(x.gateway)+' · DNS: '+esc(x.dns)+'<br>'+esc(x.status)+' · Link '+esc(x.speed)+' · '+esc(x.duplex)+(st?'<br>🌐 Internet: <b>'+st.txt+'</b>'+(st.ok===false?' — Link up থাকলেও internet আসছে না':''):'')+(x.provider?'<br>Provider: '+esc(x.provider):'<br>Provider name: -- (router থেকে জানা যায়নি)')+'<br>'}
-function poeLines(x){return 'Session: ⬇ '+fmtBytes(x.sessDown)+' · ⬆ '+fmtBytes(x.sessUp)+' · মোট <b>'+fmtBytes(x.sessDown+x.sessUp)+'</b><br>এই মাস: ⬇ '+fmtBytes(x.monDown)+' · ⬆ '+fmtBytes(x.monUp)+' · মোট <b>'+fmtBytes(x.monDown+x.monUp)+'</b>'}
+function poeLines(x){return 'Session: <span class="spDn">⬇ '+fmtBytes(x.sessDown)+'</span> · <span class="spUp">⬆ '+fmtBytes(x.sessUp)+'</span> · <span class="spTot">মোট '+fmtBytes(x.sessDown+x.sessUp)+'</span><br>এই মাস: <span class="spDn">⬇ '+fmtBytes(x.monDown)+'</span> · <span class="spUp">⬆ '+fmtBytes(x.monUp)+'</span> · <span class="spTot">মোট '+fmtBytes(x.monDown+x.monUp)+'</span>'}
 async function manualRefresh(){const b=$('refreshBtn');if(b){b.disabled=true;b.textContent='⏳ Refresh হচ্ছে…'}try{await pingLines();const ok=await refresh(true);toast(ok?'✅ Refresh হয়ে গেছে — live line নতুন করে দেখানো হয়েছে':'⚠️ Refresh হলো না — connection দেখো')}finally{if(b){b.disabled=false;b.textContent='🔄 Refresh'}}}
 
 /* Repair PPPoE line routing both ways (Hridoy 2026-12-27).
@@ -1026,7 +1045,7 @@ async function refresh(force){if(document.hidden&&!force)return false;if(S.busy)
  setHTML('alerts',(d.log||[]).slice(-12).reverse().map(l=>`<div>🕐 ${esc(l.time||'')} · ${esc(l.message||'')}</div>`).join('')||'Log পাওয়া যায়নি');
  $('updAt').textContent='update '+new Date().toLocaleTimeString();$('livePill').textContent='● LIVE';
  $('livePill').style.background='rgba(74,222,128,.14)';$('livePill').style.color='#4ade80';
- paintDemo({users,counts,poe,sDown,iDown,sDn,iDn,cpu:+r['cpu-load']||0});
+ paintDemo({users,counts,poe,sDown,iDown,sDn,iDn,sess:sessionTotals(users),cpu:+r['cpu-load']||0});
 }catch(e){$('livePill').textContent='● OFFLINE';$('livePill').style.background='#450a0a';$('livePill').style.color='#fca5a5'}
 finally{S.busy=false}})();await S.refreshPromise;return $('livePill').textContent.includes('LIVE')}
 if($('simCard'))$('simCard').onclick=e=>{if(e.target.closest('.detail'))return;S.open.sim=!S.open.sim;$('simDetail').classList.toggle('open',S.open.sim)};
@@ -1306,7 +1325,7 @@ function applySettings(){document.body.dataset.anim=SETTINGS.anim?'on':'off';doc
  [['setAnim','anim'],['setCompact','compact'],['setLarge','large'],['setAutoUpdate','autoUpdate'],['setConfirm','confirm']].forEach(function(x){var el=document.getElementById(x[0]);if(el)el.classList.toggle('on',!!SETTINGS[x[1]])})}
 function toggleSetting(k){SETTINGS[k]=!SETTINGS[k];try{localStorage.setItem('mcSettings',JSON.stringify(SETTINGS))}catch(e){}applySettings();toast('✅ Setting save হয়েছে')}
 applySettings();
-const APP_VERSION='2.46';let APP_CODE=47;try{if(window.Bridge&&Bridge.appVersionCode)APP_CODE=Bridge.appVersionCode()}catch(e){}
+const APP_VERSION='2.47';let APP_CODE=48;try{if(window.Bridge&&Bridge.appVersionCode)APP_CODE=Bridge.appVersionCode()}catch(e){}
 const UPDATE_URL='https://raw.githubusercontent.com/mojahidrobi21-ctrl/mikrotik-control/main/update.json';
 let UPD=null,UPD_CHECKING=false,UPD_DOWNLOADING=false,UPD_WATCH=null;
 async function checkUpdate(manual){if(!manual&&typeof SETTINGS!=='undefined'&&SETTINGS.autoUpdate===false)return;if(UPD_CHECKING)return;UPD_CHECKING=true;const ls=document.getElementById('loginUpdStatus');const ss=document.getElementById('setUpdStatus');const setUpd=function(t){if(ls)ls.textContent=t;if(ss)ss.textContent=t};if(manual)setUpd('⏳ Update খুঁজছি…');const ctl=('AbortController' in window)?new AbortController():null;const timer=ctl?setTimeout(()=>ctl.abort(),8000):null;try{
@@ -1331,18 +1350,18 @@ window.onUpdateError=function(m){UPD_DOWNLOADING=false;clearTimeout(UPD_WATCH);$
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate(false)});window.addEventListener('focus',()=>checkUpdate(false));loadProfiles();checkUpdate(false);
 
 
-/* ===== v2.46 DEMO PORT: exact demo markup, real data ===== */
+/* ===== v2.47 DEMO PORT: exact demo markup, real data ===== */
 const DEMO_GRAPHS=["<div class=\"graph\"><svg class=\"chart \" viewBox=\"0 0 320 104\" preserveAspectRatio=\"none\">\n<defs><linearGradient id=\"ga\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#38bdf8\" stop-opacity=\".55\"/><stop offset=\"1\" stop-color=\"#38bdf8\" stop-opacity=\"0\"/></linearGradient>\n<linearGradient id=\"la\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#38bdf8\"/><stop offset=\"1\" stop-color=\"#fb923c\"/></linearGradient></defs>\n<g class=\"gridlines\"><path d=\"M0 26H320M0 52H320M0 78H320\"/></g>\n<path class=\"area\" d=\"M0 84 C35 32,60 94,95 56 S160 12,200 44 S275 74,320 18 L320 104 L0 104Z\" fill=\"url(#ga)\"/>\n<path class=\"draw\" d=\"M0 84 C35 32,60 94,95 56 S160 12,200 44 S275 74,320 18\" fill=\"none\" stroke=\"url(#la)\" stroke-width=\"4\" stroke-linecap=\"round\"/>\n<path class=\"draw d2line\" d=\"M0 94 C60 88,120 96,180 86 S280 90,320 82\" fill=\"none\" stroke=\"#fb923c\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\".9\"/>\n<circle class=\"pulse-dot\" cx=\"200\" cy=\"44\" r=\"6\" fill=\"#fff\" stroke=\"#38bdf8\" stroke-width=\"4\"/></svg></div>\n<div class=\"axis\"><span>এখন</span><span>30s</span><span>1m</span><span>2m</span></div>", "<div class=\"bars\"><i style=\"--h:35%;--d:0ms\"><em></em></i><i style=\"--h:58%;--d:70ms\"><em></em></i><i style=\"--h:44%;--d:140ms\"><em></em></i><i style=\"--h:80%;--d:210ms\"><em></em></i><i style=\"--h:62%;--d:280ms\"><em></em></i><i style=\"--h:96%;--d:350ms\"><em></em></i><i style=\"--h:72%;--d:420ms\"><em></em></i><i style=\"--h:88%;--d:490ms\"><em></em></i><i style=\"--h:52%;--d:560ms\"><em></em></i><i style=\"--h:68%;--d:630ms\"><em></em></i><i style=\"--h:78%;--d:700ms\"><em></em></i><i style=\"--h:60%;--d:770ms\"><em></em></i></div>\n<div class=\"axis\"><span>এখন</span><span>30s</span><span>1m</span><span>2m</span></div>", "<div class=\"graph\"><svg class=\"chart\" viewBox=\"0 0 320 104\"><g class=\"gridlines\"><path d=\"M0 26H320M0 52H320M0 78H320\"/></g><path class=\"draw\" d=\"M0 86 L45 86 L45 50 L95 50 L95 68 L145 68 L145 28 L195 28 L195 46 L245 46 L245 16 L320 16\" fill=\"none\" stroke=\"#4ade80\" stroke-width=\"4\" stroke-linejoin=\"round\"/><circle class=\"pulse-dot\" cx=\"245\" cy=\"16\" r=\"5\" fill=\"#052e16\" stroke=\"#4ade80\" stroke-width=\"3\"/></svg></div>\n<div class=\"axis\"><span>এখন</span><span>30s</span><span>1m</span><span>2m</span></div>", "<div class=\"graph\"><div class=\"donut\"><div><b>72%</b><small>ISP share</small></div></div><div class=\"legend\"><span><i class=\"b\"></i>ISP · 30.4 GB</span><span><i class=\"o\"></i>SIM · 70.5 GB</span><strong>আজ ISP 1.26 GB</strong></div></div>\n<div class=\"axis\"><span>এখন</span><span>30s</span><span>1m</span><span>2m</span></div>", "<div class=\"graph\"><svg class=\"chart \" viewBox=\"0 0 320 104\" preserveAspectRatio=\"none\">\n<defs><linearGradient id=\"gb\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#0284c7\" stop-opacity=\".55\"/><stop offset=\"1\" stop-color=\"#0284c7\" stop-opacity=\"0\"/></linearGradient>\n<linearGradient id=\"lb\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#0284c7\"/><stop offset=\"1\" stop-color=\"#f97316\"/></linearGradient></defs>\n<g class=\"gridlines\"><path d=\"M0 26H320M0 52H320M0 78H320\"/></g>\n<path class=\"area\" d=\"M0 84 C35 32,60 94,95 56 S160 12,200 44 S275 74,320 18 L320 104 L0 104Z\" fill=\"url(#gb)\"/>\n<path class=\"draw\" d=\"M0 84 C35 32,60 94,95 56 S160 12,200 44 S275 74,320 18\" fill=\"none\" stroke=\"url(#lb)\" stroke-width=\"4\" stroke-linecap=\"round\"/>\n<path class=\"draw d2line\" d=\"M0 94 C60 88,120 96,180 86 S280 90,320 82\" fill=\"none\" stroke=\"#f97316\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\".9\"/>\n<circle class=\"pulse-dot\" cx=\"200\" cy=\"44\" r=\"6\" fill=\"#fff\" stroke=\"#0284c7\" stroke-width=\"4\"/></svg></div>\n<div class=\"axis\"><span>এখন</span><span>30s</span><span>1m</span><span>2m</span></div>", "<div class=\"graph\"><div class=\"gauge\"><i class=\"needle\"></i><div><b>18.7</b><small>Mbps live</small><span>ISP POE1</span></div></div></div>\n<div class=\"axis\"><span>এখন</span><span>30s</span><span>1m</span><span>2m</span></div>", "<div class=\"bars\"><i style=\"--h:22%;--d:0ms\"></i><i style=\"--h:82%;--d:90ms\"></i><i style=\"--h:46%;--d:180ms\"></i><i style=\"--h:96%;--d:270ms\"></i><i style=\"--h:32%;--d:360ms\"></i><i style=\"--h:72%;--d:450ms\"></i><i style=\"--h:56%;--d:540ms\"></i><i style=\"--h:90%;--d:630ms\"></i><i style=\"--h:42%;--d:720ms\"></i><i style=\"--h:64%;--d:810ms\"></i><i style=\"--h:78%;--d:900ms\"></i><i style=\"--h:36%;--d:990ms\"></i><i style=\"--h:86%;--d:1080ms\"></i><i style=\"--h:50%;--d:1170ms\"></i></div>\n<div class=\"axis\"><span>এখন</span><span>30s</span><span>1m</span><span>2m</span></div>", "<div class=\"graph\"><div class=\"rings\"><span style=\"--p:82%\"><b>82%</b><small>ISP</small></span><span style=\"--p:4%\"><b>0%</b><small>SIM</small></span><span style=\"--p:17%\"><b>17%</b><small>CPU</small></span></div></div>\n<div class=\"axis\"><span>এখন</span><span>30s</span><span>1m</span><span>2m</span></div>", "<div class=\"dots\"><i style=\"--d:0ms\"></i><i style=\"--d:60ms\"></i><i style=\"--d:120ms\"></i><i style=\"--d:180ms\"></i><i style=\"--d:240ms\"></i><i style=\"--d:300ms\"></i><i style=\"--d:360ms\"></i><i style=\"--d:420ms\"></i><i style=\"--d:480ms\"></i><i style=\"--d:540ms\"></i><i style=\"--d:600ms\"></i><i style=\"--d:660ms\"></i><i style=\"--d:0ms\"></i><i style=\"--d:60ms\"></i><i style=\"--d:120ms\"></i><i style=\"--d:180ms\"></i><i style=\"--d:240ms\"></i><i style=\"--d:300ms\"></i><i style=\"--d:360ms\"></i><i style=\"--d:420ms\"></i><i style=\"--d:480ms\"></i><i style=\"--d:540ms\"></i><i style=\"--d:600ms\"></i><i style=\"--d:660ms\"></i><i style=\"--d:0ms\"></i><i style=\"--d:60ms\"></i><i style=\"--d:120ms\"></i><i style=\"--d:180ms\"></i><i style=\"--d:240ms\"></i><i style=\"--d:300ms\"></i><i style=\"--d:360ms\"></i><i style=\"--d:420ms\"></i><i style=\"--d:480ms\"></i><i style=\"--d:540ms\"></i><i style=\"--d:600ms\"></i><i style=\"--d:660ms\"></i><i style=\"--d:0ms\"></i><i style=\"--d:60ms\"></i><i style=\"--d:120ms\"></i><i style=\"--d:180ms\"></i><i style=\"--d:240ms\"></i><i style=\"--d:300ms\"></i><i style=\"--d:360ms\"></i><i style=\"--d:420ms\"></i><i style=\"--d:480ms\"></i><i style=\"--d:540ms\"></i><i style=\"--d:600ms\"></i><i style=\"--d:660ms\"></i></div>\n<div class=\"axis\"><span>এখন</span><span>30s</span><span>1m</span><span>2m</span></div>", "<div class=\"graph\"><svg class=\"chart \" viewBox=\"0 0 320 104\" preserveAspectRatio=\"none\">\n<defs><linearGradient id=\"gc\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ec4899\" stop-opacity=\".55\"/><stop offset=\"1\" stop-color=\"#ec4899\" stop-opacity=\"0\"/></linearGradient>\n<linearGradient id=\"lc\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#ec4899\"/><stop offset=\"1\" stop-color=\"#38bdf8\"/></linearGradient></defs>\n<g class=\"gridlines\"><path d=\"M0 26H320M0 52H320M0 78H320\"/></g>\n<path class=\"area\" d=\"M0 84 C35 32,60 94,95 56 S160 12,200 44 S275 74,320 18 L320 104 L0 104Z\" fill=\"url(#gc)\"/>\n<path class=\"draw\" d=\"M0 84 C35 32,60 94,95 56 S160 12,200 44 S275 74,320 18\" fill=\"none\" stroke=\"url(#lc)\" stroke-width=\"4\" stroke-linecap=\"round\"/>\n<path class=\"draw d2line\" d=\"M0 94 C60 88,120 96,180 86 S280 90,320 82\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\".9\"/>\n<circle class=\"pulse-dot\" cx=\"200\" cy=\"44\" r=\"6\" fill=\"#fff\" stroke=\"#ec4899\" stroke-width=\"4\"/></svg></div>\n<div class=\"axis\"><span>এখন</span><span>30s</span><span>1m</span><span>2m</span></div>"];
 const DEMO_ICONS={"wifi": "<svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 10a13 13 0 0 1 18 0M6 13.5a8.5 8.5 0 0 1 12 0M9 17a4 4 0 0 1 6 0\"/><circle cx=\"12\" cy=\"19.6\" r=\"1.3\" fill=\"currentColor\" stroke=\"none\"/></svg>", "tower": "<svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 21v-8M8.5 21L12 13l3.5 8M6 21h12\"/><path d=\"M8.8 9.5a4.5 4.5 0 0 1 6.4 0M6.5 6.8a8 8 0 0 1 11 0\"/><circle cx=\"12\" cy=\"12\" r=\"1.2\" fill=\"currentColor\" stroke=\"none\"/></svg>", "sim": "<svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 3h7l4 4v14H7z\"/><rect x=\"10\" y=\"11\" width=\"5\" height=\"6\" rx=\"1\"/></svg>", "chart": "<svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 20V10M10 20V4M16 20v-8M22 20H2\" transform=\"translate(-1 0)\"/></svg>", "users": "<svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"9\" cy=\"8\" r=\"3.2\"/><path d=\"M3.5 19c.6-3 2.8-4.5 5.5-4.5S13.9 16 14.5 19\"/><circle cx=\"17\" cy=\"9\" r=\"2.6\"/><path d=\"M16.5 14.6c2.2.2 3.7 1.6 4.2 4\"/></svg>", "chev": "<svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 9l6 6 6-6\"/></svg>", "line": "<svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"6\" cy=\"18\" r=\"2.4\"/><circle cx=\"18\" cy=\"6\" r=\"2.4\"/><path d=\"M8 16.5C12 13 12 11 16 7.5\"/></svg>", "speed": "<svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 15a8 8 0 1 1 16 0\"/><path d=\"M12 15l4.5-5.5\"/><circle cx=\"12\" cy=\"15\" r=\"1.4\" fill=\"currentColor\" stroke=\"none\"/></svg>", "renew": "<svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M12 7v5l3.5 2\"/></svg>", "report": "<svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 3h9l4 4v14H6z\"/><path d=\"M9 17v-4M12.5 17V9M16 17v-6\"/></svg>", "home": "<svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z\"/></svg>", "navusers": "<svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"9\" cy=\"8\" r=\"3.2\"/><path d=\"M3.5 19c.6-3 2.8-4.5 5.5-4.5S13.9 16 14.5 19\"/><circle cx=\"17\" cy=\"9\" r=\"2.6\"/><path d=\"M16.5 14.6c2.2.2 3.7 1.6 4.2 4\"/></svg>", "hotspot": "<svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 10a13 13 0 0 1 18 0M6 13.5a8.5 8.5 0 0 1 12 0M9 17a4 4 0 0 1 6 0\"/><circle cx=\"12\" cy=\"19.6\" r=\"1.3\" fill=\"currentColor\" stroke=\"none\"/></svg>", "navreport": "<svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 20V10M10 20V4M16 20v-8M22 20H2\" transform=\"translate(-1 0)\"/></svg>"};
 const THEME_IDX={aurora:1,ivory:2,neon:3,sunset:4,ocean:5,violet:6,forest:7,crimson:8,mono:9,clay:10};
 function themeIdx(){return THEME_IDX[document.body.dataset.theme]||1}
 function renderHome(){const el=$('demoHome');if(!el)return;const n=themeIdx(),th=THEMES[n-1];
  el.innerHTML=`<div class="orb o1"></div><div class="orb o2"></div><div class="grain"></div><div class="shine"></div>
-<header><div class="logo"><b>O</b><span class="arcs"><i></i><i></i></span></div><div class="ht"><h2>OpenWRT Control</h2><p>${th[1].replace(/^\d+\.\s/,'')}</p></div><span class="ver" title="Settings / Theme" onclick="go('more')">v2.46</span></header>
-<div class="hero"><div class="hmain"><small id="heroLine"><i class="livedot"></i>ISP POE1 · LIVE</small><b><span id="heroMbps">--</span> <em>Mbps</em></b><span id="heroSub">Internet check হচ্ছে…</span></div>
+<header><div class="logo"><b>O</b><span class="arcs"><i></i><i></i></span></div><div class="ht"><h2>OpenWRT Control</h2><p>${th[1].replace(/^\d+\.\s/,'')}</p></div><span class="ver" title="Settings / Theme" onclick="go('more')">v2.47</span></header>
+<div class="hero"><div class="hmain"><small id="heroLine"><i class="livedot"></i>ISP POE1 · LIVE</small><b><span id="heroMbps">--</span> <em>Mbps</em></b><span id="heroSub">Internet check হচ্ছে…</span><div class="mini" id="heroTotal">ISP+SIM মোট ↓-- ↑-- KB/s · -- Mbps</div></div>
 <div class="router" title="Refresh" onclick="manualRefresh()"><i></i><i></i><i></i><span class="rled"></span></div></div>
-<div class="status"><div class="st isp" id="ispCard" style="cursor:pointer"><small>${DEMO_ICONS.tower} ISP POE1</small><b id="ispState"><i class="livedot"></i>check হচ্ছে</b><span id="ispMeta">--</span><div class="detail" id="ispDetail"></div></div>
-<div class="st sim" id="simCard" style="cursor:pointer"><small>${DEMO_ICONS.sim} SIM POE2</small><b id="simState"><i class="deaddot"></i>check হচ্ছে</b><span id="simMeta">--</span><div class="detail" id="simDetail"></div></div></div>
+<div class="status"><div class="st isp" id="ispCard" style="cursor:pointer"><small>${DEMO_ICONS.tower} ISP POE1</small><b id="ispState"><i class="livedot"></i>check হচ্ছে</b><span id="ispMeta">--</span><div class="mini" id="ispSess">Session ↓-- ↑-- · মোট -- MB</div><div class="detail" id="ispDetail"></div></div>
+<div class="st sim" id="simCard" style="cursor:pointer"><small>${DEMO_ICONS.sim} SIM POE2</small><b id="simState"><i class="deaddot"></i>check হচ্ছে</b><span id="simMeta">--</span><div class="mini" id="simSess">Session ↓-- ↑-- · মোট -- MB</div><div class="detail" id="simDetail"></div></div></div>
 <div class="panel"><div class="ph"><b>${DEMO_ICONS.chart} Live Traffic</b><span class="legend2"><i class="b"></i>ISP <i class="o"></i>SIM</span></div>${DEMO_GRAPHS[n-1]}</div>
 <div class="panel users"><div class="ph"><b>${DEMO_ICONS.users} PPPoE Users</b><span class="online" id="onlineCount"><i class="livedot"></i>-- ONLINE</span></div>
 <p class="hint">User-এ tap করলে line option খুলবে</p><div id="users"></div></div>
@@ -1353,6 +1372,20 @@ function renderHome(){const el=$('demoHome');if(!el)return;const n=themeIdx(),th
  if(S.lastPaint)paintDemo(S.lastPaint)}
 function quickAct(kind){go('users');const u=(S.users||[]).find(x=>x.act)||(S.users||[])[0];
  if(u&&!S.open['all:'+u.name])setTimeout(()=>toggleDetail('all:'+u.name),60)}
+/* Running-session usage per POE = sum of currently connected PPPoE
+   users' session bytes on the line actually carrying them (approved
+   demo), NOT router-boot port totals. Allow users split by their
+   per-leg queue bytes when present, else by live leg-rate share. */
+function sessionTotals(users){const t={isp:{down:0,up:0},sim:{down:0,up:0}};
+ (users||[]).filter(u=>u.act).forEach(u=>{
+  if(u.carry==='both'){const li=u.legBytes&&u.legBytes.isp,ls=u.legBytes&&u.legBytes.sim;
+   if(li||ls){t.isp.up+=(li&&li[0])||0;t.isp.down+=(li&&li[1])||0;t.sim.up+=(ls&&ls[0])||0;t.sim.down+=(ls&&ls[1])||0}
+   else{const ri=(u.rateIsp[0]+u.rateIsp[1])||0,rs=(u.rateSim[0]+u.rateSim[1])||0,tot=ri+rs;
+    const f=tot>0?ri/tot:.5;t.isp.down+=u.sessDown*f;t.isp.up+=u.sessUp*f;t.sim.down+=u.sessDown*(1-f);t.sim.up+=u.sessUp*(1-f)}}
+  else if(u.carry==='sim'){t.sim.down+=u.sessDown;t.sim.up+=u.sessUp}
+  else if(u.carry==='isp'){t.isp.down+=u.sessDown;t.isp.up+=u.sessUp}});
+ return t}
+function fmtMB(b){const v=Math.round((+b||0)/1e5)/10;return (v%1?v.toFixed(1):Math.round(v).toLocaleString())}
 function paintDemo(p){S.lastPaint=p;if(!$('heroLine'))return;
  const ispOk=lineState('isp').ok,simOk=lineState('sim').ok;
  const heroSim=(ispOk===false&&simOk!==false)||(simOk!==false&&p.sDn>p.iDn&&ispOk!==true);
@@ -1360,11 +1393,16 @@ function paintDemo(p){S.lastPaint=p;if(!$('heroLine'))return;
  const poeLine=heroSim?p.poe.sim:p.poe.isp;
  $('heroLine').innerHTML='<i class="'+(hOk===false?'deaddot':'livedot')+'"></i>'+hn+' · LIVE';
  $('heroMbps').textContent=(hDown/1000).toFixed(1);
- $('heroSub').textContent=(hOk===false?'Internet নেই':hOk===null?'Internet check হচ্ছে':'Internet আছে')+' · মোট ↓'+fmtBytes(poeLine.sessDown)+' ↑'+fmtBytes(poeLine.sessUp);
+ $('heroSub').textContent=(hOk===false?'Internet নেই':hOk===null?'Internet check হচ্ছে':'Internet আছে');
+ const tDn=(p.iDn||0)+(p.sDn||0),tUp=Math.max(0,((p.iDown||0)-(p.iDn||0))+((p.sDown||0)-(p.sDn||0)));
+ const ht=$('heroTotal');if(ht)ht.innerHTML='<span class="spTot">ISP+SIM মোট</span> <span class="spDn">↓'+fmtKBs(tDn).replace(' KB/s','')+'</span> <span class="spUp">↑'+fmtKBs(tUp).replace(' KB/s','')+'</span> KB/s · <span class="spTot">'+(tDn/1000).toFixed(1)+' Mbps</span>';
+ const sess=p.sess||sessionTotals(p.users||[]);
+ const iS=$('ispSess');if(iS)iS.innerHTML='Session <span class="spDn">↓'+fmtMB(sess.isp.down)+'</span> <span class="spUp">↑'+fmtMB(sess.isp.up)+'</span> · <span class="spTot">মোট '+fmtMB(sess.isp.down+sess.isp.up)+' MB</span>';
+ const sS=$('simSess');if(sS)sS.innerHTML='Session <span class="spDn">↓'+fmtMB(sess.sim.down)+'</span> <span class="spUp">↑'+fmtMB(sess.sim.up)+'</span> · <span class="spTot">মোট '+fmtMB(sess.sim.down+sess.sim.up)+' MB</span>';
  const st=(id,ok)=>{const e=$(id);if(e)e.innerHTML='<i class="'+(ok===false?'deaddot':'livedot')+'"></i>'+(ok===false?'Internet নেই':ok===null?'check হচ্ছে':'Internet আছে')};
  st('ispState',ispOk);st('simState',simOk);
- $('ispMeta').textContent=p.counts.isp+' user চলছে · '+fmtKBs(p.iDn);
- $('simMeta').textContent=simOk===false?'Link আছে · data নেই':p.counts.sim+' user চলছে · '+fmtKBs(p.sDn);
+ $('ispMeta').innerHTML=p.counts.isp+' user চলছে · <span class="spDn">↓ '+fmtKBs(p.iDn)+'</span>';
+ $('simMeta').innerHTML=simOk===false?'Link আছে · data নেই':p.counts.sim+' user চলছে · <span class="spDn">↓ '+fmtKBs(p.sDn)+'</span>';
  $('onlineCount').innerHTML='<i class="livedot"></i>'+p.counts.online+' ONLINE';
  paintGraph(p)}
 function paintGraph(p){const root=$('demoHome');if(!root)return;const n=themeIdx();
@@ -1382,13 +1420,14 @@ function paintGraph(p){const root=$('demoHome');if(!root)return;const n=themeIdx
  if(bars.length){const a=hist.slice(-bars.length);while(a.length<bars.length)a.unshift(0);
   bars.forEach((b,i)=>b.style.setProperty('--h',Math.max(4,a[i]/max*100)+'%'))}
  const donut=root.querySelector('.donut');
- if(donut){const tot=p.poe.isp.sessDown+p.poe.isp.sessUp+p.poe.sim.sessDown+p.poe.sim.sessUp;
-  const share=tot?Math.round((p.poe.isp.sessDown+p.poe.isp.sessUp)/tot*100):0;
+ if(donut){const sess=p.sess||sessionTotals(p.users||[]);const iTot=sess.isp.down+sess.isp.up,sTot=sess.sim.down+sess.sim.up;
+  const tot=iTot+sTot;
+  const share=tot?Math.round(iTot/tot*100):0;
   donut.style.background='conic-gradient(#fff 0 '+share+'%,rgba(0,0,0,.35) '+share+'% 100%)';
   const b=donut.querySelector('b');if(b)b.textContent=share+'%';
   const lg=root.querySelectorAll('.legend span,.legend strong');
-  if(lg[0])lg[0].innerHTML='<i class="b"></i>ISP · '+fmtBytes(p.poe.isp.sessDown+p.poe.isp.sessUp);
-  if(lg[1])lg[1].innerHTML='<i class="o"></i>SIM · '+fmtBytes(p.poe.sim.sessDown+p.poe.sim.sessUp);
+  if(lg[0])lg[0].innerHTML='<i class="b"></i>ISP · '+fmtMB(iTot)+' MB';
+  if(lg[1])lg[1].innerHTML='<i class="o"></i>SIM · '+fmtMB(sTot)+' MB';
   if(lg[2])lg[2].textContent='ISP live '+fmtKBs(p.iDn)}
  const gauge=root.querySelector('.gauge');
  if(gauge){const b=gauge.querySelector('b');if(b)b.textContent=(p.iDn/1000).toFixed(1);
