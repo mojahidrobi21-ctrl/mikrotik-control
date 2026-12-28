@@ -15,7 +15,7 @@ names.forEach((n,i)=>{
  '.dp.d8 .rings{','.dp.d9 .dots{','.dp.d10 .nav{'].forEach(x=>assert(html.includes(x),'demo css marker: '+x));
 // demo markup ported + real data wiring
 ['id="demoHome"','function renderHome()','function paintDemo(','function paintGraph(','DEMO_GRAPHS','DEMO_ICONS',
- 'class="statusbar"','class="hero"','class="status"','PPPoE Users','Line বাছো','paintDemo({users,counts,poe',
+'class="hero"','class="status"','PPPoE Users','Line বাছো','paintDemo({users,counts,poe',
  "class=\"u${isOpen?' open':''}\"",'· Set ${fmtKBs(cap)}','↓ LIVE',"'Session '+fmtBytes(u.sessDown+u.sessUp)",
  "w.className='wrap dp phone d'+THEME_IDX[n]"].forEach(x=>assert(html.includes(x),'demo port wiring: '+x));
 // graph variants per theme
@@ -26,8 +26,10 @@ assert(graphs[1].includes('class="bars"')&&graphs[3].includes('class="donut"')&&
 ['id="setUpdStatus"','↻ Update check করো','id="setAnim"','id="setCompact"','id="setLarge"','id="setAutoUpdate"','id="setConfirm"',
  "localStorage.setItem('mcSettings'","S.timer=setInterval(refresh,1000)"].forEach(x=>assert(html.includes(x),'missing settings/live: '+x));
 assert(!html.includes('setInterval(refresh,2500)'),'live refresh must be 1s');
-assert(html.includes("APP_VERSION='2.44'")&&html.includes('APP_CODE=45'));
+assert(html.includes("APP_VERSION='2.46'")&&html.includes('APP_CODE=47'));
+['class="statusbar"','class="batt"','dpClock','THEME ${n}','DEMO_SUBS','9:41'].forEach(x=>assert(!html.includes(x),'unwanted demo decoration removed: '+x));
 const upd=JSON.parse(fs.readFileSync(__dirname+'/../update.json','utf8'));
-assert.strictEqual(upd.version,'2.43','not published until Allow');
+assert.strictEqual(upd.version,'2.44','not published until Allow');
 ['id="loginThemePicker"','id="loginThemeName"','class="loginHero"','class="panel loginPanel loginForm"','id="profilesPanel"','id="addr" value="10.10.10.1"','id="user" value="mojahid"','id="pass" type="password"','onclick="doLogin()"','onclick="demo()"','onclick="checkUpdate(true)"','connectProfile(${i})','delProfile(${i})','Bridge.saveSecret','Bridge.loadSecret'].forEach(x=>assert(html.includes(x),'login preserved: '+x));
+['id="themeFab"','id="themeFabNum"','id="themeSheet"','id="quickThemeGrid"','function openThemeSheet()','function closeThemeSheet()',"onclick=\"openThemeSheet()\"","$('themeFab').style.display='inline-flex'",'Theme 1–10 · tap'].forEach(x=>assert(html.includes(x),'quick theme picker: '+x));
 console.log('themes.test.js PASS: exact demo HTML/CSS ported (.dp scoped), 10 themes, real-data paint, settings, live 1s, unpublished');
