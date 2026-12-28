@@ -16,7 +16,7 @@ import base64, json, pathlib, zipfile
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "assets"
 OUT = ROOT.parent / "your_files" / "mikrotik-control"
-VERSION = "2.30"
+VERSION = "2.32"
 
 BRIDGE_JS = r"""
 <script>

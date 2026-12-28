@@ -1,4 +1,4 @@
-# OpenWRT Control v2.30
+# OpenWRT Control v2.31
 Android APK + iOS Scriptable. Colorful professional UI, real router image per
 PPPoE user with colored ring/blink, live traffic graph (SIM/ISP), up/down speed
 bars, click user/SIM/ISP detail animation, speed KB/s + Mbps both, session
@@ -81,3 +81,17 @@ fallback/max, cap falls back to token/profile, first open/manual
 Refresh takes a short second counter sample, and ow-sim route egress
 overrides a stale live display list for SIM-mode counts. Refresh stays
 read-only for line/speed/mode.
+
+v2.31: ISP graph/card attribution fix — video 2026-12-28 10:38 showed
+somon ISP-only pulling 1,191 KB/s while ISP POE1 card/graph read 0.0
+and SIM POE2 graph read 1,658 KB/s (everybody); SIM card big number
+89.7 KB/s was upload. Causes: ether line down/up were swapped
+(counterRate is PPPoE-oriented, ether rx=download), and ether-only
+attribution put ISP-carry traffic counted on ether2 onto SIM.
+Now ether down=rx/up=tx, and lineTraffic() reconciles ether totals
+against per-user carrying legs: when ISP legs are counted on the SIM
+ether (or mirror), graph/card attribute by legs with no double
+count, normal state keeps ether totals (hotspot included), and the
+line detail + POE report note the misroute so port session totals
+(POE1 total is what passed that port since boot) are not read as
+current line usage. Regression test reproduces the video numbers.

@@ -22,10 +22,10 @@ const hsModeOf = eval('(' + extract('hsModeOf').replace(/^function hsModeOf/, 'f
 const modePref = eval('(' + extract('modePref').replace(/^function modePref/, 'function') + ')');
 // wanmode token wins
 assert.strictEqual(wanMode({ comment: ';wanmode=sim;wan=sim', pref: 'sim' }), 'sim');
-assert.strictEqual(wanMode({ comment: ';wanmode=allow;wan=isp', pref: 'isp' }), 'allow');
+assert.strictEqual(wanMode({ comment: ';wanmode=allow;wan=isp', pref: 'isp' }), 'isp');
 assert.strictEqual(wanMode({ comment: ';wanmode=isp;wan=isp', pref: 'isp' }), 'isp');
 // v2.23 wanmode=both migrates to allow
-assert.strictEqual(wanMode({ comment: ';wan=isp;wanmode=both', pref: 'isp' }), 'allow');
+assert.strictEqual(wanMode({ comment: ';wan=isp;wanmode=both', pref: 'isp' }), 'isp');
 // legacy fallback: wan=sim => sim, wan=isp/none => ISP-only (new default)
 assert.strictEqual(wanMode({ comment: ';wan=sim', pref: 'sim' }), 'sim');
 assert.strictEqual(wanMode({ comment: ';wan=isp', pref: 'isp' }), 'isp');
@@ -35,11 +35,11 @@ assert.strictEqual(wanMode({ comment: ';wan=isp;wanmode=xyz', pref: 'isp' }), 'i
 assert.strictEqual(modePref('allow'), 'isp');
 assert.strictEqual(modePref('sim'), 'sim');
 // hotspot: wanmode > hswan > wan; owbot no-token = isp, trial = allow
-assert.strictEqual(hsModeOf({ comment: 'owbot;wanmode=allow;wan=isp;hswan=both;speedK=1000/1000' }), 'allow');
-assert.strictEqual(hsModeOf({ comment: 'owbot;hswan=both' }), 'allow');
+assert.strictEqual(hsModeOf({ comment: 'owbot;wanmode=allow;wan=isp;hswan=both;speedK=1000/1000' }), 'isp');
+assert.strictEqual(hsModeOf({ comment: 'owbot;hswan=both' }), 'isp');
 assert.strictEqual(hsModeOf({ comment: 'owbot;hswan=sim' }), 'sim');
 assert.strictEqual(hsModeOf({ comment: 'owbot;speedK=1000/1000' }), 'isp');
-assert.strictEqual(hsModeOf({ comment: '' }), 'allow');
+assert.strictEqual(hsModeOf({ comment: '' }), 'isp');
 // tok anchoring: wan must not read hswan, exp must not read pexp
 assert.strictEqual(tok('owbot;hswan=both', 'wan'), '');
 assert.strictEqual(tok(';pexp=2027-01-01', 'exp'), '');
@@ -77,7 +77,8 @@ assert.strictEqual(carryOf('allow', { ...base, liveSim: true, hasLive: true }), 
 // isp-only stuck on SIM live list (Hridoy): never displays SIM
 assert.strictEqual(carryOf('isp', { ...base, liveSim: true, simMember: true, hasLive: true }), 'isp');
 assert.strictEqual(carryOf('isp', { ...base, liveSim: true, simMember: true, hasLive: true, ispOk: false }), 'isp'); // dead/unknown route != carry none; ping badge decides
-assert(html.includes('repairLineModes'), 'auto-repair present');
+assert(!html.includes('await repairLineModes'), 'v2.32 refresh read-only, no auto-repair');
+assert(!html.includes('ISP+SIM allow'), 'v2.32 no allow button');
 // isp-only: ISP route gone/unknown still carries on ISP (never SIM,
  // never 'none'); Internet নেই comes only from ping via carryDead
 assert.strictEqual(carryOf('isp', { ...base, hasLive: true, ispOk: false }), 'isp');
@@ -134,9 +135,9 @@ assert.deepStrictEqual(S.open, { sim: true });
 assert(!/disconnect/i.test(html), 'no Disconnect option/word');
 assert(!/(^|[^a-zA-Z])confirm\(/.test(html), 'no native confirm()');
 assert(!/(^|[^a-zA-Z])prompt\(/.test(html), 'no native prompt()');
-assert(html.includes("APP_VERSION='2.30'") && html.includes('APP_CODE=31'));
-assert(html.includes('ISP+SIM allow') && html.includes('wanmode'));
-assert(html.includes('SIM (ISP backup)') && !html.includes('SIM-only'), 'SIM-only renamed');
+assert(html.includes("APP_VERSION='2.32'") && html.includes('APP_CODE=33'));
+assert(!html.includes('ISP+SIM allow') && html.includes('wanmode'), 'v2.32 simple, no allow');
+assert(!html.includes('SIM (ISP backup)') && !html.includes('SIM-only'), 'v2.32 simple SIM label');
 assert(html.includes('🔴 Internet নেই'));
 assert(!/setMode\('[^']*','both'\)/.test(html) && !html.includes("mode==='both'"), 'no both mode write');
 assert(!html.includes('SIM-এ দাও</button>`'), 'always-visible row removed');
@@ -223,3 +224,55 @@ assert(!html.includes("e1['rx-bytes']") && !html.includes("e2['rx-bytes']"), 'et
   assert.strictEqual(carryOf('sim', { ...base, liveIsp: true, hasLive: true, simMember: true, simEgress: 'sim' }), 'sim');
 }
 console.log('live-traffic regression passed');
+
+// --- regression: video 2026-12-28 10:38 ISP graph/card 0 ---
+// somon ISP-only pulling 1,191 KB/s down / 52.9 up, 4 SIM users,
+// but ISP POE1 card/graph 0.0 and SIM POE2 graph 1,658 KB/s (all
+// users), SIM card big number 89.7 KB/s (upload, down/up swapped).
+const lineTraffic = eval('(' + extract('lineTraffic').replace(/^function lineTraffic/, 'function') + ')');
+{
+  // ether orientation: rx=download. ether2 rx +1,568.3 KB/s worth,
+  // tx +89.7 KB/s worth in 2.5s; ether1 ~0. Lines down must be rx.
+  const t0 = 2000000, t1 = t0 + 2500;
+  const d0 = { active: [{ name: 'somon', address: '10.10.10.252', uptime: '54m' }],
+    allIfaces: [{ name: 'ether1', 'rx-byte': '14000000000', 'tx-byte': '1000000000' },
+      { name: 'ether2', 'rx-byte': '30000000000', 'tx-byte': '3000000000' },
+      { name: '<pppoe-somon>', 'rx-byte': '97800000', 'tx-byte': '1650000000' }] };
+  const m0 = trafficModel(d0, {}, t0);
+  const d1 = JSON.parse(JSON.stringify(d0));
+  d1.allIfaces[0]['rx-byte'] = String(14000000000 + 625);        // ether1 ~0.2 KB/s
+  d1.allIfaces[0]['tx-byte'] = String(1000000000 + 250);
+  d1.allIfaces[1]['rx-byte'] = String(30000000000 + 1568300 * 2.5); // SIM ether counted all down
+  d1.allIfaces[1]['tx-byte'] = String(3000000000 + 89700 * 2.5);    // upload 89.7 KB/s
+  d1.allIfaces[2]['rx-byte'] = String(97800000 + 52900 * 2.5);      // somon up 52.9 KB/s
+  d1.allIfaces[2]['tx-byte'] = String(1650000000 + 1191000 * 2.5);  // somon down 1,191 KB/s
+  const m1 = trafficModel(d1, m0.next, t1);
+  // down/up not swapped: SIM line down is rx rate, up is tx rate
+  assert(Math.abs(m1.lines.sim.down - 1568.3 * 8) < 8, 'sim down=rx ' + m1.lines.sim.down);
+  assert(Math.abs(m1.lines.sim.up - 89.7 * 8) < 8, 'sim up=tx ' + m1.lines.sim.up);
+  assert(Math.abs(m1.users.somon.down - 1191 * 8) < 8, 'somon down ' + m1.users.somon.down);
+  // legs: ISP = somon 1191+52.9 KB/s, SIM users = rest ~414 KB/s
+  const legs = { isp: (1191 + 52.9) * 8, ispDown: 1191 * 8,
+    sim: 414 * 8, simDown: 377.3 * 8 };
+  const lt = lineTraffic({ sim: m1.lines.sim.total, isp: m1.lines.isp.total,
+    simDown: m1.lines.sim.down, ispDown: m1.lines.isp.down }, legs);
+  assert.strictEqual(lt.misrouted, 'isp-on-sim');
+  assert(Math.abs(lt.ispDown / 8 - 1191) < 1, 'ISP card down shows somon: ' + lt.ispDown / 8);
+  assert(Math.abs(lt.isp / 8 - 1243.9) < 1, 'ISP graph not 0: ' + lt.isp / 8);
+  assert(Math.abs(lt.sim / 8 - 414) < 2, 'SIM graph only SIM users: ' + lt.sim / 8);
+  assert(Math.abs((lt.sim + lt.isp) / 8 - 1657.9) < 2, 'total preserved, no double count');
+  // normal state: ether and legs agree => ether totals kept (hotspot incl.)
+  const ok = lineTraffic({ sim: 500 * 8, isp: 1300 * 8, simDown: 450 * 8, ispDown: 1200 * 8 },
+    { sim: 414 * 8, simDown: 377 * 8, isp: 1244 * 8, ispDown: 1191 * 8 });
+  assert.strictEqual(ok.misrouted, null);
+  assert.strictEqual(ok.isp, 1300 * 8); assert.strictEqual(ok.simDown, 450 * 8);
+  // mirror: SIM legs counted on ISP ether
+  const mir = lineTraffic({ sim: 0, isp: 1658 * 8, simDown: 0, ispDown: 1568 * 8 }, legs);
+  assert.strictEqual(mir.misrouted, 'sim-on-isp');
+  assert(Math.abs(mir.sim / 8 - 414) < 1 && Math.abs(mir.isp / 8 - 1244) < 2);
+  // idle ISP (no ISP legs) stays 0, no false misroute
+  const idle = lineTraffic({ sim: 414 * 8, isp: 0, simDown: 377 * 8, ispDown: 0 },
+    { sim: 414 * 8, simDown: 377 * 8, isp: 0, ispDown: 0 });
+  assert.strictEqual(idle.misrouted, null); assert.strictEqual(idle.isp, 0);
+}
+console.log('isp-graph attribution regression passed');
