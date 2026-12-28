@@ -22,10 +22,10 @@ const hsModeOf = eval('(' + extract('hsModeOf').replace(/^function hsModeOf/, 'f
 const modePref = eval('(' + extract('modePref').replace(/^function modePref/, 'function') + ')');
 // wanmode token wins
 assert.strictEqual(wanMode({ comment: ';wanmode=sim;wan=sim', pref: 'sim' }), 'sim');
-assert.strictEqual(wanMode({ comment: ';wanmode=allow;wan=isp', pref: 'isp' }), 'isp');
+assert.strictEqual(wanMode({ comment: ';wanmode=allow;wan=isp', pref: 'isp' }), 'allow');
 assert.strictEqual(wanMode({ comment: ';wanmode=isp;wan=isp', pref: 'isp' }), 'isp');
 // v2.23 wanmode=both migrates to allow
-assert.strictEqual(wanMode({ comment: ';wan=isp;wanmode=both', pref: 'isp' }), 'isp');
+assert.strictEqual(wanMode({ comment: ';wan=isp;wanmode=both', pref: 'isp' }), 'allow');
 // legacy fallback: wan=sim => sim, wan=isp/none => ISP-only (new default)
 assert.strictEqual(wanMode({ comment: ';wan=sim', pref: 'sim' }), 'sim');
 assert.strictEqual(wanMode({ comment: ';wan=isp', pref: 'isp' }), 'isp');
@@ -35,8 +35,8 @@ assert.strictEqual(wanMode({ comment: ';wan=isp;wanmode=xyz', pref: 'isp' }), 'i
 assert.strictEqual(modePref('allow'), 'isp');
 assert.strictEqual(modePref('sim'), 'sim');
 // hotspot: wanmode > hswan > wan; owbot no-token = isp, trial = allow
-assert.strictEqual(hsModeOf({ comment: 'owbot;wanmode=allow;wan=isp;hswan=both;speedK=1000/1000' }), 'isp');
-assert.strictEqual(hsModeOf({ comment: 'owbot;hswan=both' }), 'isp');
+assert.strictEqual(hsModeOf({ comment: 'owbot;wanmode=allow;wan=isp;hswan=both;speedK=1000/1000' }), 'allow');
+assert.strictEqual(hsModeOf({ comment: 'owbot;hswan=both' }), 'allow');
 assert.strictEqual(hsModeOf({ comment: 'owbot;hswan=sim' }), 'sim');
 assert.strictEqual(hsModeOf({ comment: 'owbot;speedK=1000/1000' }), 'isp');
 assert.strictEqual(hsModeOf({ comment: '' }), 'isp');
@@ -75,10 +75,12 @@ const base = { act: true, liveIsp: false, liveSim: false, hasLive: false,
 assert.strictEqual(carryOf('allow', { ...base, liveIsp: true, liveSim: true, hasLive: true }), 'both');
 assert.strictEqual(carryOf('allow', { ...base, liveSim: true, hasLive: true }), 'sim');
 // isp-only stuck on SIM live list (Hridoy): never displays SIM
-assert.strictEqual(carryOf('isp', { ...base, liveSim: true, simMember: true, hasLive: true }), 'isp');
-assert.strictEqual(carryOf('isp', { ...base, liveSim: true, simMember: true, hasLive: true, ispOk: false }), 'isp'); // dead/unknown route != carry none; ping badge decides
+assert.strictEqual(carryOf('isp', { ...base, liveSim: true, simMember: true, hasLive: true }), 'sim'); // rescue truth matches Telegram live list
+assert.strictEqual(carryOf('isp', { ...base, liveSim: true, simMember: true, hasLive: true, ispOk: false }), 'sim');
+assert.strictEqual(carryOf('isp', { ...base, mainEgress: 'sim' }), 'sim');
+assert.strictEqual(carryOf('isp', { ...base, liveIsp: true, hasLive: true }), 'isp');
 assert(!html.includes('await repairLineModes'), 'v2.32 refresh read-only, no auto-repair');
-assert(!html.includes('ISP+SIM allow'), 'v2.32 no allow button');
+assert(html.includes('ISP+SIM Allow'), 'v2.34 allow button');
 // isp-only: ISP route gone/unknown still carries on ISP (never SIM,
  // never 'none'); Internet নেই comes only from ping via carryDead
 assert.strictEqual(carryOf('isp', { ...base, hasLive: true, ispOk: false }), 'isp');
@@ -135,9 +137,9 @@ assert.deepStrictEqual(S.open, { sim: true });
 assert(!/disconnect/i.test(html), 'no Disconnect option/word');
 assert(!/(^|[^a-zA-Z])confirm\(/.test(html), 'no native confirm()');
 assert(!/(^|[^a-zA-Z])prompt\(/.test(html), 'no native prompt()');
-assert(html.includes("APP_VERSION='2.32'") && html.includes('APP_CODE=33'));
-assert(!html.includes('ISP+SIM allow') && html.includes('wanmode'), 'v2.32 simple, no allow');
-assert(!html.includes('SIM (ISP backup)') && !html.includes('SIM-only'), 'v2.32 simple SIM label');
+assert(html.includes("APP_VERSION='2.34'") && html.includes('APP_CODE=35'));
+assert(html.includes('ISP+SIM Allow') && html.includes('wanmode'), 'v2.34 allow restored');
+assert(html.includes('SIM-only') && html.includes('ISP-only'), 'v2.34 mode labels');
 assert(html.includes('🔴 Internet নেই'));
 assert(!/setMode\('[^']*','both'\)/.test(html) && !html.includes("mode==='both'"), 'no both mode write');
 assert(!html.includes('SIM-এ দাও</button>`'), 'always-visible row removed');
@@ -276,3 +278,12 @@ const lineTraffic = eval('(' + extract('lineTraffic').replace(/^function lineTra
   assert.strictEqual(idle.misrouted, null); assert.strictEqual(idle.isp, 0);
 }
 console.log('isp-graph attribution regression passed');
+// v2.33 ISP-present-but-SIM-carrying restore: banner + gated mass move
+{
+  assert(html.includes('সবাইকে ISP-তে দাও'), 'restore button present');
+  assert(html.includes("lineState('isp').ok===true&&simOn.length>0"), 'banner only when ISP proven + SIM users');
+  assert(html.includes("const ms=await pingOne('ether1')"), 're-proves ISP before moving');
+  assert(html.includes('কাউকে সরানো হয়নি'), 'aborts when ISP not proven');
+  assert(html.includes("modeComment(u.comment,'isp',u)"), 'mode token set ISP, speed tokens preserved');
+  console.log('isp-restore regression passed');
+}
