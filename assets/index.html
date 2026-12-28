@@ -366,7 +366,7 @@ body[data-large=on]{font-size:17px}body[data-large=on] .small{font-size:13.5px}b
 .dp .hero b{font-size:40px}}
 @media(prefers-reduced-motion:reduce){.dp *:before,.dp *:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
-/* ===== v2.47 DEMO PORT: exact demo HTML/CSS (openwrt-control-10-demos) ===== */
+/* ===== v2.48 DEMO PORT: exact demo HTML/CSS (openwrt-control-10-demos) ===== */
 body{background:#070d1a!important}
 body:before{display:none!important}
 .dp.phone{max-width:460px;margin:8px auto;min-height:calc(100vh - 16px)}
@@ -398,10 +398,11 @@ body:before{display:none!important}
 .dp.d3 .nav{left:auto;right:max(18px,calc(50vw - 212px));top:256px;bottom:auto;transform:none;width:auto}
 .dp.d8 .nav{width:min(460px,calc(100vw - 16px));bottom:8px}
 
-/* approved demo v2.47: small total/session line inside existing hero/cards; main design untouched */
+/* approved demo v2.48: small total/session line inside existing hero/cards; main design untouched */
 .dp .mini{font-size:11px;line-height:1.45;opacity:.88;margin-top:4px;font-variant-numeric:tabular-nums;position:relative}
 .dp .hero .mini{font-weight:800}
 /* speed text colours: download / upload / total each distinct */
+.bulkRow{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:13px;background:rgba(255,255,255,.06);margin-top:6px;font-size:13px}.bulkRow input{width:21px;height:21px;margin:0;accent-color:#38bdf8;flex:none}.bulkRow b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .spDn{color:#0ea5e9;font-weight:900}.spUp{color:#f97316;font-weight:900}.spTot{color:#a855f7;font-weight:950}
 .dp .live b{color:#0ea5e9}
 /* all themes: tab/section nav always at bottom; each theme keeps its own nav colour/shape */
@@ -424,7 +425,7 @@ body:before{display:none!important}
   <div class="orbit"><div class="logoO">O<small>WI-FI</small></div></div>
   <div class="loginEyebrow">OPENWRT WI-FI</div>
   <div class="loginTitle">OpenWRT Control</div>
-  <div class="small loginSub">v2.47 · password শুধু এই phone-এই থাকবে</div>
+  <div class="small loginSub">v2.49 · password শুধু এই phone-এই থাকবে</div>
   <div class="loginThemeBadge"><i></i><span id="loginThemeName">Theme</span></div>
  </div>
  <div class="loginThemePicker" id="loginThemePicker" aria-label="Theme বাছো"></div>
@@ -452,14 +453,14 @@ body:before{display:none!important}
   <div id="ispRestore"><span id="ispRestoreTxt"></span><button class="btn" onclick="allToIsp()">🔵 সবাইকে ISP-তে দাও</button></div></div>
  </section>
 
- <section class="screen" id="scr-users"><div class="panel"><b style="font-size:18px">➕ নতুন User তৈরি</b><div class="small" style="margin:6px 0">Username, password, line, speed KB/s, মেয়াদ — ধাপে ধাপে আসবে</div><div class="act"><button class="btn" style="flex:1" onclick="createPppUser()">👤 PPPoE user তৈরি</button><button class="btn2" style="flex:1" onclick="createHsUser()">📶 Hotspot user তৈরি</button></div></div><div class="panel"><b style="font-size:18px">👥 সব PPPoE User</b><div id="allUsers"></div></div>
+ <section class="screen" id="scr-users"><div class="panel"><b style="font-size:18px">🌐 সবাইকে একসাথে Line / Speed</b><div class="small" style="margin:6px 0">Telegram-এর মতো — ☑️ user select করে একবারে <b>ISP-only / SIM-only / ISP+SIM Allow</b> বা সবার <b>Speed</b> দাও। আগে confirm আসবে, পরে কয়জন হয়েছে verify করে দেখাবে।</div><div id="bulkList"></div><div class="act"><button class="btn2" onclick="bulkSelectAll()">সব select</button><button class="btn2" onclick="bulkClear()">Clear</button></div><div class="act"><button class="btn2" onclick="bulkLine('isp')">🔵 সবাই ISP-only</button><button class="btn2" onclick="bulkLine('sim')">🟠 সবাই SIM-only</button><button class="btn2" onclick="bulkLine('allow')">🔵🟠 ISP+SIM Allow</button></div><div class="act"><button class="btn" style="flex:1" onclick="bulkSpeed()">🚀 সবার Speed একসাথে</button></div></div><div class="panel"><b style="font-size:18px">➕ নতুন User তৈরি</b><div class="small" style="margin:6px 0">Username, password, line, speed KB/s, মেয়াদ — ধাপে ধাপে আসবে</div><div class="act"><button class="btn" style="flex:1" onclick="createPppUser()">👤 PPPoE user তৈরি</button><button class="btn2" style="flex:1" onclick="createHsUser()">📶 Hotspot user তৈরি</button></div></div><div class="panel"><b style="font-size:18px">👥 সব PPPoE User</b><div id="allUsers"></div></div>
   <div class="panel"><b style="font-size:18px">⏳ মেয়াদ তালিকা</b><div id="expiryList" style="margin-top:6px"></div></div></section>
- <section class="screen" id="scr-hotspot"><div class="panel" id="hsRenewPanel" style="display:none;border:2px solid #f59e0b"><b style="font-size:18px">🔔 Renew অনুরোধ — অনুমোদনের অপেক্ষায়</b><div class="small" style="margin:6px 0">Accept না করা পর্যন্ত ওই device internet পাবে না</div><div id="hsRenewPending"></div></div><div class="panel"><b style="font-size:18px">📡 Hotspot Zone Router</b><div id="hsZone"></div></div><div class="panel"><b style="font-size:18px">📶 Hotspot User</b><div class="act"><button class="btn" style="flex:1" onclick="createHsUser()">➕ Hotspot user তৈরি</button></div><div id="hsUsers"></div></div></section>
- <section class="screen" id="scr-report"><div class="panel"><b style="font-size:18px">📡 POE1 / POE2 হিসাব</b><div class="small">Session = router চালু হওয়ার পর থেকে · Monthly = এই মাসের মোট, reboot হলেও হিসাব থাকে</div><div id="poeReport" style="margin-top:10px"></div></div>
+ <section class="screen" id="scr-hotspot"><div class="panel" id="hsRenewPanel" style="display:none;border:2px solid #f59e0b"><b style="font-size:18px">🔔 Renew অনুরোধ — অনুমোদনের অপেক্ষায়</b><div class="small" style="margin:6px 0">Accept না করা পর্যন্ত ওই device internet পাবে না</div><div id="hsRenewPending"></div></div><div class="panel"><b style="font-size:18px">📡 Hotspot Zone Router</b><div id="hsZone"></div></div><div class="panel"><b style="font-size:18px">🌐 সবাইকে একসাথে</b><div class="small" style="margin:6px 0">Hotspot + PPPoE select করে একবারে Line / Speed</div><div class="act"><button class="btn" style="flex:1" onclick="go('users')">Users-এ গিয়ে select করো</button></div></div><div class="panel"><b style="font-size:18px">📶 Hotspot User</b><div class="act"><button class="btn" style="flex:1" onclick="createHsUser()">➕ Hotspot user তৈরি</button></div><div id="hsUsers"></div></div></section>
+ <section class="screen" id="scr-report"><div class="panel"><b style="font-size:18px">📊 Reports — relaxed</b><div class="small" style="margin:6px 0">এই page নিজে নিজে লাফাবে না — হিসাব স্থির থাকবে। নতুন হিসাব চাইলে Refresh চাপো। <span id="reportAt"></span></div><div class="act"><button class="btn" style="flex:1" id="reportRefreshBtn" onclick="reportRefresh()">🔄 Report Refresh</button></div></div><div class="panel"><b style="font-size:18px">📡 POE1 / POE2 হিসাব</b><div class="small">Session = router চালু হওয়ার পর থেকে · Monthly = এই মাসের মোট, reboot হলেও হিসাব থাকে</div><div id="poeReport" style="margin-top:10px"></div></div>
  <div class="panel"><b style="font-size:18px">📊 User Data Report</b><div class="small">Session total live বাড়ে · 🟠 SIM / 🔵 ISP মোট হিসাব <span id="acctStart">2026-12-16</span> থেকে (router-এ save থাকে, reboot হলেও হারায় না)</div><div id="report"></div></div>
   <div class="panel"><b style="font-size:18px">🔔 Alerts / Log</b><div id="alerts" style="font-size:13px;line-height:1.75;margin-top:8px"></div></div></section>
  <section class="screen" id="scr-more">
-  <div class="panel"><b style="font-size:18px">⬆️ Update</b><div class="small">এখনকার version <b>v2.47</b> · button চাপলেই নতুন update আছে কিনা দেখবে</div>
+  <div class="panel"><b style="font-size:18px">⬆️ Update</b><div class="small">এখনকার version <b>v2.49</b> · button চাপলেই নতুন update আছে কিনা দেখবে</div>
    <button class="btn updBig" onclick="checkUpdate(true)">↻ Update check করো</button>
    <div id="setUpdStatus" class="small" style="text-align:center;margin-top:8px"></div></div>
   <div class="panel"><b style="font-size:18px">⚙️ Settings</b><div class="small">Live speed প্রতি <b>১ সেকেন্ডে</b> বদলাবে (router যত দ্রুত দেয়)</div>
@@ -475,7 +476,7 @@ body:before{display:none!important}
    <div class="act"><button class="btn2" onclick="botRestart('hs')">🔄 Hotspot bot restart</button><button class="btn2" onclick="botRestart('ppp')">🔄 PPPoE bot restart</button></div>
    <div class="act"><button class="btn2" onclick="doBackup()">🗄 Backup এখন নাও</button><button class="btn2" onclick="checkUpdate(true)">⬆️ Update check</button></div>
    <div class="act"><button class="btn2" onclick="logout()">Logout</button></div>
-   <div class="small" style="margin-top:10px">OpenWRT Control v2.47 · Developer: Mujahid</div></div>
+   <div class="small" style="margin-top:10px">OpenWRT Control v2.49 · Developer: Mujahid</div></div>
  </section>
 <nav class="nav" id="nav" style="display:none">
  <span class="on" data-scr="home" onclick="go('home',this)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/></svg><em>Home</em></span><span data-scr="users" onclick="go('users',this)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3 2.8-4.5 5.5-4.5S13.9 16 14.5 19"/><circle cx="17" cy="9" r="2.6"/><path d="M16.5 14.6c2.2.2 3.7 1.6 4.2 4"/></svg><em>Users</em></span><span data-scr="hotspot" onclick="go('hotspot',this)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10a13 13 0 0 1 18 0M6 13.5a8.5 8.5 0 0 1 12 0M9 17a4 4 0 0 1 6 0"/><circle cx="12" cy="19.6" r="1.3" fill="currentColor" stroke="none"/></svg><em>Hotspot</em></span><span data-scr="report" onclick="go('report',this)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2" transform="translate(-1 0)"/></svg><em>Reports</em></span><span data-scr="more" onclick="go('more',this)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg><em>Settings</em></span></nav>
@@ -501,7 +502,7 @@ const COLORS=['#f59e0b','#e879f9','#4ade80','#38bdf8','#facc15','#fb7185','#a78b
 const GRADS=['linear-gradient(135deg,rgba(245,158,11,.28),rgba(239,68,68,.13))','linear-gradient(135deg,rgba(168,85,247,.30),rgba(236,72,153,.14))','linear-gradient(135deg,rgba(34,197,94,.27),rgba(20,184,166,.13))','linear-gradient(135deg,rgba(56,189,248,.30),rgba(99,102,241,.15))','linear-gradient(135deg,rgba(250,204,21,.24),rgba(249,115,22,.12))','linear-gradient(135deg,rgba(251,113,133,.27),rgba(168,85,247,.14))'];
 const IMGS={tp:'ruijie.jpg',liton:'tenda.jpg',somon:'tenda.jpg',abulhosen:'huawei.jpg',hridoy:'mercusys.jpg'};
 const imgFor=n=>IMGS[String(n||'').toLowerCase()]||'router.jpg';
-let S={addr:'10.10.10.1',user:'',pass:'',demo:false,timer:null,pingTimer:null,histSim:[],histIsp:[],data:null,users:[],open:{},acc:{},lastT:0,ping:{sim:undefined,isp:undefined},pingFail:{sim:0,isp:0},traffic:{sim:0,isp:0},ifacePrev:{},trafficModel:null,hsSel:{},busy:false,linemodeLive:false,cache:{},heavyAt:0,slowAt:0,refreshPromise:null};
+let S={addr:'10.10.10.1',user:'',pass:'',demo:false,timer:null,pingTimer:null,histSim:[],histIsp:[],data:null,users:[],open:{},acc:{},lastT:0,ping:{sim:undefined,isp:undefined},pingFail:{sim:0,isp:0},traffic:{sim:0,isp:0},ifacePrev:{},trafficModel:null,hsSel:{},bulkSel:{},reportFrozen:false,reportCache:null,busy:false,linemodeLive:false,cache:{},cacheAt:{},cacheStale:{},heavyAt:0,slowAt:0,refreshPromise:null};
 let CUR='home';function setHTML(id,html){const el=$(id);if(el&&el._h!==html){el._h=html;el.innerHTML=html}}
 let modalResolve=null;function showModal(text,input,def){return new Promise(res=>{modalResolve=res;$('modalText').textContent=text;const i=$('modalInput');i.style.display=input?'block':'none';i.value=def||'';$('modalChoices').style.display='none';$('modalYes').style.display='';$('modalNo').textContent='না';$('modal').style.display='flex';if(input)setTimeout(()=>{i.focus();i.select()},50)})}
 function askChoice(text,opts){return new Promise(res=>{modalResolve=res;$('modalText').textContent=text;$('modalInput').style.display='none';const c=$('modalChoices');c.innerHTML='';c.style.display='block';opts.forEach(o=>{const b=document.createElement('button');b.className='btn';b.style.cssText='width:100%;margin:6px 0;padding:15px;font-size:17px';b.textContent=o[0];b.onclick=()=>closeModal(o[1]);c.appendChild(b)});$('modalYes').style.display='none';$('modalNo').textContent='বাতিল';$('modal').style.display='flex'})}
@@ -555,7 +556,7 @@ function enter(){$('login').style.display='none';$('app').style.display='block';
  clearInterval(S.pingTimer);pingLines();S.pingTimer=setInterval(pingLines,20000);checkUpdate(false)}
 function logout(){clearInterval(S.timer);clearInterval(S.pingTimer);S.pass='';location.reload()}
 function go(n,btn){CUR=n;document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));$('scr-'+n).classList.add('on');
- document.querySelectorAll('.nav span').forEach(b=>b.classList.toggle('on',b.dataset.scr===n));window.scrollTo(0,0);if(n==='home'&&S.lastPaint)paintDemo(S.lastPaint)}
+ document.querySelectorAll('.nav span').forEach(b=>b.classList.toggle('on',b.dataset.scr===n));window.scrollTo(0,0);if(n==='home'&&S.lastPaint)paintDemo(S.lastPaint);if(n==='report'){writeReportCache();S.reportFrozen=true}}
 async function pingOne(iface){/* One ICMP target can time out under load while real
  traffic flows (proven 2026-12-17/27) — try 3 targets, any reply = internet.
  ISP ether1 first target 9.9.9.9: only its /32 check route may exist. */
@@ -588,8 +589,8 @@ const DEMO={resource:{'cpu-load':'28','free-memory':'76693504','total-memory':'2
  poeScript:[{name:'owbot-poeacct',comment:'mon=2026-12;start=2026-12-25;p1d=1250000000;p1u=180000000;p2d=2400000000;p2u=310000000;l1r=22759603617;l1t=2823240527;l2r=36489682609;l2t=3910607340'}],
  addrs:[{interface:'ether1',address:'192.168.1.22/24'},{interface:'ether2',address:'192.168.0.123/24'}],dhcp:[{interface:'ether1',gateway:'192.168.1.1',status:'bound'},{interface:'ether2',gateway:'192.168.0.1',status:'bound'}],dns:{servers:'8.8.8.8,1.1.1.1'},userData:[{name:'flash/owbot-data.txt',contents:'date=2026-12-26\nppp|tp=1000000,2000000,3000000,4000000,5000000000,30000000000,8000000000,60000000000\nppp|somon=1000000,5000000000,1000000,15000000000,4000000000,80000000000,4000000000,60000000000\nppp|Hridoy=0,0,0,2000000000,1000000000,16000000000,700000000,13000000000\nppp|abulhosen=0,80000000,600000000,12000000000,1200000000,23000000000,3000000000,58000000000\nppp|liton=40000000,500000000,500000000,2000000000,1800000000,7800000000,2800000000,16000000000'}],
  routes:[{'dst-address':'0.0.0.0/0','routing-table':'ow-sim',gateway:'192.168.0.1','immediate-gw':'192.168.0.1%ether2',active:'true',distance:'1'},{'dst-address':'0.0.0.0/0','routing-table':'main',gateway:'192.168.1.1','immediate-gw':'192.168.1.1%ether1',active:'true',distance:'1'},{'dst-address':'0.0.0.0/0','routing-table':'ow-allow-isp',gateway:'192.168.1.1','immediate-gw':'192.168.1.1%ether1',active:'true',distance:'1'},{'dst-address':'0.0.0.0/0','routing-table':'ow-pppoe-isp',gateway:'192.168.1.1','immediate-gw':'192.168.1.1%ether1',active:'true',distance:'1'}],log:[{time:'22:41:02',topics:'system,info',message:'user mojahid logged in'},{time:'22:38:10',topics:'ppp,info',message:'somon connected'}]};
-async function cachedGet(key,path,fallback){try{const v=await api('GET',path);S.cache[key]=v;return v}catch(e){if(S.cache[key]!==undefined)return S.cache[key];if(fallback!==undefined)return fallback;throw e}}
-async function load(force){if(S.demo){const d=JSON.parse(JSON.stringify(DEMO));
+async function cachedGet(key,path,fallback){try{const v=await api('GET',path);S.cache[key]=v;S.cacheAt[key]=Date.now();S.cacheStale[key]=false;return v}catch(e){S.cacheStale[key]=true;if(S.cache[key]!==undefined)return S.cache[key];if(fallback!==undefined)return fallback;throw e}}
+async function load(force){if(S.demo){const f=.75+Math.random()*.6;DEMO.allIfaces.forEach(x=>{if(x.name==='ether1'){x['rx-byte']=String(+x['rx-byte']+Math.round(1850000*f));x['tx-byte']=String(+x['tx-byte']+Math.round(180000*f))}if(x.name==='ether2'){x['rx-byte']=String(+x['rx-byte']+Math.round(430000*f));x['tx-byte']=String(+x['tx-byte']+Math.round(54000*f))}});const d=JSON.parse(JSON.stringify(DEMO));
  d.queues.forEach((q,i)=>{const r=parseRate(q.rate);const f=0.75+Math.random()*0.6;
   q.rate=Math.round(r[0]*f/1000)+'k/'+Math.round(r[1]*f/1000)+'k'});return d}
  const now=Date.now(),needHeavy=force||!S.cache.secrets||now-S.heavyAt>=20000,needSlow=force||!S.cache.log||now-S.slowAt>=30000;
@@ -659,7 +660,8 @@ function counterRate(cur,prev,now){
  if(!cur)return{rateUp:null,rateDown:null,next:null};
  if(!prev||!prev.t)return{rateUp:null,rateDown:null,next:{rx:cur.rx,tx:cur.tx,t:now}};
  const dt=(now-prev.t)/1000;
- if(dt<0.8)return{rateUp:prev.rateUp,rateDown:prev.rateDown,next:prev};
+ if(dt<=0)return{rateUp:prev.rateUp,rateDown:prev.rateDown,next:prev};
+ if(dt<0.35)return{rateUp:prev.rateUp,rateDown:prev.rateDown,next:prev};
  if(dt>20||cur.rx<prev.rx||cur.tx<prev.tx)
   return{rateUp:null,rateDown:null,next:{rx:cur.rx,tx:cur.tx,t:now}};
  const rateUp=(cur.rx-prev.rx)*8/dt/1000,rateDown=(cur.tx-prev.tx)*8/dt/1000;
@@ -699,19 +701,27 @@ function trafficModel(d,prev,now){prev=prev||{};now=now||Date.now();
    stays on the ether line that counted it. Normal state (ether and
    legs agree) keeps ether totals, which include hotspot traffic. */
 function lineTraffic(eth,legs){
+ if(eth.simUp==null&&eth.sim!=null)eth.simUp=Math.max(0,eth.sim-(eth.simDown||0));
+ if(eth.ispUp==null&&eth.isp!=null)eth.ispUp=Math.max(0,eth.isp-(eth.ispDown||0));
+ if(legs.simUp==null)legs.simUp=Math.max(0,(legs.sim||0)-(legs.simDown||0));
+ if(legs.ispUp==null)legs.ispUp=Math.max(0,(legs.isp||0)-(legs.ispDown||0));
  const eS=eth.sim,eI=eth.isp,lS=legs.sim||0,lI=legs.isp||0;
  const out={sim:eS==null?lS:eS,isp:eI==null?lI:eI,
   simDown:eth.simDown==null?(legs.simDown||0):eth.simDown,
-  ispDown:eth.ispDown==null?(legs.ispDown||0):eth.ispDown,misrouted:null};
+  ispDown:eth.ispDown==null?(legs.ispDown||0):eth.ispDown,
+  simUp:eth.simUp==null?(legs.simUp||0):eth.simUp,
+  ispUp:eth.ispUp==null?(legs.ispUp||0):eth.ispUp,misrouted:null};
  if(eS!=null&&eI!=null&&lI>400&&eI<lI*0.35&&eS>lS+lI*0.5){
-  out.isp=lI;out.ispDown=legs.ispDown||0;
-  out.sim=Math.max(lS,eS-lI);
+  out.isp=lI;out.ispDown=legs.ispDown||0;out.ispUp=legs.ispUp||0;
   out.simDown=Math.max(legs.simDown||0,(eth.simDown||0)-(legs.ispDown||0));
+  out.simUp=Math.max(legs.simUp||0,(eth.simUp||0)-(legs.ispUp||0));
+  out.sim=out.simDown+out.simUp;
   out.misrouted='isp-on-sim'}
  else if(eS!=null&&eI!=null&&lS>400&&eS<lS*0.35&&eI>lI+lS*0.5){
-  out.sim=lS;out.simDown=legs.simDown||0;
-  out.isp=Math.max(lI,eI-lS);
+  out.sim=lS;out.simDown=legs.simDown||0;out.simUp=legs.simUp||0;
   out.ispDown=Math.max(legs.ispDown||0,(eth.ispDown||0)-(legs.simDown||0));
+  out.ispUp=Math.max(legs.ispUp||0,(eth.ispUp||0)-(legs.simUp||0));
+  out.isp=out.ispDown+out.ispUp;
   out.misrouted='sim-on-isp'}
  return out}
 function profileCap(profile){const p=String(profile||'');
@@ -960,11 +970,12 @@ async function repairLineModes(d,users){
  }finally{S.repairing=false}
 }
 async function refresh(force){if(document.hidden&&!force)return false;if(S.busy){if(!force)return false;await S.refreshPromise;return refresh(true)}S.busy=true;S.refreshPromise=(async()=>{try{let d=await load(force);S.data=d;
- const sample=()=>{S.trafficModel=trafficModel(d,S.ifacePrev,Date.now());S.ifacePrev=S.trafficModel.next};
+ const sample=()=>{if(S.cacheStale.allIfaces&&S.trafficModel)return;
+  S.trafficModel=trafficModel(d,S.ifacePrev,S.cacheAt.allIfaces||Date.now());S.ifacePrev=S.trafficModel.next};
  sample();
- if(force&&!S.demo&&!S.trafficModel.hasRate&&(d.active||[]).length){
-  await new Promise(r=>setTimeout(r,1200));
-  try{d.allIfaces=await api('GET','interface');S.cache.allIfaces=d.allIfaces}catch(e){}
+ if(force&&!S.trafficModel.hasRate){
+  await new Promise(r=>setTimeout(r,1000));
+  if(S.demo){d=await load(false)}else{try{d.allIfaces=await api('GET','interface');S.cache.allIfaces=d.allIfaces;S.cacheAt.allIfaces=Date.now();S.cacheStale.allIfaces=false}catch(e){S.cacheStale.allIfaces=true}}
   sample()}
  let users=userModel(d);S.users=users; /* v2.33 simple: Refresh read-only, line/speed বদলাবে না */
  const sim=users.filter(u=>u.act&&(u.carry==='sim'||u.carry==='both')),isp=users.filter(u=>u.act&&(u.carry==='isp'||u.carry==='both'));const poe=poeModel(d);
@@ -974,13 +985,18 @@ async function refresh(force){if(document.hidden&&!force)return false;if(S.busy)
  const on=users.filter(u=>u.act);
  const uSim=on.reduce((a,u)=>a+u.rateSim[0]+u.rateSim[1],0),uIsp=on.reduce((a,u)=>a+u.rateIsp[0]+u.rateIsp[1],0);
  const uSimDn=on.reduce((a,u)=>a+u.rateSim[1],0),uIspDn=on.reduce((a,u)=>a+u.rateIsp[1],0);
+ const uSimUp=on.reduce((a,u)=>a+u.rateSim[0],0),uIspUp=on.reduce((a,u)=>a+u.rateIsp[0],0);
  const L=S.trafficModel&&S.trafficModel.lines;
  const lt=lineTraffic({sim:L?L.sim.total:null,isp:L?L.isp.total:null,
-   simDown:L?L.sim.down:null,ispDown:L?L.isp.down:null},
-  {sim:uSim,isp:uIsp,simDown:uSimDn,ispDown:uIspDn});
+   simDown:L?L.sim.down:null,ispDown:L?L.isp.down:null,
+   simUp:L?L.sim.up:null,ispUp:L?L.isp.up:null},
+  {sim:uSim,isp:uIsp,simDown:uSimDn,ispDown:uIspDn,simUp:uSimUp,ispUp:uIspUp});
  S.misrouted=lt.misrouted;
- const sDown=lt.sim,iDown=lt.isp,sDn=lt.simDown,iDn=lt.ispDown;
- S.traffic={sim:sDown,isp:iDown};S.histSim.push(sDown);S.histIsp.push(iDown);if(S.histSim.length>28){S.histSim.shift();S.histIsp.shift()}
+ const sDown=lt.sim,iDown=lt.isp,sDn=lt.simDown,iDn=lt.ispDown,sUp=lt.simUp,iUp=lt.ispUp;
+ S.traffic={sim:sDown,isp:iDown};
+ /* Graph = actual download speed per line (same number as hero/cards),
+    one point per 1s refresh, last 31 points. Upload is in hero/cards. */
+ S.histSim.push(sDn);S.histIsp.push(iDn);if(S.histSim.length>31){S.histSim.shift();S.histIsp.shift()}
  if(CUR==='home')drawWave();
  $('totSpeed').textContent=fmtBoth(sDown+iDown);
  $('simSpeed').textContent=fmtKBs(sDn);$('ispSpeed').textContent=fmtKBs(iDn);$('simTot').textContent=fmtBoth(sDown);$('ispTot').textContent=fmtBoth(iDown);
@@ -991,11 +1007,11 @@ async function refresh(force){if(document.hidden&&!force)return false;if(S.busy)
  const misNote=S.misrouted==='isp-on-sim'?'<br><span class="lineDead">⚠️ ISP user-এর traffic এখন SIM port (POE2) দিয়ে যাচ্ছে — graph/card-এ ISP হিসাবেই দেখানো হচ্ছে, port total POE2-তে জমছে</span>':S.misrouted==='sim-on-isp'?'<br><span class="lineDead">⚠️ SIM user-এর traffic এখন ISP port (POE1) দিয়ে যাচ্ছে — graph/card-এ SIM হিসাবেই দেখানো হচ্ছে, port total POE1-এ জমছে</span>':'';
  setHTML('simDetail',poeDet(poe.simDet,'sim')+poeLines(poe.sim)+misNote+'<br>'+(sim.map(u=>esc(u.name)+(u.carry==='both'?' 🔵🟠 allow':'')+' · '+fmtKBs(u.rateSim[1])).join('<br>')||'কেউ নেই'));
  setHTML('ispDetail',poeDet(poe.ispDet,'isp')+poeLines(poe.isp)+misNote+'<br>'+(isp.map(u=>esc(u.name)+(u.carry==='both'?' 🔵🟠 allow':'')+' · '+fmtKBs(u.rateIsp[1])).join('<br>')||'কেউ নেই'));
- setHTML('poeReport',[['🟠 SIM','POE2',poe.sim,'linear-gradient(150deg,rgba(245,158,11,.34),rgba(239,68,68,.14))','rgba(251,191,36,.5)',poe.simDet,'sim'],['🔵 ISP','POE1',poe.isp,'linear-gradient(150deg,rgba(56,189,248,.34),rgba(99,102,241,.16))','rgba(125,211,252,.55)',poe.ispDet,'isp']]
+ const _poeHtml=[['🟠 SIM','POE2',poe.sim,'linear-gradient(150deg,rgba(245,158,11,.34),rgba(239,68,68,.14))','rgba(251,191,36,.5)',poe.simDet,'sim'],['🔵 ISP','POE1',poe.isp,'linear-gradient(150deg,rgba(56,189,248,.34),rgba(99,102,241,.16))','rgba(125,211,252,.55)',poe.ispDet,'isp']]
   .map(a=>`<div class="panel" style="margin:0 0 12px;background:${a[3]};border-color:${a[4]}">
    <div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:17px">${a[0]}</b><span class="pill" style="background:rgba(255,255,255,.9);color:#0f172a">${a[1]}</span></div>
    <div style="line-height:1.9;margin-top:8px">${poeDet(a[5],a[6])}</div><div style="line-height:1.9;margin-top:8px"><b>Session port total</b> (router চালু থেকে ${esc(d.resource.uptime||'')})<br>⬇ Download ${fmtBytes(a[2].sessDown)} · ⬆ Upload ${fmtBytes(a[2].sessUp)}<br>মোট <b style="font-size:18px">${fmtBytes(a[2].sessDown+a[2].sessUp)}</b>${misNote}</div>
-   <div style="line-height:1.9;margin-top:8px;border-top:1px solid rgba(255,255,255,.18);padding-top:8px"><b>এই মাস</b>${poe.start?' ('+esc(poe.start)+' থেকে)':''}<br>⬇ Download ${fmtBytes(a[2].monDown)} · ⬆ Upload ${fmtBytes(a[2].monUp)}<br>মোট <b style="font-size:18px">${fmtBytes(a[2].monDown+a[2].monUp)}</b></div></div>`).join(''));
+   <div style="line-height:1.9;margin-top:8px;border-top:1px solid rgba(255,255,255,.18);padding-top:8px"><b>এই মাস</b>${poe.start?' ('+esc(poe.start)+' থেকে)':''}<br>⬇ Download ${fmtBytes(a[2].monDown)} · ⬆ Upload ${fmtBytes(a[2].monUp)}<br>মোট <b style="font-size:18px">${fmtBytes(a[2].monDown+a[2].monUp)}</b></div></div>`).join('');
  $('onlineCount').textContent=counts.online+' ONLINE';
  const simOn=users.filter(u=>u.act&&u.carry==='sim');
  const showRestore=false; /* manual line choice: no mass-move banner */
@@ -1039,13 +1055,14 @@ async function refresh(force){if(document.hidden&&!force)return false;if(S.busy)
   return `<div class="row" style="background:${GRADS[i%GRADS.length]};cursor:default;flex-wrap:wrap">${u['.id']?`<label style="display:flex;align-items:center;padding:4px" title="Select"><input type="checkbox" style="width:22px;height:22px;accent-color:#f43f5e" ${S.hsSel[u.name]?'checked':''} onchange="hsSelToggle('${esc(u.name)}',this.checked)"></label>`:''}<div class="ring" style="background:conic-gradient(${COLORS[i%8]},#38bdf8,${COLORS[i%8]})"><img src="router.jpg"><span class="led" style="background:${act?'#4ade80':'#64748b'}"></span></div>
   <div style="flex:1;min-width:150px"><b>${(u.profile==='ow-trial'||String(u.name).startsWith('T-'))?'🎁 Free trial · '+esc(String(u.name).slice(-8)):esc(u.name)}</b><div class="small" style="color:#e2e8f0">${modeTxt} ✓${act?' · এখন '+carryTxt(hsCarry):''}${hsDead?' · <span class="lineDead">🔴 Internet নেই</span>':''} · 🚀 ${kb} KB/s · ${(kb*8/1000).toFixed(2)} Mbps · ${act?'online '+esc(act.uptime)+(act['session-time-left']?' · বাকি '+esc(act['session-time-left']):'')+' · মোট '+fmtBytes((+act['bytes-out']||0)+(+act['bytes-in']||0)):'offline'}${exp?' · মেয়াদ '+esc(exp)+(dl!=null?' ('+dl+' দিন)':''):''}</div></div>
   <div style="display:flex;gap:6px;flex-wrap:wrap">${lb('isp','🔵 ISP')}${lb('sim','🟠 SIM')}${lb('allow','🔵🟠 Allow')}<button class="btn2" style="padding:9px" onclick="hsSpeed('${esc(u.name)}')">🚀 Speed KB/s</button><button class="btn2" style="padding:9px" onclick="hsRenew('${esc(u.name)}')">⏰ Renew</button><button class="btn2" style="padding:9px" onclick="hsBlock('${esc(u.name)}',${u.disabled==='true'?'false':'true'})">${u.disabled==='true'?'Unblock':'Block'}</button>${u['.id']?`<button class="btn2" style="padding:9px;background:#7f1d1d" onclick="hsRemove('${esc(u.name)}')">🗑 Remove</button>`:''}</div></div>`}).join('')||'<div class="small">Hotspot user নেই</div>');
- setHTML('report',users.map(u=>`<div class="row" style="background:${u.grad};cursor:default"><div class="ring" style="background:${u.color}"><img src="${imgFor(u.name)}"></div>
+ const _repHtml=users.map(u=>`<div class="row" style="background:${u.grad};cursor:default"><div class="ring" style="background:${u.color}"><img src="${imgFor(u.name)}"></div>
   <div style="flex:1"><b>${esc(u.name)}</b><div class="small" style="color:#e2e8f0">${modeLabel(u.mode)} ✓${u.act?' · এখন '+carryTxt(u.carry):''} · session ${u.act?esc(u.act.uptime):'offline'} · ⬇ ${fmtBytes(u.sessDown)} ⬆ ${fmtBytes(u.sessUp)}<br>🟠 SIM মোট ⬇ ${u.acct?fmtBytes(u.acct.simDown):'--'} ⬆ ${u.acct?fmtBytes(u.acct.simUp):'--'}<br>🔵 ISP মোট ⬇ ${u.acct?fmtBytes(u.acct.ispDown):'--'} ⬆ ${u.acct?fmtBytes(u.acct.ispUp):'--'}</div></div>
-  <div style="text-align:right"><b>${fmtBytes(u.sessDown+u.sessUp)}</b><div class="small">session total</div></div></div>`).join(''));
- setHTML('alerts',(d.log||[]).slice(-12).reverse().map(l=>`<div>🕐 ${esc(l.time||'')} · ${esc(l.message||'')}</div>`).join('')||'Log পাওয়া যায়নি');
+  <div style="text-align:right"><b>${fmtBytes(u.sessDown+u.sessUp)}</b><div class="small">session total</div></div></div>`).join('');
+ const _alHtml=((d.log||[]).slice(-12).reverse().map(l=>`<div>🕐 ${esc(l.time||'')} · ${esc(l.message||'')}</div>`).join('')||'Log পাওয়া যায়নি');
+ S.reportCache={poe:_poeHtml,report:_repHtml,alerts:_alHtml,at:new Date()};if(!S.reportFrozen)writeReportCache();renderBulk();
  $('updAt').textContent='update '+new Date().toLocaleTimeString();$('livePill').textContent='● LIVE';
  $('livePill').style.background='rgba(74,222,128,.14)';$('livePill').style.color='#4ade80';
- paintDemo({users,counts,poe,sDown,iDown,sDn,iDn,sess:sessionTotals(users),cpu:+r['cpu-load']||0});
+ paintDemo({users,counts,poe,sDown,iDown,sDn,iDn,sUp,iUp,sess:sessionTotals(users),cpu:+r['cpu-load']||0});
 }catch(e){$('livePill').textContent='● OFFLINE';$('livePill').style.background='#450a0a';$('livePill').style.color='#fca5a5'}
 finally{S.busy=false}})();await S.refreshPromise;return $('livePill').textContent.includes('LIVE')}
 if($('simCard'))$('simCard').onclick=e=>{if(e.target.closest('.detail'))return;S.open.sim=!S.open.sim;$('simDetail').classList.toggle('open',S.open.sim)};
@@ -1260,6 +1277,104 @@ async function pppRemove(name){if(guard())return;const u=S.users.find(x=>x.name=
     const pe=Array.isArray(ps)?ps[0]:null;if(pe){await api('DELETE','ppp/profile/'+pe['.id']);profTxt=' · profile '+prof+'-ও মুছেছে'}}}catch(e){}}
   await refresh(true);toast('🗑 '+name+' Remove হয়েছে'+profTxt)}catch(e){toast('Remove হলো না: '+e.message)}}
 
+/* ===== v2.49 Telegram parity: bulk line/speed + relaxed Reports =====
+   Same storage tokens/scripts as single-user actions and Telegram
+   (wanmode=, ispK/simK, speedK, owbot-wan / owbot-hsline /
+   owbot-wanmode sync), so app and Telegram stay same-to-same.
+   Every bulk action confirms with names first, then readback-verifies
+   each user and reports ok count + failed names. */
+function writeReportCache(){const c=S.reportCache;if(!c)return;
+ setHTML('poeReport',c.poe);setHTML('report',c.report);setHTML('alerts',c.alerts);
+ const at=$('reportAt');if(at)at.textContent='· শেষ হিসাব '+c.at.toLocaleTimeString()}
+async function reportRefresh(){const b=$('reportRefreshBtn');if(b){b.disabled=true;b.textContent='⏳ Refresh হচ্ছে…'}
+ try{await pingLines();S.reportFrozen=false;const ok=await refresh(true);S.reportFrozen=true;writeReportCache();
+  toast(ok?'✅ Report নতুন হিসাব এসেছে':'⚠️ Report Refresh হলো না — connection দেখো')}
+ finally{if(b){b.disabled=false;b.textContent='🔄 Report Refresh'}}}
+function bulkUsers(){const out=(S.users||[]).map(u=>({kind:'p',name:u.name,mode:wanMode(u),u}));
+ ((S.data&&S.data.hsUsers)||[]).filter(u=>u['.id']&&u.name&&u.name!=='default-trial'&&u.name!=='ow-renew')
+  .forEach(u=>out.push({kind:'h',name:u.name,mode:hsMode(u),u}));return out}
+function renderBulk(){const el=$('bulkList');if(!el)return;const list=bulkUsers();
+ const sel=list.filter(x=>S.bulkSel[x.kind+':'+x.name]).length;
+ const row=x=>{const k=x.kind+':'+x.name;
+  return `<label class="bulkRow"><input type="checkbox" ${S.bulkSel[k]?'checked':''} onchange="bulkToggle('${k.replace(/'/g,"\\'")}',this.checked)"><b>${x.kind==='p'?'👤':'📶'} ${esc(x.name)}</b><span class="small">${modeLabel(x.mode)}</span></label>`};
+ const pp=list.filter(x=>x.kind==='p'),hs=list.filter(x=>x.kind==='h');
+ setHTML('bulkList',`<div class="small" style="color:#e2e8f0">☑️ Select: <b>${sel}টা</b> / ${list.length}টা</div>`+
+  (pp.length?'<div class="small" style="margin-top:8px">👤 PPPoE</div>'+pp.map(row).join(''):'')+
+  (hs.length?'<div class="small" style="margin-top:8px">📶 Hotspot</div>'+hs.map(row).join(''):'')+
+  (list.length?'':'<div class="small">User পাওয়া যায়নি — Refresh চাপো</div>'))}
+function bulkToggle(k,on){if(on)S.bulkSel[k]=true;else delete S.bulkSel[k];renderBulk()}
+function bulkSelectAll(){bulkUsers().forEach(x=>S.bulkSel[x.kind+':'+x.name]=true);renderBulk()}
+function bulkClear(){S.bulkSel={};renderBulk()}
+function bulkSelected(){return bulkUsers().filter(x=>S.bulkSel[x.kind+':'+x.name])}
+async function bulkLine(mode){if(guard())return;const sel=bulkSelected();
+ if(!sel.length){toast('আগে ☑️ tick দিয়ে user select করো, বা সব select চাপো');return}
+ const label=modeLabel(mode);
+ const deadWarn=(mode==='isp'&&lineState('isp').ok===false)?'\n🔴 ISP-তে এখন Internet নেই — ISP-only user-রা internet পাবে না, SIM-এ যাবে না।':
+  (mode==='sim'&&lineState('sim').ok===false)?'\n🔴 SIM-এ এখন Internet নেই — SIM user-রা ISP দিয়ে চলবে, SIM ফিরলে ফিরে যাবে।':'';
+ if(!await askConfirm(sel.length+' জনকে একসাথে '+label+' করবে?\n'+sel.map(x=>(x.kind==='p'?'👤 ':'📶 ')+x.name).join(', ')+'\n'+modeNote(mode)+deadWarn+routerPendingNote()+'\nSpeed আগেরটাই থাকবে, সংযোগ কাটবে না।'))return;
+ toast('⏳ '+sel.length+' জনকে '+label+' করা হচ্ছে…');
+ const fail=[];
+ for(const x of sel){const safe=x.name.replace(/["\\]/g,'');
+  try{if(x.kind==='p'){
+    await api('PATCH','ppp/secret/'+x.u.id,{comment:modeComment(x.u.comment,mode,x.u)});
+    await exec(':global oWanData; :set oWanData "w_p'+(modePref(mode)==='sim'?'s':'i')+'_'+safe+'"; /system script run owbot-wan');
+   }else{
+    await api('PATCH','ip/hotspot/user/'+x.u['.id'],{comment:hsModeComment(x.u.comment,mode,x.u)});
+    await exec(':global oHsLineData; :set oHsLineData "hl_'+(mode==='isp'?'i':mode==='sim'?'s':'b')+'_'+safe+'"; /system script run owbot-hsline');
+   }}catch(e){fail.push(x.name)}}
+ await exec(':global oWanData; :set oWanData "respeed-all"; :do { /system script run owbot-wan } on-error={}; :global oMdData; :set oMdData "sync"; :do { /system script run owbot-wanmode } on-error={}; :do { /system script run owbot-linesess } on-error={}; :do { /system script run ow-live-line-view } on-error={}').catch(()=>{});
+ await refresh(true);
+ const bad=sel.filter(x=>{if(fail.includes(x.name))return true;
+  const now=x.kind==='p'?(S.users||[]).find(u=>u.name===x.name):((S.data&&S.data.hsUsers)||[]).find(u=>u.name===x.name);
+  return !now||(x.kind==='p'?wanMode(now):hsMode(now))!==mode}).map(x=>x.name);
+ toast((bad.length?'⚠️ ':'✅ ')+(sel.length-bad.length)+'/'+sel.length+' জন এখন '+label+' ✓'+(bad.length?' · হয়নি: '+bad.join(', '):''))}
+async function applyPppSpeedBulk(u,wan,upK,downK){
+ const mode=wanMode(u);
+ const current=u.carry==='both'||u.carry===wan||(u.carry==='none'&&wan===u.pref);
+ const c=modeComment(setTok(u.comment,wan+'K',upK+'/'+downK),mode,u);
+ if(mode==='allow'){await api('PATCH','ppp/secret/'+u.id,{comment:c});
+  const lq=((S.data&&S.data.queues)||[]).find(x=>x.name==='ow-live-'+u.name+'-'+wan);
+  if(lq)await api('PATCH','queue/simple/'+lq['.id'],{'max-limit':upK+'k/'+downK+'k'}).catch(()=>{});return}
+ const prof=await ensurePppProfile(wan,upK,downK);
+ await api('PATCH','ppp/secret/'+u.id,current?{comment:c,profile:prof}:{comment:c});
+ if(current){const q=((S.data&&S.data.queues)||[]).find(x=>x.name==='ow-live-'+u.name);
+  if(q)await api('PATCH','queue/simple/'+q['.id'],{'max-limit':upK+'k/'+downK+'k'})}}
+async function applyHsSpeedBulk(u,upK,downK){
+ const prof=await ensureHsProfile(upK,downK);
+ const c=hsModeComment(setTok(u.comment,'speedK',upK+'/'+downK),hsMode(u),u);
+ await api('PATCH','ip/hotspot/user/'+u['.id'],{profile:prof,comment:c});
+ const act=((S.data&&S.data.hsActive)||[]).find(a=>a.user===u.name);
+ if(act){const qs=await api('GET','queue/simple').catch(()=>[]);
+  const q=(qs||[]).find(x=>String(x.target||'').split('/')[0]===act.address);
+  if(q)await api('PATCH','queue/simple/'+q['.id'],{'max-limit':upK+'k/'+downK+'k'}).catch(()=>{})}}
+async function bulkSpeed(){if(guard())return;const sel=bulkSelected();
+ if(!sel.length){toast('আগে ☑️ tick দিয়ে user select করো, বা সব select চাপো');return}
+ let scope='both';
+ if(sel.some(x=>x.kind==='p')){scope=await askChoice('PPPoE-দের কোন line-এর speed বদলাবে? (Hotspot-এর speed দুই line-এই একই)',[['🔵 শুধু ISP speed','isp'],['🟠 শুধু SIM speed','sim'],['🔵🟠 দুটো line-এর speed','both']]);if(!scope)return}
+ const v=await askPrompt(sel.length+' জনের speed KB/s-এ লেখো (down, বা down/up যেমন ১২৫০/৬২৫):','400');if(!v)return;
+ const sp=parseSpeedKB(v);if(!sp){toast('সংখ্যা ঠিক হয়নি — KB/s-এ লিখো, যেমন 350 বা down/up 1250/625');return}
+ const upK=sp[0],downK=sp[1];
+ const scopeTxt=scope==='isp'?'শুধু 🔵 ISP':scope==='sim'?'শুধু 🟠 SIM':'🔵 ISP + 🟠 SIM দুটোই';
+ if(!await askConfirm(sel.length+' জনের speed একসাথে বসাবে?\n'+sel.map(x=>(x.kind==='p'?'👤 ':'📶 ')+x.name).join(', ')+'\n🚀 Download '+(downK/8)+' KB/s · '+(downK/1000).toFixed(2)+' Mbps · Upload '+(upK/8)+' KB/s\nPPPoE: '+scopeTxt+' · Hotspot: fixed speed\nLine বদলাবে না, সংযোগ কাটবে না।'))return;
+ toast('⏳ '+sel.length+' জনের speed বসানো হচ্ছে…');
+ const fail=[];
+ for(const x of sel){try{
+   if(x.kind==='p'){const wans=scope==='both'?['isp','sim']:[scope];
+    for(const wan of wans){const fresh=(S.users||[]).find(u=>u.name===x.name)||x.u;
+     await applyPppSpeedBulk(fresh,wan,upK,downK);
+     fresh.comment=modeComment(setTok(fresh.comment,wan+'K',upK+'/'+downK),wanMode(fresh),fresh)}}
+   else await applyHsSpeedBulk(x.u,upK,downK);
+  }catch(e){fail.push(x.name)}}
+ await exec(':global oMdData; :set oMdData "sync"; :do { /system script run owbot-wanmode } on-error={}; :global oWanData; :set oWanData "respeed-all"; :do { /system script run owbot-wan } on-error={}; :do { /system script run ow-live-line-view } on-error={}').catch(()=>{});
+ await refresh(true);
+ const bad=sel.filter(x=>{if(fail.includes(x.name))return true;
+  if(x.kind==='p'){const now=(S.users||[]).find(u=>u.name===x.name);if(!now)return true;
+   const wans=scope==='both'?['isp','sim']:[scope];
+   return wans.some(wan=>lineCap(now,wan)[0]!==upK||lineCap(now,wan)[1]!==downK)}
+  const now=((S.data&&S.data.hsUsers)||[]).find(u=>u.name===x.name);
+  return !now||tok(now.comment,'speedK')!==upK+'/'+downK}).map(x=>x.name);
+ toast((bad.length?'⚠️ ':'✅ ')+(sel.length-bad.length)+'/'+sel.length+' জনের speed '+(downK/8)+' KB/s বসেছে'+(bad.length?' · হয়নি: '+bad.join(', '):''))}
+
 function parseDurSecs(v){const m=String(v||'').trim().match(/^([0-9০-৯.]+)\s*(mo|m|h|d|y)?/i);if(!m)return 0;
  const amt=parseFloat(bnNum(m[1])),unit=(m[2]||'d').toLowerCase();
  return Math.round(amt*({m:60,h:3600,d:86400,mo:2592000,y:31536000}[unit]||86400))}
@@ -1325,7 +1440,7 @@ function applySettings(){document.body.dataset.anim=SETTINGS.anim?'on':'off';doc
  [['setAnim','anim'],['setCompact','compact'],['setLarge','large'],['setAutoUpdate','autoUpdate'],['setConfirm','confirm']].forEach(function(x){var el=document.getElementById(x[0]);if(el)el.classList.toggle('on',!!SETTINGS[x[1]])})}
 function toggleSetting(k){SETTINGS[k]=!SETTINGS[k];try{localStorage.setItem('mcSettings',JSON.stringify(SETTINGS))}catch(e){}applySettings();toast('✅ Setting save হয়েছে')}
 applySettings();
-const APP_VERSION='2.47';let APP_CODE=48;try{if(window.Bridge&&Bridge.appVersionCode)APP_CODE=Bridge.appVersionCode()}catch(e){}
+const APP_VERSION='2.49';let APP_CODE=50;try{if(window.Bridge&&Bridge.appVersionCode)APP_CODE=Bridge.appVersionCode()}catch(e){}
 const UPDATE_URL='https://raw.githubusercontent.com/mojahidrobi21-ctrl/mikrotik-control/main/update.json';
 let UPD=null,UPD_CHECKING=false,UPD_DOWNLOADING=false,UPD_WATCH=null;
 async function checkUpdate(manual){if(!manual&&typeof SETTINGS!=='undefined'&&SETTINGS.autoUpdate===false)return;if(UPD_CHECKING)return;UPD_CHECKING=true;const ls=document.getElementById('loginUpdStatus');const ss=document.getElementById('setUpdStatus');const setUpd=function(t){if(ls)ls.textContent=t;if(ss)ss.textContent=t};if(manual)setUpd('⏳ Update খুঁজছি…');const ctl=('AbortController' in window)?new AbortController():null;const timer=ctl?setTimeout(()=>ctl.abort(),8000):null;try{
@@ -1350,14 +1465,14 @@ window.onUpdateError=function(m){UPD_DOWNLOADING=false;clearTimeout(UPD_WATCH);$
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate(false)});window.addEventListener('focus',()=>checkUpdate(false));loadProfiles();checkUpdate(false);
 
 
-/* ===== v2.47 DEMO PORT: exact demo markup, real data ===== */
+/* ===== v2.48 DEMO PORT: exact demo markup, real data ===== */
 const DEMO_GRAPHS=["<div class=\"graph\"><svg class=\"chart \" viewBox=\"0 0 320 104\" preserveAspectRatio=\"none\">\n<defs><linearGradient id=\"ga\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#38bdf8\" stop-opacity=\".55\"/><stop offset=\"1\" stop-color=\"#38bdf8\" stop-opacity=\"0\"/></linearGradient>\n<linearGradient id=\"la\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#38bdf8\"/><stop offset=\"1\" stop-color=\"#fb923c\"/></linearGradient></defs>\n<g class=\"gridlines\"><path d=\"M0 26H320M0 52H320M0 78H320\"/></g>\n<path class=\"area\" d=\"M0 84 C35 32,60 94,95 56 S160 12,200 44 S275 74,320 18 L320 104 L0 104Z\" fill=\"url(#ga)\"/>\n<path class=\"draw\" d=\"M0 84 C35 32,60 94,95 56 S160 12,200 44 S275 74,320 18\" fill=\"none\" stroke=\"url(#la)\" stroke-width=\"4\" stroke-linecap=\"round\"/>\n<path class=\"draw d2line\" d=\"M0 94 C60 88,120 96,180 86 S280 90,320 82\" fill=\"none\" stroke=\"#fb923c\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\".9\"/>\n<circle class=\"pulse-dot\" cx=\"200\" cy=\"44\" r=\"6\" fill=\"#fff\" stroke=\"#38bdf8\" stroke-width=\"4\"/></svg></div>\n<div class=\"axis\"><span>এখন</span><span>30s</span><span>1m</span><span>2m</span></div>", "<div class=\"bars\"><i style=\"--h:35%;--d:0ms\"><em></em></i><i style=\"--h:58%;--d:70ms\"><em></em></i><i style=\"--h:44%;--d:140ms\"><em></em></i><i style=\"--h:80%;--d:210ms\"><em></em></i><i style=\"--h:62%;--d:280ms\"><em></em></i><i style=\"--h:96%;--d:350ms\"><em></em></i><i style=\"--h:72%;--d:420ms\"><em></em></i><i style=\"--h:88%;--d:490ms\"><em></em></i><i style=\"--h:52%;--d:560ms\"><em></em></i><i style=\"--h:68%;--d:630ms\"><em></em></i><i style=\"--h:78%;--d:700ms\"><em></em></i><i style=\"--h:60%;--d:770ms\"><em></em></i></div>\n<div class=\"axis\"><span>এখন</span><span>30s</span><span>1m</span><span>2m</span></div>", "<div class=\"graph\"><svg class=\"chart\" viewBox=\"0 0 320 104\"><g class=\"gridlines\"><path d=\"M0 26H320M0 52H320M0 78H320\"/></g><path class=\"draw\" d=\"M0 86 L45 86 L45 50 L95 50 L95 68 L145 68 L145 28 L195 28 L195 46 L245 46 L245 16 L320 16\" fill=\"none\" stroke=\"#4ade80\" stroke-width=\"4\" stroke-linejoin=\"round\"/><circle class=\"pulse-dot\" cx=\"245\" cy=\"16\" r=\"5\" fill=\"#052e16\" stroke=\"#4ade80\" stroke-width=\"3\"/></svg></div>\n<div class=\"axis\"><span>এখন</span><span>30s</span><span>1m</span><span>2m</span></div>", "<div class=\"graph\"><div class=\"donut\"><div><b>72%</b><small>ISP share</small></div></div><div class=\"legend\"><span><i class=\"b\"></i>ISP · 30.4 GB</span><span><i class=\"o\"></i>SIM · 70.5 GB</span><strong>আজ ISP 1.26 GB</strong></div></div>\n<div class=\"axis\"><span>এখন</span><span>30s</span><span>1m</span><span>2m</span></div>", "<div class=\"graph\"><svg class=\"chart \" viewBox=\"0 0 320 104\" preserveAspectRatio=\"none\">\n<defs><linearGradient id=\"gb\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#0284c7\" stop-opacity=\".55\"/><stop offset=\"1\" stop-color=\"#0284c7\" stop-opacity=\"0\"/></linearGradient>\n<linearGradient id=\"lb\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#0284c7\"/><stop offset=\"1\" stop-color=\"#f97316\"/></linearGradient></defs>\n<g class=\"gridlines\"><path d=\"M0 26H320M0 52H320M0 78H320\"/></g>\n<path class=\"area\" d=\"M0 84 C35 32,60 94,95 56 S160 12,200 44 S275 74,320 18 L320 104 L0 104Z\" fill=\"url(#gb)\"/>\n<path class=\"draw\" d=\"M0 84 C35 32,60 94,95 56 S160 12,200 44 S275 74,320 18\" fill=\"none\" stroke=\"url(#lb)\" stroke-width=\"4\" stroke-linecap=\"round\"/>\n<path class=\"draw d2line\" d=\"M0 94 C60 88,120 96,180 86 S280 90,320 82\" fill=\"none\" stroke=\"#f97316\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\".9\"/>\n<circle class=\"pulse-dot\" cx=\"200\" cy=\"44\" r=\"6\" fill=\"#fff\" stroke=\"#0284c7\" stroke-width=\"4\"/></svg></div>\n<div class=\"axis\"><span>এখন</span><span>30s</span><span>1m</span><span>2m</span></div>", "<div class=\"graph\"><div class=\"gauge\"><i class=\"needle\"></i><div><b>18.7</b><small>Mbps live</small><span>ISP POE1</span></div></div></div>\n<div class=\"axis\"><span>এখন</span><span>30s</span><span>1m</span><span>2m</span></div>", "<div class=\"bars\"><i style=\"--h:22%;--d:0ms\"></i><i style=\"--h:82%;--d:90ms\"></i><i style=\"--h:46%;--d:180ms\"></i><i style=\"--h:96%;--d:270ms\"></i><i style=\"--h:32%;--d:360ms\"></i><i style=\"--h:72%;--d:450ms\"></i><i style=\"--h:56%;--d:540ms\"></i><i style=\"--h:90%;--d:630ms\"></i><i style=\"--h:42%;--d:720ms\"></i><i style=\"--h:64%;--d:810ms\"></i><i style=\"--h:78%;--d:900ms\"></i><i style=\"--h:36%;--d:990ms\"></i><i style=\"--h:86%;--d:1080ms\"></i><i style=\"--h:50%;--d:1170ms\"></i></div>\n<div class=\"axis\"><span>এখন</span><span>30s</span><span>1m</span><span>2m</span></div>", "<div class=\"graph\"><div class=\"rings\"><span style=\"--p:82%\"><b>82%</b><small>ISP</small></span><span style=\"--p:4%\"><b>0%</b><small>SIM</small></span><span style=\"--p:17%\"><b>17%</b><small>CPU</small></span></div></div>\n<div class=\"axis\"><span>এখন</span><span>30s</span><span>1m</span><span>2m</span></div>", "<div class=\"dots\"><i style=\"--d:0ms\"></i><i style=\"--d:60ms\"></i><i style=\"--d:120ms\"></i><i style=\"--d:180ms\"></i><i style=\"--d:240ms\"></i><i style=\"--d:300ms\"></i><i style=\"--d:360ms\"></i><i style=\"--d:420ms\"></i><i style=\"--d:480ms\"></i><i style=\"--d:540ms\"></i><i style=\"--d:600ms\"></i><i style=\"--d:660ms\"></i><i style=\"--d:0ms\"></i><i style=\"--d:60ms\"></i><i style=\"--d:120ms\"></i><i style=\"--d:180ms\"></i><i style=\"--d:240ms\"></i><i style=\"--d:300ms\"></i><i style=\"--d:360ms\"></i><i style=\"--d:420ms\"></i><i style=\"--d:480ms\"></i><i style=\"--d:540ms\"></i><i style=\"--d:600ms\"></i><i style=\"--d:660ms\"></i><i style=\"--d:0ms\"></i><i style=\"--d:60ms\"></i><i style=\"--d:120ms\"></i><i style=\"--d:180ms\"></i><i style=\"--d:240ms\"></i><i style=\"--d:300ms\"></i><i style=\"--d:360ms\"></i><i style=\"--d:420ms\"></i><i style=\"--d:480ms\"></i><i style=\"--d:540ms\"></i><i style=\"--d:600ms\"></i><i style=\"--d:660ms\"></i><i style=\"--d:0ms\"></i><i style=\"--d:60ms\"></i><i style=\"--d:120ms\"></i><i style=\"--d:180ms\"></i><i style=\"--d:240ms\"></i><i style=\"--d:300ms\"></i><i style=\"--d:360ms\"></i><i style=\"--d:420ms\"></i><i style=\"--d:480ms\"></i><i style=\"--d:540ms\"></i><i style=\"--d:600ms\"></i><i style=\"--d:660ms\"></i></div>\n<div class=\"axis\"><span>এখন</span><span>30s</span><span>1m</span><span>2m</span></div>", "<div class=\"graph\"><svg class=\"chart \" viewBox=\"0 0 320 104\" preserveAspectRatio=\"none\">\n<defs><linearGradient id=\"gc\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ec4899\" stop-opacity=\".55\"/><stop offset=\"1\" stop-color=\"#ec4899\" stop-opacity=\"0\"/></linearGradient>\n<linearGradient id=\"lc\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#ec4899\"/><stop offset=\"1\" stop-color=\"#38bdf8\"/></linearGradient></defs>\n<g class=\"gridlines\"><path d=\"M0 26H320M0 52H320M0 78H320\"/></g>\n<path class=\"area\" d=\"M0 84 C35 32,60 94,95 56 S160 12,200 44 S275 74,320 18 L320 104 L0 104Z\" fill=\"url(#gc)\"/>\n<path class=\"draw\" d=\"M0 84 C35 32,60 94,95 56 S160 12,200 44 S275 74,320 18\" fill=\"none\" stroke=\"url(#lc)\" stroke-width=\"4\" stroke-linecap=\"round\"/>\n<path class=\"draw d2line\" d=\"M0 94 C60 88,120 96,180 86 S280 90,320 82\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\".9\"/>\n<circle class=\"pulse-dot\" cx=\"200\" cy=\"44\" r=\"6\" fill=\"#fff\" stroke=\"#ec4899\" stroke-width=\"4\"/></svg></div>\n<div class=\"axis\"><span>এখন</span><span>30s</span><span>1m</span><span>2m</span></div>"];
 const DEMO_ICONS={"wifi": "<svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 10a13 13 0 0 1 18 0M6 13.5a8.5 8.5 0 0 1 12 0M9 17a4 4 0 0 1 6 0\"/><circle cx=\"12\" cy=\"19.6\" r=\"1.3\" fill=\"currentColor\" stroke=\"none\"/></svg>", "tower": "<svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 21v-8M8.5 21L12 13l3.5 8M6 21h12\"/><path d=\"M8.8 9.5a4.5 4.5 0 0 1 6.4 0M6.5 6.8a8 8 0 0 1 11 0\"/><circle cx=\"12\" cy=\"12\" r=\"1.2\" fill=\"currentColor\" stroke=\"none\"/></svg>", "sim": "<svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 3h7l4 4v14H7z\"/><rect x=\"10\" y=\"11\" width=\"5\" height=\"6\" rx=\"1\"/></svg>", "chart": "<svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 20V10M10 20V4M16 20v-8M22 20H2\" transform=\"translate(-1 0)\"/></svg>", "users": "<svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"9\" cy=\"8\" r=\"3.2\"/><path d=\"M3.5 19c.6-3 2.8-4.5 5.5-4.5S13.9 16 14.5 19\"/><circle cx=\"17\" cy=\"9\" r=\"2.6\"/><path d=\"M16.5 14.6c2.2.2 3.7 1.6 4.2 4\"/></svg>", "chev": "<svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 9l6 6 6-6\"/></svg>", "line": "<svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"6\" cy=\"18\" r=\"2.4\"/><circle cx=\"18\" cy=\"6\" r=\"2.4\"/><path d=\"M8 16.5C12 13 12 11 16 7.5\"/></svg>", "speed": "<svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 15a8 8 0 1 1 16 0\"/><path d=\"M12 15l4.5-5.5\"/><circle cx=\"12\" cy=\"15\" r=\"1.4\" fill=\"currentColor\" stroke=\"none\"/></svg>", "renew": "<svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M12 7v5l3.5 2\"/></svg>", "report": "<svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 3h9l4 4v14H6z\"/><path d=\"M9 17v-4M12.5 17V9M16 17v-6\"/></svg>", "home": "<svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z\"/></svg>", "navusers": "<svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"9\" cy=\"8\" r=\"3.2\"/><path d=\"M3.5 19c.6-3 2.8-4.5 5.5-4.5S13.9 16 14.5 19\"/><circle cx=\"17\" cy=\"9\" r=\"2.6\"/><path d=\"M16.5 14.6c2.2.2 3.7 1.6 4.2 4\"/></svg>", "hotspot": "<svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 10a13 13 0 0 1 18 0M6 13.5a8.5 8.5 0 0 1 12 0M9 17a4 4 0 0 1 6 0\"/><circle cx=\"12\" cy=\"19.6\" r=\"1.3\" fill=\"currentColor\" stroke=\"none\"/></svg>", "navreport": "<svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 20V10M10 20V4M16 20v-8M22 20H2\" transform=\"translate(-1 0)\"/></svg>"};
 const THEME_IDX={aurora:1,ivory:2,neon:3,sunset:4,ocean:5,violet:6,forest:7,crimson:8,mono:9,clay:10};
 function themeIdx(){return THEME_IDX[document.body.dataset.theme]||1}
 function renderHome(){const el=$('demoHome');if(!el)return;const n=themeIdx(),th=THEMES[n-1];
  el.innerHTML=`<div class="orb o1"></div><div class="orb o2"></div><div class="grain"></div><div class="shine"></div>
-<header><div class="logo"><b>O</b><span class="arcs"><i></i><i></i></span></div><div class="ht"><h2>OpenWRT Control</h2><p>${th[1].replace(/^\d+\.\s/,'')}</p></div><span class="ver" title="Settings / Theme" onclick="go('more')">v2.47</span></header>
+<header><div class="logo"><b>O</b><span class="arcs"><i></i><i></i></span></div><div class="ht"><h2>OpenWRT Control</h2><p>${th[1].replace(/^\d+\.\s/,'')}</p></div><span class="ver" title="Settings / Theme" onclick="go('more')">v2.49</span></header>
 <div class="hero"><div class="hmain"><small id="heroLine"><i class="livedot"></i>ISP POE1 · LIVE</small><b><span id="heroMbps">--</span> <em>Mbps</em></b><span id="heroSub">Internet check হচ্ছে…</span><div class="mini" id="heroTotal">ISP+SIM মোট ↓-- ↑-- KB/s · -- Mbps</div></div>
 <div class="router" title="Refresh" onclick="manualRefresh()"><i></i><i></i><i></i><span class="rled"></span></div></div>
 <div class="status"><div class="st isp" id="ispCard" style="cursor:pointer"><small>${DEMO_ICONS.tower} ISP POE1</small><b id="ispState"><i class="livedot"></i>check হচ্ছে</b><span id="ispMeta">--</span><div class="mini" id="ispSess">Session ↓-- ↑-- · মোট -- MB</div><div class="detail" id="ispDetail"></div></div>
@@ -1388,57 +1503,69 @@ function sessionTotals(users){const t={isp:{down:0,up:0},sim:{down:0,up:0}};
 function fmtMB(b){const v=Math.round((+b||0)/1e5)/10;return (v%1?v.toFixed(1):Math.round(v).toLocaleString())}
 function paintDemo(p){S.lastPaint=p;if(!$('heroLine'))return;
  const ispOk=lineState('isp').ok,simOk=lineState('sim').ok;
- const heroSim=(ispOk===false&&simOk!==false)||(simOk!==false&&p.sDn>p.iDn&&ispOk!==true);
- const hn=heroSim?'SIM POE2':'ISP POE1',hDown=heroSim?p.sDn:p.iDn,hOk=heroSim?simOk:ispOk;
- const poeLine=heroSim?p.poe.sim:p.poe.isp;
- $('heroLine').innerHTML='<i class="'+(hOk===false?'deaddot':'livedot')+'"></i>'+hn+' · LIVE';
- $('heroMbps').textContent=(hDown/1000).toFixed(1);
- $('heroSub').textContent=(hOk===false?'Internet নেই':hOk===null?'Internet check হচ্ছে':'Internet আছে');
- const tDn=(p.iDn||0)+(p.sDn||0),tUp=Math.max(0,((p.iDown||0)-(p.iDn||0))+((p.sDown||0)-(p.sDn||0)));
+ const tDn=(p.iDn||0)+(p.sDn||0),tUp=(p.iUp||0)+(p.sUp||0);
+ const bothDead=ispOk===false&&simOk===false;
+ $('heroLine').innerHTML='<i class="'+(bothDead?'deaddot':'livedot')+'"></i>ISP+SIM · LIVE';
+ $('heroMbps').textContent=(tDn/1000).toFixed(1);
+ $('heroSub').innerHTML='🔵 ISP <span class="spDn">↓'+fmtKBs(p.iDn||0)+'</span> · 🟠 SIM <span class="spDn">↓'+fmtKBs(p.sDn||0)+'</span>'+(bothDead?' · Internet নেই':ispOk===false?' · ISP Internet নেই':simOk===false?' · SIM Internet নেই':'');
  const ht=$('heroTotal');if(ht)ht.innerHTML='<span class="spTot">ISP+SIM মোট</span> <span class="spDn">↓'+fmtKBs(tDn).replace(' KB/s','')+'</span> <span class="spUp">↑'+fmtKBs(tUp).replace(' KB/s','')+'</span> KB/s · <span class="spTot">'+(tDn/1000).toFixed(1)+' Mbps</span>';
  const sess=p.sess||sessionTotals(p.users||[]);
  const iS=$('ispSess');if(iS)iS.innerHTML='Session <span class="spDn">↓'+fmtMB(sess.isp.down)+'</span> <span class="spUp">↑'+fmtMB(sess.isp.up)+'</span> · <span class="spTot">মোট '+fmtMB(sess.isp.down+sess.isp.up)+' MB</span>';
  const sS=$('simSess');if(sS)sS.innerHTML='Session <span class="spDn">↓'+fmtMB(sess.sim.down)+'</span> <span class="spUp">↑'+fmtMB(sess.sim.up)+'</span> · <span class="spTot">মোট '+fmtMB(sess.sim.down+sess.sim.up)+' MB</span>';
  const st=(id,ok)=>{const e=$(id);if(e)e.innerHTML='<i class="'+(ok===false?'deaddot':'livedot')+'"></i>'+(ok===false?'Internet নেই':ok===null?'check হচ্ছে':'Internet আছে')};
  st('ispState',ispOk);st('simState',simOk);
- $('ispMeta').innerHTML=p.counts.isp+' user চলছে · <span class="spDn">↓ '+fmtKBs(p.iDn)+'</span>';
- $('simMeta').innerHTML=simOk===false?'Link আছে · data নেই':p.counts.sim+' user চলছে · <span class="spDn">↓ '+fmtKBs(p.sDn)+'</span>';
+ $('ispMeta').innerHTML=p.counts.isp+' user চলছে · <span class="spDn">↓ '+fmtKBs(p.iDn)+'</span> <span class="spUp">↑ '+fmtKBs(p.iUp||0)+'</span>';
+ $('simMeta').innerHTML=(simOk===false?'Link আছে · data নেই · ':'')+p.counts.sim+' user চলছে · <span class="spDn">↓ '+fmtKBs(p.sDn)+'</span> <span class="spUp">↑ '+fmtKBs(p.sUp||0)+'</span>';
  $('onlineCount').innerHTML='<i class="livedot"></i>'+p.counts.online+' ONLINE';
  paintGraph(p)}
-function paintGraph(p){const root=$('demoHome');if(!root)return;const n=themeIdx();
+function paintGraph(p){const root=$('demoHome');if(!root)return;
  const hist=S.histIsp.length?S.histIsp:[0],histS=S.histSim.length?S.histSim:[0];
- const max=Math.max(...hist,...histS,100);
- const pts=h=>{const a=h.slice(-14);while(a.length<2)a.unshift(0);
+ const totals=hist.map((v,i)=>v+(histS[i]||0));
+ const max=Math.max(...hist,...histS,...totals,p.iDn||0,p.sDn||0,800)*1.15;
+ const legend=root.querySelector('.legend2');
+ if(legend)legend.innerHTML='<i class="b"></i>ISP ↓'+fmtKBs(p.iDn||0)+' <i class="o"></i>SIM ↓'+fmtKBs(p.sDn||0);
+ const axis=root.querySelectorAll('.axis span');
+ if(axis.length>=4){axis[0].textContent='৩০s আগে';axis[1].textContent='২০s';axis[2].textContent='১০s';axis[3].textContent='এখন'}
+ const pts=h=>{const a=h.slice(-31);while(a.length<2)a.unshift(0);
   return a.map((v,i)=>[i/(a.length-1)*320,96-(v/max)*84])};
  const path=a=>a.map((q,i)=>(i?'L':'M')+q[0].toFixed(1)+' '+q[1].toFixed(1)).join(' ');
  const draws=root.querySelectorAll('.draw');
- if(draws.length){const pi=pts(hist);draws[0].setAttribute('d',path(pi));
+ if(draws.length){const pi=pts(hist);draws[0].setAttribute('d',path(pi));draws[0].style.stroke='#38bdf8';
   const area=root.querySelector('.area');if(area)area.setAttribute('d',path(pi)+' L320 104 L0 104Z');
-  if(draws[1])draws[1].setAttribute('d',path(pts(histS)));
+  if(draws[1]){draws[1].setAttribute('d',path(pts(histS)));draws[1].style.stroke='#fb923c'}
   const dot=root.querySelector('.pulse-dot');if(dot){const l=pi[pi.length-1];dot.setAttribute('cx',l[0]);dot.setAttribute('cy',l[1])}}
  const bars=root.querySelectorAll('.bars i');
- if(bars.length){const a=hist.slice(-bars.length);while(a.length<bars.length)a.unshift(0);
-  bars.forEach((b,i)=>b.style.setProperty('--h',Math.max(4,a[i]/max*100)+'%'))}
+ if(bars.length){const a=totals.slice(-bars.length),ai=hist.slice(-bars.length),as=histS.slice(-bars.length);
+  while(a.length<bars.length){a.unshift(0);ai.unshift(0);as.unshift(0)}
+  bars.forEach((b,i)=>{b.style.setProperty('--h',Math.max(4,a[i]/max*100)+'%');
+   const simPct=a[i]?Math.round(as[i]/a[i]*100):0;
+   b.style.background='linear-gradient(180deg,#fb923c 0 '+simPct+'%,#38bdf8 '+simPct+'% 100%)';
+   b.title='ISP ↓'+fmtKBs(ai[i])+' · SIM ↓'+fmtKBs(as[i])})}
  const donut=root.querySelector('.donut');
- if(donut){const sess=p.sess||sessionTotals(p.users||[]);const iTot=sess.isp.down+sess.isp.up,sTot=sess.sim.down+sess.sim.up;
-  const tot=iTot+sTot;
-  const share=tot?Math.round(iTot/tot*100):0;
-  donut.style.background='conic-gradient(#fff 0 '+share+'%,rgba(0,0,0,.35) '+share+'% 100%)';
+ if(donut){const tot=(p.iDn||0)+(p.sDn||0),share=tot?Math.round((p.iDn||0)/tot*100):0;
+  donut.style.background='conic-gradient(#38bdf8 0 '+share+'%,#fb923c '+share+'% 100%)';
   const b=donut.querySelector('b');if(b)b.textContent=share+'%';
+  const sm=donut.querySelector('small');if(sm)sm.textContent='ISP share';
   const lg=root.querySelectorAll('.legend span,.legend strong');
-  if(lg[0])lg[0].innerHTML='<i class="b"></i>ISP · '+fmtMB(iTot)+' MB';
-  if(lg[1])lg[1].innerHTML='<i class="o"></i>SIM · '+fmtMB(sTot)+' MB';
-  if(lg[2])lg[2].textContent='ISP live '+fmtKBs(p.iDn)}
+  if(lg[0])lg[0].innerHTML='<i class="b"></i>ISP ↓'+fmtKBs(p.iDn||0);
+  if(lg[1])lg[1].innerHTML='<i class="o"></i>SIM ↓'+fmtKBs(p.sDn||0);
+  if(lg[2])lg[2].textContent='মোট ↓'+fmtKBs(tot)}
  const gauge=root.querySelector('.gauge');
- if(gauge){const b=gauge.querySelector('b');if(b)b.textContent=(p.iDn/1000).toFixed(1);
-  const nd=gauge.querySelector('.needle');if(nd)nd.style.transform='rotate('+(-70+Math.min(140,p.iDn/Math.max(max,1)*140))+'deg)'}
+ if(gauge){const tot=(p.iDn||0)+(p.sDn||0),b=gauge.querySelector('b');
+  if(b)b.textContent=(tot/1000).toFixed(1);
+  const sm=gauge.querySelector('small');if(sm)sm.textContent='Mbps · ISP+SIM মোট';
+  const sp=gauge.querySelector('span');if(sp)sp.textContent='ISP ↓'+fmtKBs(p.iDn||0)+' · SIM ↓'+fmtKBs(p.sDn||0);
+  const nd=gauge.querySelector('.needle');if(nd)nd.style.transform='rotate('+(-70+Math.min(140,tot/max*140))+'deg)'}
  const rings=root.querySelectorAll('.rings span');
- if(rings.length>=3){const vals=[p.iDn/max*100,p.sDn/max*100,p.cpu||0];
+ if(rings.length>=3){const tot=(p.iDn||0)+(p.sDn||0);
+  const vals=[tot?(p.iDn||0)/tot*100:0,tot?(p.sDn||0)/tot*100:0,p.cpu||0];
   rings.forEach((r,i)=>{r.style.setProperty('--p',Math.min(100,Math.max(2,vals[i]))+'%');
    const b=r.querySelector('b');if(b)b.textContent=Math.round(vals[i])+'%'})}
  const dots=root.querySelectorAll('.dots i');
- if(dots.length){const cols=12;dots.forEach((d,i)=>{const v=hist[Math.floor(i%cols/cols*hist.length)]||0;
-  d.style.opacity=(.25+.75*(v/max)).toFixed(2)})}}
+ if(dots.length){const cols=12;dots.forEach((d,i)=>{const idx=Math.floor(i%cols/cols*totals.length);
+   const v=totals[idx]||0,simDom=(histS[idx]||0)>(hist[idx]||0);
+   d.style.background=simDom?'#fb923c':'#38bdf8';
+   d.style.opacity=(.25+.75*(v/max)).toFixed(2)})}}
 
 const THEMES=[['aurora','1. Aurora Glass','linear-gradient(90deg,#2563eb,#c026d3,#0891b2)'],['ivory','2. Ivory Gold','linear-gradient(90deg,#fffdf5,#f59e0b,#b45309)'],['neon','3. Neon Terminal','linear-gradient(90deg,#020a05,#22c55e)'],['sunset','4. Sunset Royal','linear-gradient(90deg,#581c87,#c2410c,#f59e0b)'],['ocean','5. Ocean Clean','linear-gradient(90deg,#dbeafe,#0284c7)'],['violet','6. Violet Gaming','linear-gradient(90deg,#170b33,#7c3aed,#ec4899)'],['forest','7. Forest Earth','linear-gradient(90deg,#fefce8,#a3e635,#365314)'],['crimson','8. Crimson Sport','linear-gradient(90deg,#ffffff,#dc2626)'],['mono','9. Mono Editorial','linear-gradient(90deg,#f4f1e8,#111111,#dc2626)'],['clay','10. Pastel Clay','linear-gradient(90deg,#fce7f3,#dbeafe,#dcfce7)']];
 function applyTheme(n){const mig={sapphire:'neon',champagne:'crimson',pearl:'forest',prism:'mono',rgb:'clay'};if(mig[n])n=mig[n];if(!THEMES.some(t=>t[0]===n))n='aurora';document.body.dataset.theme=n;const w=$('wrap');if(w)w.className='wrap dp phone d'+THEME_IDX[n];try{localStorage.setItem('mcTheme',n)}catch(e){}renderThemes();renderHome();if(S.users&&S.users.length)renderUsers('users',S.users.filter(x=>x.act),'home','<div class="small" style="padding:10px">কেউ online নেই</div>')}
