@@ -134,7 +134,7 @@ assert.deepStrictEqual(S.open, { sim: true });
 assert(!/disconnect/i.test(html), 'no Disconnect option/word');
 assert(!/(^|[^a-zA-Z])confirm\(/.test(html), 'no native confirm()');
 assert(!/(^|[^a-zA-Z])prompt\(/.test(html), 'no native prompt()');
-assert(html.includes("APP_VERSION='2.29'") && html.includes('APP_CODE=30'));
+assert(html.includes("APP_VERSION='2.30'") && html.includes('APP_CODE=31'));
 assert(html.includes('ISP+SIM allow') && html.includes('wanmode'));
 assert(html.includes('SIM (ISP backup)') && !html.includes('SIM-only'), 'SIM-only renamed');
 assert(html.includes('🔴 Internet নেই'));
@@ -171,3 +171,55 @@ assert(html.includes("encodeURIComponent('0.0.0.0/0')"), 'route query encoded');
 }
 
 console.log('user-card.test.js: all assertions passed');
+
+// --- regression: screenshot 2026-12-28 10:03 live traffic 0 ---
+// Phone status 3.32 MB/s, 5 PPPoE online on SIM, ISP 0 users, but app
+// Live traffic 0.0 KB/s, abulhosen/litton 0.0 KB/s, session total 0 B
+// after Refresh. Queue rate/bytes were 0; interface counters are truth.
+const ifaceBytes = eval('(' + extract('ifaceBytes').replace(/^function ifaceBytes/, 'function') + ')');
+const counterRate = eval('(' + extract('counterRate').replace(/^function counterRate/, 'function') + ')');
+const trafficModel = eval('(' + extract('trafficModel').replace(/^function trafficModel/, 'function') + ')');
+const profileCap = eval('(' + extract('profileCap').replace(/^function profileCap/, 'function') + ')');
+assert.deepStrictEqual(ifaceBytes({ 'rx-byte': '123', 'tx-byte': '456' }), { rx: 123, tx: 456 });
+assert.deepStrictEqual(ifaceBytes({ 'rx-bytes': '7', 'tx-bytes': '8' }), { rx: 7, tx: 8 });
+assert.strictEqual(ifaceBytes({ name: 'ether1' }), null);
+assert.deepStrictEqual(profileCap('ISP-1000KB-s'), [8000, 8000]);
+assert.deepStrictEqual(profileCap('SIM-Up625-Down1250KB-s'), [5000, 10000]);
+assert(html.includes("cachedGet('allIfaces','interface',[])"), 'fast refresh fetches interface counters');
+assert(!html.includes("e1['rx-bytes']") && !html.includes("e2['rx-bytes']"), 'ether counters singular rx-byte');
+{
+  const names = ['abulhosen', 'liton', 'tp', 'somon', 'Ripon'];
+  const t0 = 1000000, t1 = t0 + 2500; // 2.5s refresh
+  // abulhosen pulls 3.32 MB/s down = 8.3 MB in 2.5s, 0.25 MB up
+  const mk = (downMB, upMB) => names.map((name, i) => ({
+    name: '<pppoe-' + name + '>', running: 'true',
+    'rx-byte': String(1000000 + i * 1000 + (i === 0 ? upMB * 1e6 : 0)),
+    'tx-byte': String(50000000 + i * 1000 + (i === 0 ? downMB * 1e6 : 0)),
+  }));
+  const d0 = { active: names.map(name => ({ name, address: '10.10.10.25' + names.indexOf(name), uptime: '19m25s' })),
+    allIfaces: [{ name: 'ether1', 'rx-byte': '100000000', 'tx-byte': '10000000' },
+      { name: 'ether2', 'rx-byte': '200000000', 'tx-byte': '20000000' }, ...mk(0, 0)] };
+  const m0 = trafficModel(d0, {}, t0);
+  assert.strictEqual(m0.hasRate, false); // first sample: session known, rate not yet
+  assert(m0.users.abulhosen.sessDown > 0 && m0.users.abulhosen.sessUp > 0, 'session total not 0 B');
+  const d1 = JSON.parse(JSON.stringify(d0));
+  d1.allIfaces = [{ name: 'ether1', 'rx-byte': '100012500', 'tx-byte': '10006250' },
+    { name: 'ether2', 'rx-byte': '208300000', 'tx-byte': '20250000' }, ...mk(8.3, 0.25)];
+  const m1 = trafficModel(d1, m0.next, t1);
+  assert.strictEqual(m1.hasRate, true);
+  // 8.3 MB / 2.5 s = 3.32 MB/s = 26560 kbit/s download for abulhosen
+  assert(Math.abs(m1.users.abulhosen.down - 26560) < 1, 'abulhosen live down ' + m1.users.abulhosen.down);
+  assert(Math.abs(m1.users.abulhosen.up - 800) < 1);
+  assert(m1.lines.sim.total > 26000, 'SIM line traffic not 0: ' + m1.lines.sim.total);
+  assert(m1.lines.isp.total < 100, 'ISP line near 0 as screenshot: ' + m1.lines.isp.total);
+  // counter reset / reconnect: no fake spike, session from new counter
+  const d2 = JSON.parse(JSON.stringify(d1));
+  d2.allIfaces = d2.allIfaces.map(x => x.name.includes('abulhosen') ? { ...x, 'rx-byte': '5000', 'tx-byte': '9000' } : x);
+  const m2 = trafficModel(d2, m1.next, t1 + 2500);
+  assert.strictEqual(m2.users.abulhosen.down, null);
+  assert.strictEqual(m2.users.abulhosen.sessDown, 9000);
+  // stale live SIM list must not override ow-sim egress via ISP
+  assert.strictEqual(carryOf('sim', { ...base, liveSim: true, hasLive: true, simMember: true, simEgress: 'isp' }), 'isp');
+  assert.strictEqual(carryOf('sim', { ...base, liveIsp: true, hasLive: true, simMember: true, simEgress: 'sim' }), 'sim');
+}
+console.log('live-traffic regression passed');

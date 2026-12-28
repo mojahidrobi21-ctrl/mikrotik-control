@@ -58,7 +58,7 @@ canvas#wave{width:100%;height:104px;display:block;margin-top:6px}
  <div style="text-align:center;padding:30px 0 8px">
  <div class="orbit"><div class="logoO">O<small>WI-FI</small></div></div>
  <div style="font-size:12px;letter-spacing:.22em;color:#f9a8d4;font-weight:900;margin-top:18px">OPENWRT WI-FI</div>
- <div style="font-size:33px;font-weight:950;letter-spacing:-.03em">OpenWRT Control</div><div class="small">v2.29 · password শুধু এই phone-এই থাকবে</div></div>
+ <div style="font-size:33px;font-weight:950;letter-spacing:-.03em">OpenWRT Control</div><div class="small">v2.30 · password শুধু এই phone-এই থাকবে</div></div>
  <div class="panel" id="profilesPanel" style="display:none"><b style="font-size:16px">💾 Saved Router</b>
   <div class="small">একবার save — পরেরবার শুধু tap করলেই connect</div><div id="profiles"></div></div>
  <div class="panel"><label>Router Address</label><input id="addr" value="10.10.10.1">
@@ -109,7 +109,7 @@ canvas#wave{width:100%;height:104px;display:block;margin-top:6px}
    <div class="act"><button class="btn2" onclick="botRestart('hs')">🔄 Hotspot bot restart</button><button class="btn2" onclick="botRestart('ppp')">🔄 PPPoE bot restart</button></div>
    <div class="act"><button class="btn2" onclick="doBackup()">🗄 Backup এখন নাও</button><button class="btn2" onclick="checkUpdate(true)">⬆️ Update check</button></div>
    <div class="act"><button class="btn2" onclick="logout()">Logout</button></div>
-   <div class="small" style="margin-top:10px">OpenWRT Control v2.29 · Developer: Mujahid</div></div>
+   <div class="small" style="margin-top:10px">OpenWRT Control v2.30 · Developer: Mujahid</div></div>
  </section>
 </div></div>
 <div class="toast" id="toast"></div>
@@ -131,7 +131,7 @@ const COLORS=['#f59e0b','#e879f9','#4ade80','#38bdf8','#facc15','#fb7185','#a78b
 const GRADS=['linear-gradient(135deg,rgba(245,158,11,.28),rgba(239,68,68,.13))','linear-gradient(135deg,rgba(168,85,247,.30),rgba(236,72,153,.14))','linear-gradient(135deg,rgba(34,197,94,.27),rgba(20,184,166,.13))','linear-gradient(135deg,rgba(56,189,248,.30),rgba(99,102,241,.15))','linear-gradient(135deg,rgba(250,204,21,.24),rgba(249,115,22,.12))','linear-gradient(135deg,rgba(251,113,133,.27),rgba(168,85,247,.14))'];
 const IMGS={tp:'ruijie.jpg',liton:'tenda.jpg',somon:'tenda.jpg',abulhosen:'huawei.jpg',hridoy:'mercusys.jpg'};
 const imgFor=n=>IMGS[String(n||'').toLowerCase()]||'router.jpg';
-let S={addr:'10.10.10.1',user:'',pass:'',demo:false,timer:null,pingTimer:null,histSim:[],histIsp:[],data:null,users:[],open:{},acc:{},lastT:0,ping:{sim:undefined,isp:undefined},pingFail:{sim:0,isp:0},traffic:{sim:0,isp:0},hsSel:{},busy:false,linemodeLive:false,cache:{},heavyAt:0,slowAt:0,refreshPromise:null};
+let S={addr:'10.10.10.1',user:'',pass:'',demo:false,timer:null,pingTimer:null,histSim:[],histIsp:[],data:null,users:[],open:{},acc:{},lastT:0,ping:{sim:undefined,isp:undefined},pingFail:{sim:0,isp:0},traffic:{sim:0,isp:0},ifacePrev:{},trafficModel:null,hsSel:{},busy:false,linemodeLive:false,cache:{},heavyAt:0,slowAt:0,refreshPromise:null};
 let CUR='home';function setHTML(id,html){const el=$(id);if(el&&el._h!==html){el._h=html;el.innerHTML=html}}
 let modalResolve=null;function showModal(text,input,def){return new Promise(res=>{modalResolve=res;$('modalText').textContent=text;const i=$('modalInput');i.style.display=input?'block':'none';i.value=def||'';$('modalChoices').style.display='none';$('modalYes').style.display='';$('modalNo').textContent='না';$('modal').style.display='flex';if(input)setTimeout(()=>{i.focus();i.select()},50)})}
 function askChoice(text,opts){return new Promise(res=>{modalResolve=res;$('modalText').textContent=text;$('modalInput').style.display='none';const c=$('modalChoices');c.innerHTML='';c.style.display='block';opts.forEach(o=>{const b=document.createElement('button');b.className='btn';b.style.cssText='width:100%;margin:6px 0;padding:15px;font-size:17px';b.textContent=o[0];b.onclick=()=>closeModal(o[1]);c.appendChild(b)});$('modalYes').style.display='none';$('modalNo').textContent='বাতিল';$('modal').style.display='flex'})}
@@ -214,7 +214,7 @@ const DEMO={resource:{'cpu-load':'28','free-memory':'76693504','total-memory':'2
  lists:[['ow-sim-users','tp','10.10.10.254','ow-live-tp'],['ow-sim-users','Hridoy','10.10.10.253','ow-live-Hridoy'],['ow-sim-users','abulhosen','10.10.10.250','ow-live-abulhosen'],['ow-sim-users','liton','10.10.10.251','ow-live-liton'],['ow-allow-users','somon','10.10.10.252','ow-live-somon'],['🟠 SIM POE2','tp','10.10.10.254','tp 🟠 SIM POE2'],['🟠 SIM POE2','somon','10.10.10.252','somon 🟠 SIM POE2'],['🔵 ISP POE1','somon','10.10.10.252','somon 🔵 ISP POE1'],['🟠 SIM POE2','Hridoy','10.10.10.253','Hridoy 🟠 SIM POE2'],['🟠 SIM POE2','abulhosen','10.10.10.250','abulhosen 🟠 SIM POE2'],['🟠 SIM POE2','liton','10.10.10.251','liton 🟠 SIM POE2'],['🔵 ISP POE1','Hamza','10.10.9.55','Hamza 🔵 ISP POE1'],['🟠 SIM POE2','Hamza','10.10.9.55','Hamza 🟠 SIM POE2']].map(a=>({list:a[0],address:a[2],comment:a[3],disabled:'false'})),
  hsUsers:[{name:'Hamza',profile:'HS-125KB-s',comment:'owbot;exp=2027-01-15 22:55:40;wanmode=allow;wan=isp;hswan=both;speedK=1000/1000',disabled:'false'},{name:'Zichan',profile:'HS-125KB-s',comment:'owbot;wanmode=isp;wan=isp;hswan=isp;speedK=1000/1000',disabled:'false'}],
  hsActive:[{user:'Hamza',address:'10.10.9.55',uptime:'22m','bytes-out':'45000000','bytes-in':'3000000'},{user:'T-46:A4:F1:93:EA:5E',address:'10.10.9.249','mac-address':'46:A4:F1:93:EA:5E',uptime:'4m34s','session-time-left':'26s','bytes-out':'1200000','bytes-in':'300000'}],zoneFile:[{name:'flash/owbot-zone.txt',contents:'seeded=1\n1|A8:49:4D:EF:9D:49|TP-Link (Custom OpenWrt)|ether5|2026-12-27 12:40|2026-12-27 12:40|192.168.1.1'}],bridgeHosts:[{'mac-address':'A8:49:4D:EF:9D:49','on-interface':'ether5',bridge:'bridgeLocal',local:'false'}],
- ifaces:[{name:'ether1','rx-bytes':'22759603617','tx-bytes':'2823240527',running:'true',speed:'100Mbps','full-duplex':'true'},{name:'ether2','rx-bytes':'36489682609','tx-bytes':'3910607340',running:'true',speed:'1Gbps','full-duplex':'true'}],
+ ifaces:[{name:'ether1','rx-byte':'22759603617','tx-byte':'2823240527',running:'true',speed:'100Mbps','full-duplex':'true'},{name:'ether2','rx-byte':'36489682609','tx-byte':'3910607340',running:'true',speed:'1Gbps','full-duplex':'true'}],allIfaces:[{name:'ether1','rx-byte':'22759603617','tx-byte':'2823240527',running:'true'},{name:'ether2','rx-byte':'36489682609','tx-byte':'3910607340',running:'true'},{name:'<pppoe-abulhosen>','rx-byte':'12000000','tx-byte':'141000000',running:'true'},{name:'<pppoe-liton>','rx-byte':'8000000','tx-byte':'96000000',running:'true'}],
  poeScript:[{name:'owbot-poeacct',comment:'mon=2026-12;start=2026-12-25;p1d=1250000000;p1u=180000000;p2d=2400000000;p2u=310000000;l1r=22759603617;l1t=2823240527;l2r=36489682609;l2t=3910607340'}],
  addrs:[{interface:'ether1',address:'192.168.1.22/24'},{interface:'ether2',address:'192.168.0.123/24'}],dhcp:[{interface:'ether1',gateway:'192.168.1.1',status:'bound'},{interface:'ether2',gateway:'192.168.0.1',status:'bound'}],dns:{servers:'8.8.8.8,1.1.1.1'},userData:[{name:'flash/owbot-data.txt',contents:'date=2026-12-26\nppp|tp=1000000,2000000,3000000,4000000,5000000000,30000000000,8000000000,60000000000\nppp|somon=1000000,5000000000,1000000,15000000000,4000000000,80000000000,4000000000,60000000000\nppp|Hridoy=0,0,0,2000000000,1000000000,16000000000,700000000,13000000000\nppp|abulhosen=0,80000000,600000000,12000000000,1200000000,23000000000,3000000000,58000000000\nppp|liton=40000000,500000000,500000000,2000000000,1800000000,7800000000,2800000000,16000000000'}],
  routes:[{'dst-address':'0.0.0.0/0','routing-table':'ow-sim',gateway:'192.168.0.1','immediate-gw':'192.168.0.1%ether2',active:'true',distance:'1'},{'dst-address':'0.0.0.0/0','routing-table':'main',gateway:'192.168.1.1','immediate-gw':'192.168.1.1%ether1',active:'true',distance:'1'},{'dst-address':'0.0.0.0/0','routing-table':'ow-allow-isp',gateway:'192.168.1.1','immediate-gw':'192.168.1.1%ether1',active:'true',distance:'1'},{'dst-address':'0.0.0.0/0','routing-table':'ow-pppoe-isp',gateway:'192.168.1.1','immediate-gw':'192.168.1.1%ether1',active:'true',distance:'1'}],log:[{time:'22:41:02',topics:'system,info',message:'user mojahid logged in'},{time:'22:38:10',topics:'ppp,info',message:'somon connected'}]};
@@ -226,7 +226,8 @@ async function load(force){if(S.demo){const d=JSON.parse(JSON.stringify(DEMO));
  const jobs=[
   cachedGet('resource','system/resource'),cachedGet('active','ppp/active'),cachedGet('queues','queue/simple'),
   cachedGet('lists','ip/firewall/address-list',[]), /* one call, all lists: ow-sim-users + ow-allow-users + live 🔵/🟠 lists */
-  cachedGet('defaultRoutes','ip/route?dst-address='+encodeURIComponent('0.0.0.0/0'),[])];
+  cachedGet('defaultRoutes','ip/route?dst-address='+encodeURIComponent('0.0.0.0/0'),[]),
+  cachedGet('allIfaces','interface',[])]; /* PPPoE + ether counters: live rate/session truth even when ow-live queue rate/bytes are 0 */
  if(needHeavy){S.heavyAt=now;jobs.push(
   cachedGet('health','system/health',[]),cachedGet('secrets','ppp/secret'),cachedGet('profiles','ppp/profile',[]),
   cachedGet('hsUsers','ip/hotspot/user',[]),cachedGet('hsActive','ip/hotspot/active',[]),
@@ -272,6 +273,51 @@ function mergeRoutes(d){const a=Array.isArray(d.defaultRoutes)?d.defaultRoutes:[
  const b=Array.isArray(d.routes)?d.routes:[];
  /* An empty filtered reply must not hide the full route list. */
  return a.length?a:b}
+
+/* RouterOS interface counters are rx-byte/tx-byte (singular). Older app
+   code read rx-bytes/tx-bytes, and PPPoE rate/session came only from
+   ow-live queue rate/bytes — when that queue is missing/stale-target
+   both read 0 while real traffic flows (screenshot 2026-12-28 10:03:
+   phone 3.32 MB/s, app Live traffic 0, session total 0 B).
+   Truth now: <pppoe-user> interface counters (rx=upload, tx=download)
+   for per-user rate/session, ether1/ether2 counters (rx=download,
+   tx=upload) for line graph. Queue rate is only a fallback/max. */
+function ifaceBytes(x){if(!x)return null;const rx=x['rx-byte']!==undefined?x['rx-byte']:x['rx-bytes'];
+ const tx=x['tx-byte']!==undefined?x['tx-byte']:x['tx-bytes'];
+ if(rx===undefined&&tx===undefined)return null;return{rx:+rx||0,tx:+tx||0}}
+function counterRate(cur,prev,now){
+ if(!cur)return{rateUp:null,rateDown:null,next:null};
+ if(!prev||!prev.t)return{rateUp:null,rateDown:null,next:{rx:cur.rx,tx:cur.tx,t:now}};
+ const dt=(now-prev.t)/1000;
+ if(dt<0.8)return{rateUp:prev.rateUp,rateDown:prev.rateDown,next:prev};
+ if(dt>20||cur.rx<prev.rx||cur.tx<prev.tx)
+  return{rateUp:null,rateDown:null,next:{rx:cur.rx,tx:cur.tx,t:now}};
+ const rateUp=(cur.rx-prev.rx)*8/dt/1000,rateDown=(cur.tx-prev.tx)*8/dt/1000;
+ return{rateUp,rateDown,next:{rx:cur.rx,tx:cur.tx,t:now,rateUp,rateDown}}}
+function trafficModel(d,prev,now){prev=prev||{};now=now||Date.now();
+ const ifs=Array.isArray(d.allIfaces)&&d.allIfaces.length?d.allIfaces:(d.ifaces||[]);
+ const byName={};ifs.forEach(x=>{if(x&&x.name)byName[x.name]=x});
+ const next={},users={},lines={};
+ [['isp','ether1'],['sim','ether2']].forEach(([line,name])=>{
+  const c=ifaceBytes(byName[name]),r=counterRate(c,prev[name],now);
+  if(r.next)next[name]=r.next;
+  lines[line]={down:r.rateDown,up:r.rateUp,
+   total:(r.rateDown==null&&r.rateUp==null)?null:(r.rateDown||0)+(r.rateUp||0),
+   sessDown:c?c.rx:0,sessUp:c?c.tx:0}});
+ (d.active||[]).forEach(a=>{if(!a||!a.name)return;
+  const cand=[a.interface,'<pppoe-'+a.name+'>','pppoe-'+a.name,a.name].filter(Boolean);
+  const iface=cand.map(n=>byName[n]).find(Boolean),c=ifaceBytes(iface);
+  if(!iface||!c)return;const r=counterRate(c,prev[iface.name],now);
+  if(r.next)next[iface.name]=r.next;
+  users[a.name]={up:r.rateUp,down:r.rateDown,sessUp:c.rx,sessDown:c.tx}});
+ const hasRate=Object.values(users).some(u=>u.down!=null||u.up!=null)
+  ||Object.values(lines).some(l=>l.total!=null);
+ return{users,lines,next,hasRate}}
+function profileCap(profile){const p=String(profile||'');
+ let m=p.match(/Up([0-9.]+)-Down([0-9.]+)KB-s/i);
+ if(m)return[Math.round(+m[1]*8),Math.round(+m[2]*8)];
+ m=p.match(/-([0-9.]+)KB-s/i);if(m){const k=Math.round(+m[1]*8);return[k,k]}
+ return[0,0]}
 function userModel(d){const acct=parseAcct(d);const now=Date.now(),dt=S.lastT?Math.min(10,(now-S.lastT)/1000):0;S.lastT=now;
  const routes=mergeRoutes(d);
  /* Router line-mode installer present? Its routing tables / allow list
@@ -299,11 +345,22 @@ function userModel(d){const acct=parseAcct(d);const now=Date.now(),dt=S.lastT?Ma
     queue; total rate/cap = sum of legs. Others keep the main queue. */
  const legRate=qIsp||qSim?[parseRate(qIsp&&qIsp.rate)[0]+parseRate(qSim&&qSim.rate)[0],parseRate(qIsp&&qIsp.rate)[1]+parseRate(qSim&&qSim.rate)[1]]:null;
  const legCap=qIsp||qSim?[parseRate(qIsp&&qIsp['max-limit'])[0]+parseRate(qSim&&qSim['max-limit'])[0],parseRate(qIsp&&qIsp['max-limit'])[1]+parseRate(qSim&&qSim['max-limit'])[1]]:null;
- const rate=q?parseRate(q.rate):(legRate||[0,0]),cap=q?parseRate(q['max-limit']):(legCap||[0,0]);
- const rateIsp=qIsp?parseRate(qIsp.rate):(carry==='sim'?[0,0]:rate);
- const rateSim=qSim?parseRate(qSim.rate):(carry==='sim'?rate:[0,0]);
+ const qRate=q?parseRate(q.rate):(legRate||[0,0]);
+ const tm=(S.trafficModel&&S.trafficModel.users[s.name])||null;
+ const rate=[Math.max(qRate[0],tm&&tm.up||0),Math.max(qRate[1],tm&&tm.down||0)];
+ let cap=q?parseRate(q['max-limit']):(legCap||[0,0]);
+ if(!cap[0]&&!cap[1]){const tk=lineCap({comment:s.comment,pref,capUp:0,capDown:0},mode==='sim'?'sim':'isp');
+  cap=(tk[0]||tk[1])?tk:profileCap(s.profile)}
+ let rateIsp=qIsp?parseRate(qIsp.rate):(carry==='sim'?[0,0]:rate);
+ let rateSim=qSim?parseRate(qSim.rate):(carry==='sim'?rate:[0,0]);
+ if(carry==='both'&&!qIsp&&!qSim){const L=S.trafficModel&&S.trafficModel.lines;
+  const it=L&&L.isp.total||0,st=L&&L.sim.total||0,tot=it+st;
+  if(tot>0){rateIsp=[rate[0]*it/tot,rate[1]*it/tot];rateSim=[rate[0]*st/tot,rate[1]*st/tot]}
+  else{rateIsp=[rate[0]/2,rate[1]/2];rateSim=[rate[0]/2,rate[1]/2]}}
+ if(carry==='isp'&&!qIsp)rateIsp=rate;if(carry==='sim'&&!qSim)rateSim=rate;
  const qb=q?String(q.bytes||'0/0').split('/').map(Number):[qIsp,qSim].reduce((a,x)=>{const b=x?String(x.bytes||'0/0').split('/').map(Number):[0,0];return[a[0]+(b[0]||0),a[1]+(b[1]||0)]},[0,0]);
  let sessUp=act?(+act['bytes-in']||0):0,sessDown=act?(+act['bytes-out']||0):0;
+ if(tm){sessUp=Math.max(sessUp,tm.sessUp||0);sessDown=Math.max(sessDown,tm.sessDown||0)}
  if(act&&!sessDown&&!sessUp){sessUp=qb[0]||0;sessDown=qb[1]||0}
  if(act&&dt>0){const a=S.acc[s.name]||(S.acc[s.name]={up:0,down:0,key:''});
   const key=act.uptime+'|'+sessDown;if(a.key&&sessDown>=a.baseDown){a.down=Math.max(a.down,sessDown-a.baseDown);a.up=Math.max(a.up,sessUp-a.baseUp)}
@@ -349,9 +406,11 @@ function carryOf(mode,c){if(!c.act)return mode==='allow'?'both':mode;
  if(mode==='allow'){
   if(c.liveIsp)return'isp';if(c.liveSim)return'sim';
   return c.linemodeLive?'both':(c.simMember?(c.simEgress||'sim'):'isp')}
- /* sim mode: live list / ow-sim egress decides, ISP rescue when SIM gone */
- if(c.liveSim)return'sim';if(c.liveIsp)return'isp';
- return c.simMember?(c.simEgress||'sim'):'isp'}
+ /* sim mode: ow-sim route egress is traffic truth and overrides a
+    stale live display list; ISP rescue when SIM gone */
+ if(c.simMember&&c.simEgress)return c.simEgress;
+ if(c.liveSim&&!c.liveIsp)return'sim';if(c.liveIsp&&!c.liveSim)return'isp';
+ return c.simMember?'sim':'isp'}
 function carryDead(carry,act,ispOk,simOk,trafficKbps){if(!act)return false;
  /* Real user traffic is proof of internet even if ICMP fails. */
  if((trafficKbps||0)>=400)return false;
@@ -448,7 +507,9 @@ function drawWave(){const c=$('wave');if(!c||!c.clientWidth)return;
  wave(isp,'rgba(56,189,248,.42)','rgba(56,189,248,.02)','#38bdf8');
  wave(sim,'rgba(245,158,11,.48)','rgba(245,158,11,.02)','#fbbf24')}
 window.addEventListener('resize',drawWave);
-function poeModel(d){const e1=(d.ifaces||[]).find(x=>x.name==='ether1')||{},e2=(d.ifaces||[]).find(x=>x.name==='ether2')||{};
+function poeModel(d){const eth=n=>(d.ifaces||[]).find(x=>x.name===n)||{},all=n=>(d.allIfaces||[]).find(x=>x.name===n)||{};
+ const e1=Object.assign({},all('ether1'),eth('ether1')),e2=Object.assign({},all('ether2'),eth('ether2'));
+ const b1=ifaceBytes(all('ether1'))||ifaceBytes(e1)||{rx:0,tx:0},b2=ifaceBytes(all('ether2'))||ifaceBytes(e2)||{rx:0,tx:0};
  const c=((d.poeScript||[])[0]||{}).comment||'';
  const delta=(cur,last)=>{cur=+cur||0;last=+last||0;return cur>=last?cur-last:cur};
  const mon=tok(c,'mon'),nowMon=new Date().toISOString().slice(0,7);
@@ -461,8 +522,8 @@ function poeModel(d){const e1=(d.ifaces||[]).find(x=>x.name==='ether1')||{},e2=(
    provider:dh.comment||e.comment||'',status:e.running==='true'?'🟢 Link up (cable/router connected)':'🔴 Link down (cable/router নেই)',
    speed:e.speed||e['rate']||'--',duplex:e['full-duplex']==='true'?'Full duplex':e['full-duplex']==='false'?'Half duplex':'--'}};
  return{mon,start:tok(c,'start'),ispDet:det('ether1',e1),simDet:det('ether2',e2),
-  isp:{sessDown:+e1['rx-bytes']||0,sessUp:+e1['tx-bytes']||0,monDown:live(tok(c,'p1d'),e1['rx-bytes'],tok(c,'l1r')),monUp:live(tok(c,'p1u'),e1['tx-bytes'],tok(c,'l1t'))},
-  sim:{sessDown:+e2['rx-bytes']||0,sessUp:+e2['tx-bytes']||0,monDown:live(tok(c,'p2d'),e2['rx-bytes'],tok(c,'l2r')),monUp:live(tok(c,'p2u'),e2['tx-bytes'],tok(c,'l2t'))}}}
+  isp:{sessDown:b1.rx,sessUp:b1.tx,monDown:live(tok(c,'p1d'),b1.rx,tok(c,'l1r')),monUp:live(tok(c,'p1u'),b1.tx,tok(c,'l1t'))},
+  sim:{sessDown:b2.rx,sessUp:b2.tx,monDown:live(tok(c,'p2d'),b2.rx,tok(c,'l2r')),monUp:live(tok(c,'p2u'),b2.tx,tok(c,'l2t'))}}}
 function poeDet(x,line){const st=line?lineState(line):null;return 'WAN IP: <b>'+esc(x.ip)+'</b><br>Gateway: '+esc(x.gateway)+' · DNS: '+esc(x.dns)+'<br>'+esc(x.status)+' · Link '+esc(x.speed)+' · '+esc(x.duplex)+(st?'<br>🌐 Internet: <b>'+st.txt+'</b>'+(st.ok===false?' — Link up থাকলেও internet আসছে না':''):'')+(x.provider?'<br>Provider: '+esc(x.provider):'<br>Provider name: -- (router থেকে জানা যায়নি)')+'<br>'}
 function poeLines(x){return 'Session: ⬇ '+fmtBytes(x.sessDown)+' · ⬆ '+fmtBytes(x.sessUp)+' · মোট <b>'+fmtBytes(x.sessDown+x.sessUp)+'</b><br>এই মাস: ⬇ '+fmtBytes(x.monDown)+' · ⬆ '+fmtBytes(x.monUp)+' · মোট <b>'+fmtBytes(x.monDown+x.monUp)+'</b>'}
 async function manualRefresh(){const b=$('refreshBtn');if(b){b.disabled=true;b.textContent='⏳ Refresh হচ্ছে…'}try{await pingLines();const ok=await refresh(true);toast(ok?'✅ Refresh হয়ে গেছে — live line নতুন করে দেখানো হয়েছে':'⚠️ Refresh হলো না — connection দেখো')}finally{if(b){b.disabled=false;b.textContent='🔄 Refresh'}}}
@@ -514,14 +575,24 @@ async function repairLineModes(d,users){
   return true;
  }finally{S.repairing=false}
 }
-async function refresh(force){if(document.hidden&&!force)return false;if(S.busy){if(!force)return false;await S.refreshPromise;return refresh(true)}S.busy=true;S.refreshPromise=(async()=>{try{let d=await load(force);S.data=d;let users=userModel(d);if(await repairLineModes(d,users)){S.cache={};d=await load(true);S.data=d;users=userModel(d)}S.users=users;
+async function refresh(force){if(document.hidden&&!force)return false;if(S.busy){if(!force)return false;await S.refreshPromise;return refresh(true)}S.busy=true;S.refreshPromise=(async()=>{try{let d=await load(force);S.data=d;
+ const sample=()=>{S.trafficModel=trafficModel(d,S.ifacePrev,Date.now());S.ifacePrev=S.trafficModel.next};
+ sample();
+ if(force&&!S.demo&&!S.trafficModel.hasRate&&(d.active||[]).length){
+  await new Promise(r=>setTimeout(r,1200));
+  try{d.allIfaces=await api('GET','interface');S.cache.allIfaces=d.allIfaces}catch(e){}
+  sample()}
+ let users=userModel(d);if(await repairLineModes(d,users)){S.cache={};d=await load(true);S.data=d;sample();users=userModel(d)}S.users=users;
  const sim=users.filter(u=>u.act&&(u.carry==='sim'||u.carry==='both')),isp=users.filter(u=>u.act&&(u.carry==='isp'||u.carry==='both'));const poe=poeModel(d);
  const counts=lineCounts(users);
  /* Graph traffic per carrying leg: allow user contributes its SIM leg
     to SIM and ISP leg to ISP, counted once in totals. */
  const on=users.filter(u=>u.act);
- const sDown=on.reduce((a,u)=>a+u.rateSim[0]+u.rateSim[1],0),iDown=on.reduce((a,u)=>a+u.rateIsp[0]+u.rateIsp[1],0);
- const sDn=on.reduce((a,u)=>a+u.rateSim[1],0),iDn=on.reduce((a,u)=>a+u.rateIsp[1],0);
+ const uSim=on.reduce((a,u)=>a+u.rateSim[0]+u.rateSim[1],0),uIsp=on.reduce((a,u)=>a+u.rateIsp[0]+u.rateIsp[1],0);
+ const uSimDn=on.reduce((a,u)=>a+u.rateSim[1],0),uIspDn=on.reduce((a,u)=>a+u.rateIsp[1],0);
+ const L=S.trafficModel&&S.trafficModel.lines;
+ const sDown=L&&L.sim.total!=null?L.sim.total:uSim,iDown=L&&L.isp.total!=null?L.isp.total:uIsp;
+ const sDn=L&&L.sim.down!=null?L.sim.down:uSimDn,iDn=L&&L.isp.down!=null?L.isp.down:uIspDn;
  S.traffic={sim:sDown,isp:iDown};S.histSim.push(sDown);S.histIsp.push(iDown);if(S.histSim.length>28){S.histSim.shift();S.histIsp.shift()}
  if(CUR==='home')drawWave();
  $('totSpeed').textContent=fmtBoth(sDown+iDown);
@@ -822,7 +893,7 @@ async function zoneDel(mac,serial,block){if(guard())return;if(!await askConfirm(
 async function botRestart(which){if(guard())return;if(!await askConfirm((which==='hs'?'Hotspot':'PPPoE')+' bot restart করবে? Customer-এর সংযোগ কাটবে না।'))return;
  try{const main='owbot-'+which+'-main',flag=which==='hs'?'oHRunning':'oPRunning';await exec(':foreach j in=[/system script job find script='+main+'] do={/system script job remove $j}; :global '+flag+'; :set '+flag+' false; /system script run owbot-'+which+'-launch');toast('✅ '+(which==='hs'?'Hotspot':'PPPoE')+' bot restart হয়েছে')}catch(e){toast('Bot restart হলো না: '+e.message)}}
 async function doBackup(){if(guard())return;if(!await askConfirm('Router backup এখন নেবে?'))return;try{await api('POST','system/backup/save',{name:'app-backup'});const f=await api('GET','file?name=app-backup.backup');const one=Array.isArray(f)?f[0]:f;toast(one?'🗄 Backup হয়ে গেছে ('+fmtBytes(+one.size||0)+')':'⚠️ Backup file দেখা যাচ্ছে না')}catch(e){toast('Backup হলো না: '+e.message)}}
-const APP_VERSION='2.29';let APP_CODE=30;try{if(window.Bridge&&Bridge.appVersionCode)APP_CODE=Bridge.appVersionCode()}catch(e){}
+const APP_VERSION='2.30';let APP_CODE=31;try{if(window.Bridge&&Bridge.appVersionCode)APP_CODE=Bridge.appVersionCode()}catch(e){}
 const UPDATE_URL='https://raw.githubusercontent.com/mojahidrobi21-ctrl/mikrotik-control/main/update.json';
 let UPD=null;
 async function checkUpdate(manual){const ls=document.getElementById('loginUpdStatus');if(manual&&ls)ls.textContent='⏳ Update খুঁজছি…';try{

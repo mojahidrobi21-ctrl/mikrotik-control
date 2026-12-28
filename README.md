@@ -1,4 +1,4 @@
-# OpenWRT Control v2.29
+# OpenWRT Control v2.30
 Android APK + iOS Scriptable. Colorful professional UI, real router image per
 PPPoE user with colored ring/blink, live traffic graph (SIM/ISP), up/down speed
 bars, click user/SIM/ISP detail animation, speed KB/s + Mbps both, session
@@ -69,3 +69,15 @@ failure (or no user traffic). Allow users count on both line cards.
 Route query value is URL-encoded and an empty filtered reply no
 longer hides the full route list. Regression test reproduces the
 2026-12-28 screenshot state (ping ok, routes empty, 5 online).
+
+v2.30: live-traffic truth fix — screenshot 2026-12-28 10:03 showed phone
+3.32 MB/s while app Live traffic / user speed / session total were all 0
+(SIM 5 users, ISP 0). Cause: PPPoE rate/session came only from ow-live
+queue rate/bytes (0 when queue missing/stale-target) and ether counters
+were read as rx-bytes/tx-bytes instead of RouterOS rx-byte/tx-byte.
+Now per-user rate/session come from <pppoe-user> interface counter
+deltas, line graph from ether1/ether2 counter deltas, queue rate is a
+fallback/max, cap falls back to token/profile, first open/manual
+Refresh takes a short second counter sample, and ow-sim route egress
+overrides a stale live display list for SIM-mode counts. Refresh stays
+read-only for line/speed/mode.
