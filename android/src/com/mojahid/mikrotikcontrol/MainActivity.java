@@ -12,6 +12,7 @@ public class MainActivity extends Activity{
   setContentView(web);web.loadUrl("file:///android_asset/index.html");}
  public void onBackPressed(){if(web.canGoBack())web.goBack();else super.onBackPressed();}
  public class Bridge{
+  @JavascriptInterface public String appVersionName(){try{return getPackageManager().getPackageInfo(getPackageName(),0).versionName;}catch(Exception e){return "";}}
   @JavascriptInterface public int appVersionCode(){try{return getPackageManager().getPackageInfo(getPackageName(),0).versionCode;}catch(Exception e){return 9;}}
   @JavascriptInterface public void request(final String cb,final String method,final String url,final String auth,final String body){
    pool.execute(()->{int status=0;String text="";
@@ -47,14 +48,14 @@ public class MainActivity extends Activity{
      c.init(Cipher.DECRYPT_MODE,secretKey(),new GCMParameterSpec(128,Base64.decode(parts[0],Base64.NO_WRAP)));
      out=new String(c.doFinal(Base64.decode(parts[1],Base64.NO_WRAP)),StandardCharsets.UTF_8);}}catch(Exception e){}
    final String fo=out;runOnUiThread(()->web.evaluateJavascript(cb+"("+org.json.JSONObject.quote(fo)+")",null));}
-  @JavascriptInterface public void downloadUpdate(final String url){
+  @JavascriptInterface public void downloadUpdate(final String url,final int expectedCode,final String expectedSha,final long expectedSize){
    if(!updating.compareAndSet(false,true)){runOnUiThread(()->web.evaluateJavascript("onUpdateError('Update ইতিমধ্যে চলছে, অপেক্ষা করো')",null));return;}
    updatePool.execute(()->{HttpURLConnection c=null;try{
      if(Build.VERSION.SDK_INT>=26&&!getPackageManager().canRequestPackageInstalls()){
        runOnUiThread(()->{try{startActivity(new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,Uri.parse("package:"+getPackageName())));}catch(Exception e){}
          web.evaluateJavascript("onUpdateError('Install permission দাও, তারপর আবার Update চাপ দাও')",null);});return;}
      java.io.File dir=new java.io.File(getExternalFilesDir(null),"updates");dir.mkdirs();
-     java.io.File out=new java.io.File(dir,"OpenWRTControl-update.apk");
+     java.io.File out=new java.io.File(dir,"OpenWRTControl-v"+expectedCode+"-"+System.currentTimeMillis()+".apk");
      c=(HttpURLConnection)new URL(url).openConnection();
      c.setConnectTimeout(8000);c.setReadTimeout(15000);c.setInstanceFollowRedirects(true);
      c.setRequestProperty("Accept-Encoding","identity");c.setRequestProperty("User-Agent","OpenWRTControl-Update");
@@ -69,13 +70,15 @@ public class MainActivity extends Activity{
      if(total>0&&done<total)throw new Exception("Download অসম্পূর্ণ, আবার চেষ্টা করো");
      byte[] data=buf.toByteArray();
      if(url.contains(".b64"))data=Base64.decode(new String(data,StandardCharsets.UTF_8).replaceAll("\\s",""),Base64.NO_WRAP);
-     try(FileOutputStream fos=new FileOutputStream(out)){fos.write(data);}
+     if(expectedSize>0&&data.length!=expectedSize)throw new Exception("Update file size মিলছে না, আবার চেষ্টা করো");
+     if(expectedSha!=null&&!expectedSha.isEmpty()){java.security.MessageDigest md=java.security.MessageDigest.getInstance("SHA-256");byte[] h=md.digest(data);StringBuilder sb=new StringBuilder();for(byte bb:h)sb.append(String.format("%02x",bb));if(!sb.toString().equalsIgnoreCase(expectedSha))throw new Exception("Update file যাচাই মিলছে না, আবার চেষ্টা করো");}
+     try(FileOutputStream fos=new FileOutputStream(out)){fos.write(data);fos.getFD().sync();}
      android.content.pm.PackageInfo pi=getPackageManager().getPackageArchiveInfo(out.getAbsolutePath(),0);
-     if(pi==null||!getPackageName().equals(pi.packageName)||pi.versionCode<=appVersionCode()){out.delete();throw new Exception("নতুন version নয়, update বন্ধ করা হয়েছে");}
+     if(pi==null||!getPackageName().equals(pi.packageName)||pi.versionCode<=appVersionCode()||(expectedCode>0&&pi.versionCode!=expectedCode)){out.delete();throw new Exception("নতুন version নয়, update বন্ধ করা হয়েছে");}
      Uri uri=Uri.parse("content://com.mojahid.mikrotikcontrol.apkprovider/"+out.getName());
      Intent i=new Intent(Intent.ACTION_VIEW);i.setDataAndType(uri,"application/vnd.android.package-archive");
      i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION|Intent.FLAG_ACTIVITY_NEW_TASK);
-     runOnUiThread(()->{web.evaluateJavascript("onUpdateProgress(100)",null);startActivity(i);});
+     runOnUiThread(()->{web.evaluateJavascript("onUpdateProgress(100)",null);try{grantUriPermission("com.android.packageinstaller",uri,Intent.FLAG_GRANT_READ_URI_PERMISSION);}catch(Exception e){}try{grantUriPermission("com.google.android.packageinstaller",uri,Intent.FLAG_GRANT_READ_URI_PERMISSION);}catch(Exception e){}startActivity(i);});
     }catch(Exception e){String msg=String.valueOf(e.getMessage());
      if(e instanceof java.net.SocketTimeoutException)msg="internet slow — download দেরি হচ্ছে, আবার চেষ্টা করো";
      final String fm=msg;

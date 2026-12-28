@@ -2,8 +2,8 @@ const fs=require('fs'),assert=require('assert');
 const html=fs.readFileSync(__dirname+'/../assets/index.html','utf8');
 const java=fs.readFileSync(__dirname+'/../android/src/com/mojahid/mikrotikcontrol/MainActivity.java','utf8');
 const manifest=fs.readFileSync(__dirname+'/../android/AndroidManifest.xml','utf8');
-assert(html.includes("APP_VERSION='2.49'")&&html.includes('APP_CODE=50'));
-assert(manifest.includes('versionCode="50"')&&manifest.includes('versionName="2.49"'));
+assert(html.includes("APP_VERSION='2.50'")&&html.includes('APP_CODE=51'));
+assert(manifest.includes('versionCode="51"')&&manifest.includes('versionName="2.50"'));
 // check: 8s abort + in-flight guard, status always cleared in finally
 assert(html.includes('setTimeout(()=>ctl.abort(),8000)'));
 assert(html.includes('if(UPD_CHECKING)return')&&html.includes('UPD_CHECKING=false'));
@@ -18,5 +18,10 @@ assert(java.includes('getResponseCode()')&&java.includes('SocketTimeoutException
 assert(java.includes('updating.set(false)'));
 // no publish: live manifest stays previous version until Allow-ready
 const upd=JSON.parse(fs.readFileSync(__dirname+'/../update.json','utf8'));
-assert.strictEqual(upd.version,'2.47');
+assert.strictEqual(upd.version,'2.49');
 console.log('update.test.js PASS');
+// v2.50 loop fix: unique installer URI per update + sha/size/code verify
+assert(java.includes('OpenWRTControl-v"+expectedCode+"-"+System.currentTimeMillis()'));
+assert(java.includes('expectedSha')&&java.includes('SHA-256')&&java.includes('pi.versionCode!=expectedCode'));
+assert(html.includes('refreshNativeVersion'));
+console.log('update loop fix PASS');
