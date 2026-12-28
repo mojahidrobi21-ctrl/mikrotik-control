@@ -53,12 +53,40 @@ canvas#wave{width:100%;height:104px;display:block;margin-top:6px}
 .orbit{position:relative;width:132px;height:132px;margin:auto}
 .orbit:before{content:"";position:absolute;inset:0;border-radius:50%;border:1px dashed rgba(125,211,252,.45);animation:spin 14s linear infinite}
 .orbit:after{content:"";position:absolute;inset:12px;border-radius:50%;border:1px solid rgba(236,72,153,.35);animation:spin 9s linear infinite reverse}
+
+/* v2.39 themes: 10 best, selectable anytime, saved */
+body{--bg:#04060d;--panel:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.03));--row:rgba(255,255,255,.05);--text:#f4f7ff;--muted:#93a4c4;--accent:#ec4899;--accent2:#8b5cf6;--border:rgba(148,184,255,.22);--radius:24px;--font:Inter,system-ui,'Noto Sans Bengali',sans-serif;--nav:rgba(4,6,13,.94);--input:#0a1120}
+body[data-theme=ivory]{--bg:#f7f1e3;--panel:#fffdf7;--row:#fff8ea;--text:#2b2118;--muted:#7a6a55;--accent:#c99700;--accent2:#e7c65a;--border:#e5d5ae;--radius:20px;--font:Georgia,serif;--nav:rgba(255,253,247,.96);--input:#fff}
+body[data-theme=sunset]{--bg:#2a0e1e;--panel:linear-gradient(160deg,rgba(255,122,89,.22),rgba(120,20,70,.25));--row:rgba(255,140,90,.13);--text:#fff3ec;--muted:#f3b8a6;--accent:#ff7a59;--accent2:#ffb347;--border:rgba(255,160,110,.4);--radius:28px;--nav:rgba(42,14,30,.95);--input:#3a1428}
+body[data-theme=ocean]{--bg:#eef7ff;--panel:#ffffff;--row:#f0f8ff;--text:#0b2a4a;--muted:#5b7a99;--accent:#0ea5e9;--accent2:#2563eb;--border:#c7e3f7;--radius:22px;--nav:rgba(255,255,255,.96);--input:#fff}
+body[data-theme=violet]{--bg:#150826;--panel:linear-gradient(160deg,rgba(139,92,246,.28),rgba(76,29,149,.22));--row:rgba(167,139,250,.14);--text:#f3efff;--muted:#bda8f5;--accent:#a855f7;--accent2:#ec4899;--border:rgba(192,132,252,.42);--radius:18px;--nav:rgba(21,8,38,.95);--input:#22103f}
+body[data-theme=sapphire]{--bg:#020b24;--panel:linear-gradient(160deg,rgba(37,99,235,.30),rgba(8,47,120,.22));--row:rgba(59,130,246,.14);--text:#eaf2ff;--muted:#9db9e8;--accent:#3b82f6;--accent2:#06b6d4;--border:rgba(96,165,250,.42);--radius:26px;--nav:rgba(2,11,36,.95);--input:#071638}
+body[data-theme=champagne]{--bg:#100d08;--panel:linear-gradient(160deg,rgba(212,175,55,.18),rgba(40,32,16,.35));--row:rgba(212,175,55,.10);--text:#faf3dd;--muted:#c9b98a;--accent:#d4af37;--accent2:#f1d27a;--border:rgba(212,175,55,.42);--radius:16px;--font:Georgia,serif;--nav:rgba(16,13,8,.96);--input:#1c1710}
+body[data-theme=pearl]{--bg:#f4f4f8;--panel:#ffffff;--row:#fafaff;--text:#23233a;--muted:#7b7b96;--accent:#7c6cf0;--accent2:#f0a6c8;--border:#e2e2f2;--radius:24px;--nav:rgba(255,255,255,.96);--input:#fff}
+body[data-theme=prism]{--bg:#0a0618;--panel:linear-gradient(135deg,rgba(236,72,153,.20),rgba(56,189,248,.18),rgba(74,222,128,.14));--row:rgba(255,255,255,.07);--text:#ffffff;--muted:#c4c9f5;--accent:#ec4899;--accent2:#38bdf8;--border:rgba(255,255,255,.30);--radius:30px;--nav:rgba(10,6,24,.95);--input:#171233}
+body[data-theme=rgb]{--bg:#050505;--panel:linear-gradient(160deg,rgba(255,0,80,.16),rgba(0,255,170,.10),rgba(0,140,255,.16));--row:rgba(255,255,255,.06);--text:#f5fff9;--muted:#a8c8b8;--accent:#00ffaa;--accent2:#ff0050;--border:rgba(0,255,170,.38);--radius:14px;--font:'Courier New',monospace;--nav:rgba(5,5,5,.96);--input:#101010}
+body{background:var(--bg);color:var(--text);font-family:var(--font);transition:background .35s,color .35s}
+.panel{background:var(--panel);border-color:var(--border);border-radius:var(--radius)}
+.row{background:var(--row)!important;border:1px solid var(--border)!important}
+.btn{background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.btn2,.mode{background:var(--input);color:var(--text);border-color:var(--border)}
+input{background:var(--input);color:var(--text);border-color:var(--border)}
+.small{color:var(--muted)}.row .small,.detail .small{color:var(--muted)!important}
+.detail,.metric{background:var(--row);border-color:var(--border)}
+.nav{background:var(--nav);border-top-color:var(--border)}.nav button.on{color:var(--accent)}
+label{color:var(--muted)}
+.setPill{font-size:10px;font-weight:900;padding:3px 8px;border-radius:99px;background:var(--accent);color:#fff;white-space:nowrap;vertical-align:2px}
+.liveBox{text-align:right}.liveBox b{font-variant-numeric:tabular-nums}
+.themeGrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}
+.themeBtn{padding:13px 10px;border-radius:16px;border:2px solid var(--border);background:var(--row);color:var(--text);font-weight:900;font-size:13px;text-align:left}
+.themeBtn.sel{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset}
+.themeBtn .sw{display:block;height:22px;border-radius:9px;margin-bottom:7px}
 </style></head><body><div class="wrap">
 <div id="login">
  <div style="text-align:center;padding:30px 0 8px">
  <div class="orbit"><div class="logoO">O<small>WI-FI</small></div></div>
  <div style="font-size:12px;letter-spacing:.22em;color:#f9a8d4;font-weight:900;margin-top:18px">OPENWRT WI-FI</div>
- <div style="font-size:33px;font-weight:950;letter-spacing:-.03em">OpenWRT Control</div><div class="small">v2.37 · password শুধু এই phone-এই থাকবে</div></div>
+ <div style="font-size:33px;font-weight:950;letter-spacing:-.03em">OpenWRT Control</div><div class="small">v2.39 · password শুধু এই phone-এই থাকবে</div></div>
  <div class="panel" id="profilesPanel" style="display:none"><b style="font-size:16px">💾 Saved Router</b>
   <div class="small">একবার save — পরেরবার শুধু tap করলেই connect</div><div id="profiles"></div></div>
  <div class="panel"><label>Router Address</label><input id="addr" value="10.10.10.1">
@@ -75,7 +103,7 @@ canvas#wave{width:100%;height:104px;display:block;margin-top:6px}
  <div style="display:flex;justify-content:space-between;align-items:center">
   <div><div style="font-size:11px;letter-spacing:.22em;color:#7dd3fc;font-weight:900">OPENWRT WI-FI</div>
   <div style="font-size:27px;font-weight:950;letter-spacing:-.03em">OpenWRT Control</div><div class="small" id="sub">hEX S · live network</div></div>
-  <div style="display:flex;gap:8px;align-items:center"><button id="refreshBtn" class="btn2" style="padding:10px 14px;border-radius:99px" onclick="manualRefresh()">🔄 Refresh</button><span class="pill" id="livePill" style="background:rgba(74,222,128,.14);color:#4ade80;border:1px solid rgba(74,222,128,.4)">● LIVE</span></div></div>
+  <div style="display:flex;gap:8px;align-items:center"><button class="btn2" style="padding:10px 12px;border-radius:99px" onclick="go('more',document.querySelectorAll('.nav button')[4])">🎨</button><button id="refreshBtn" class="btn2" style="padding:10px 14px;border-radius:99px" onclick="manualRefresh()">🔄 Refresh</button><span class="pill" id="livePill" style="background:rgba(74,222,128,.14);color:#4ade80;border:1px solid rgba(74,222,128,.4)">● LIVE</span></div></div>
  <div id="demoBanner" style="display:none;margin-top:12px;background:#451a03;color:#fbbf24;border-radius:14px;padding:10px 14px;font-weight:800">DEMO — আসল data না, action বন্ধ</div>
 
  <section class="screen on" id="scr-home">
@@ -105,12 +133,13 @@ canvas#wave{width:100%;height:104px;display:block;margin-top:6px}
  <div class="panel"><b style="font-size:18px">📊 User Data Report</b><div class="small">Session total live বাড়ে · 🟠 SIM / 🔵 ISP মোট হিসাব <span id="acctStart">2026-12-16</span> থেকে (router-এ save থাকে, reboot হলেও হারায় না)</div><div id="report"></div></div>
   <div class="panel"><b style="font-size:18px">🔔 Alerts / Log</b><div id="alerts" style="font-size:13px;line-height:1.75;margin-top:8px"></div></div></section>
  <section class="screen" id="scr-more">
+  <div class="panel"><b style="font-size:18px">🎨 Theme বাছো</b><div class="small">যখন যেটা মন চায় select করো — সাথে সাথে বদলাবে, save থাকবে</div><div class="themeGrid" id="themeGrid"></div></div>
   <div class="panel"><b style="font-size:18px">🖥️ Router অবস্থা</b><div id="routerHealth" style="line-height:1.95;margin-top:8px"></div></div>
   <div class="panel"><b style="font-size:18px">🛡️ Bot / Backup</b>
    <div class="act"><button class="btn2" onclick="botRestart('hs')">🔄 Hotspot bot restart</button><button class="btn2" onclick="botRestart('ppp')">🔄 PPPoE bot restart</button></div>
    <div class="act"><button class="btn2" onclick="doBackup()">🗄 Backup এখন নাও</button><button class="btn2" onclick="checkUpdate(true)">⬆️ Update check</button></div>
    <div class="act"><button class="btn2" onclick="logout()">Logout</button></div>
-   <div class="small" style="margin-top:10px">OpenWRT Control v2.37 · Developer: Mujahid</div></div>
+   <div class="small" style="margin-top:10px">OpenWRT Control v2.39 · Developer: Mujahid</div></div>
  </section>
 </div></div>
 <div class="toast" id="toast"></div>
@@ -462,11 +491,11 @@ function userRow(u,scope){const pct=u.capDown?Math.min(100,u.down/u.capDown*100)
  const mode=wanMode(u);
  return `<div data-userkey="${esc(key)}"><div class="row" style="background:${u.grad};border-color:${u.color}55" onclick="toggleDetail('${key}')">
  <div class="ring" style="background:conic-gradient(${u.color},#ec4899,#38bdf8,${u.color});box-shadow:0 0 18px ${u.color}44"><img src="${imgFor(u.name)}"><span class="led" style="background:${u.act?u.color:'#64748b'};box-shadow:0 0 12px ${u.color}"></span></div>
- <div style="flex:1;min-width:0"><b>${esc(u.name)}</b> ${u.disabled?'<span class="pill deadBadge">BLOCKED</span>':''} ${dead?'<span class="pill deadBadge">🔴 Internet নেই</span>':''}
+ <div style="flex:1;min-width:0"><b>${esc(u.name)}</b> <span class="setPill">set ${fmtBoth((lineCap(u,u.carry==='sim'?'sim':'isp')[1]||u.capDown))}</span> ${u.disabled?'<span class="pill deadBadge">BLOCKED</span>':''} ${dead?'<span class="pill deadBadge">🔴 Internet নেই</span>':''}
  <div class="small" style="color:#e2e8f0">${u.act?carryTxt(u.carry):modeLabel(u.mode)}${u.act?' · session '+esc(u.act.uptime):' · offline'} · মোট ${fmtBytes(u.sessDown+u.sessUp)}</div>
  <div class="bar"><i style="width:${pct}%;background:linear-gradient(90deg,${u.color},#ec4899)"></i></div>
  <div class="bar"><i style="width:${pctUp}%;background:linear-gradient(90deg,#38bdf8,#a78bfa)"></i></div></div>
- <div style="text-align:right"><b>⬇ ${fmtKBs(u.down)}</b><div class="small">${(u.down/1000).toFixed(2)} Mbps</div><div class="small">⬆ ${fmtKBs(u.up)}</div>
+ <div class="liveBox"><span class="small" style="color:#4ade80;font-weight:900">● LIVE</span><br><b>⬇ ${fmtKBs(u.down)}</b><div class="small">${(u.down/1000).toFixed(2)} Mbps</div><div class="small">⬆ ${fmtKBs(u.up)}</div>
  <span class="chev${isOpen?' on':''}">${isOpen?'বন্ধ করুন':'option দেখুন'} <i>▼</i></span></div></div>
  <div class="detail${open}" data-detkey="${esc(key)}" id="det-${key.replace(/[^a-zA-Z0-9]/g,'_')}"><b style="color:${u.color}">${esc(u.name)}</b> · বাছাই <b>${modeLabel(mode)} ✓</b> · এখন <b>${u.act?carryTxt(u.carry):'offline'}</b>${dead&&u.carry!=='none'?' · <span class="lineDead">🔴 Internet নেই — net পাবে না</span>':''}<br>
  ⬇ ${fmtBoth(u.down)} · ⬆ ${fmtBoth(u.up)} · Session ${u.act?esc(u.act.uptime):'offline'} · মোট ⬇ ${fmtBytes(u.sessDown)} ⬆ ${fmtBytes(u.sessUp)}${u.exp?'<br>মেয়াদ শেষ: '+esc(u.exp)+(dl!=null?' ('+(dl<0?'শেষ হয়ে গেছে':dl+' দিন বাকি')+')':''):''}
@@ -964,24 +993,32 @@ async function zoneDel(mac,serial,block){if(guard())return;if(!await askConfirm(
 async function botRestart(which){if(guard())return;if(!await askConfirm((which==='hs'?'Hotspot':'PPPoE')+' bot restart করবে? Customer-এর সংযোগ কাটবে না।'))return;
  try{const main='owbot-'+which+'-main',flag=which==='hs'?'oHRunning':'oPRunning';await exec(':foreach j in=[/system script job find script='+main+'] do={/system script job remove $j}; :global '+flag+'; :set '+flag+' false; /system script run owbot-'+which+'-launch');toast('✅ '+(which==='hs'?'Hotspot':'PPPoE')+' bot restart হয়েছে')}catch(e){toast('Bot restart হলো না: '+e.message)}}
 async function doBackup(){if(guard())return;if(!await askConfirm('Router backup এখন নেবে?'))return;try{await api('POST','system/backup/save',{name:'app-backup'});const f=await api('GET','file?name=app-backup.backup');const one=Array.isArray(f)?f[0]:f;toast(one?'🗄 Backup হয়ে গেছে ('+fmtBytes(+one.size||0)+')':'⚠️ Backup file দেখা যাচ্ছে না')}catch(e){toast('Backup হলো না: '+e.message)}}
-const APP_VERSION='2.37';let APP_CODE=38;try{if(window.Bridge&&Bridge.appVersionCode)APP_CODE=Bridge.appVersionCode()}catch(e){}
+const APP_VERSION='2.39';let APP_CODE=40;try{if(window.Bridge&&Bridge.appVersionCode)APP_CODE=Bridge.appVersionCode()}catch(e){}
 const UPDATE_URL='https://raw.githubusercontent.com/mojahidrobi21-ctrl/mikrotik-control/main/update.json';
-let UPD=null;
-async function checkUpdate(manual){const ls=document.getElementById('loginUpdStatus');if(manual&&ls)ls.textContent='⏳ Update খুঁজছি…';try{
- const r=await fetch(UPDATE_URL+'?t='+Date.now(),{cache:'no-store'});
+let UPD=null,UPD_CHECKING=false,UPD_DOWNLOADING=false,UPD_WATCH=null;
+async function checkUpdate(manual){if(UPD_CHECKING)return;UPD_CHECKING=true;const ls=document.getElementById('loginUpdStatus');if(manual&&ls)ls.textContent='⏳ Update খুঁজছি…';const ctl=('AbortController' in window)?new AbortController():null;const timer=ctl?setTimeout(()=>ctl.abort(),8000):null;try{
+ const r=await fetch(UPDATE_URL+'?t='+Date.now(),{cache:'no-store',signal:ctl?ctl.signal:undefined});
  if(!r.ok)throw 0;const j=await r.json();
  if(j.versionCode&&j.versionCode>APP_CODE){
    UPD=j;$('updTitle').textContent='⬆️ নতুন version '+j.version+' আছে';
    $('updNotes').textContent=j.notes||'';$('updBar').style.width='0';$('updPct').textContent='';
    $('updBtn').disabled=false;$('updBox').style.display='block';if(ls)ls.textContent='⬆️ নতুন version '+j.version+' আছে — নিচের box থেকে Update করো';}
  else{$('updBox').style.display='none';UPD=null;localStorage.removeItem('mcPendingUpdate');if(ls)ls.textContent='✅ এইটাই latest version ('+APP_VERSION+')';if(manual)toast('✅ এইটাই latest version ('+APP_VERSION+')')}}
- catch(e){if(ls)ls.textContent='⚠️ Update check হলো না — mobile data/internet চালু আছে তো?';if(manual)toast('Update check হলো না — internet আছে তো?')}}
-function startUpdate(){if(!UPD||!UPD.apkUrl){toast('Update file পাওয়া যায়নি');return}
- if(window.Bridge&&Bridge.downloadUpdate){$('updBtn').disabled=true;
-  $('updPct').textContent='Download হচ্ছে… app বন্ধ কোরো না';localStorage.setItem('mcPendingUpdate',String(UPD.versionCode));Bridge.downloadUpdate(UPD.apkUrl)}
+ catch(e){const msg=(e&&e.name==='AbortError')?'⚠️ Update check দেরি হচ্ছে — internet slow, আবার চাপ দাও':'⚠️ Update check হলো না — mobile data/internet চালু আছে তো?';if(ls)ls.textContent=msg;if(manual)toast(msg)}
+ finally{if(timer)clearTimeout(timer);UPD_CHECKING=false}}
+function updWatchdog(){clearTimeout(UPD_WATCH);UPD_WATCH=setTimeout(()=>{if(UPD_DOWNLOADING)$('updPct').textContent='⏳ Download ধীরে হচ্ছে — internet slow হতে পারে, একটু অপেক্ষা করো'},20000)}
+function startUpdate(){if(UPD_DOWNLOADING)return;if(!UPD||!UPD.apkUrl){toast('Update file পাওয়া যায়নি');return}
+ if(window.Bridge&&Bridge.downloadUpdate){UPD_DOWNLOADING=true;$('updBtn').disabled=true;$('updBar').style.width='0';
+  $('updPct').textContent='Download শুরু হচ্ছে… app বন্ধ কোরো না';localStorage.setItem('mcPendingUpdate',String(UPD.versionCode));updWatchdog();Bridge.downloadUpdate(UPD.apkUrl)}
  else{window.open(UPD.apkUrl,'_blank')}}
-window.onUpdateProgress=function(p){if(p>=0){$('updBar').style.width=p+'%';
- $('updPct').textContent=p>=100?'Download শেষ — Android Install screen খুলছে, একবার Install চাপ দাও':'Download হচ্ছে… '+p+'%'}};
-window.onUpdateError=function(m){$('updBtn').disabled=false;$('updPct').textContent='হলো না: '+m;toast('Update হলো না: '+m)};
+window.onUpdateProgress=function(p){updWatchdog();if(p>=0){$('updBar').style.width=p+'%';
+ $('updPct').textContent=p>=100?'Download শেষ — Android Install screen খুলছে, একবার Install চাপ দাও':'Download হচ্ছে… '+p+'%';if(p>=100){UPD_DOWNLOADING=false;clearTimeout(UPD_WATCH)}}};
+window.onUpdateBytes=function(done,total){updWatchdog();const kb=Math.round(done/1024);if(total>0){const p=Math.min(99,Math.floor(done*100/total));$('updBar').style.width=p+'%';$('updPct').textContent='Download হচ্ছে… '+p+'% ('+kb+' KB)'}else $('updPct').textContent='Download হচ্ছে… '+kb+' KB'};
+window.onUpdateError=function(m){UPD_DOWNLOADING=false;clearTimeout(UPD_WATCH);$('updBtn').disabled=false;$('updPct').textContent='হলো না: '+m;toast('Update হলো না: '+m)};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate(false)});window.addEventListener('focus',()=>checkUpdate(false));loadProfiles();checkUpdate(false);
+
+const THEMES=[['aurora','1. Aurora Glass','linear-gradient(90deg,#38bdf8,#ec4899,#8b5cf6)'],['ivory','2. Ivory Gold','linear-gradient(90deg,#f7f1e3,#c99700)'],['sunset','3. Sunset Warm','linear-gradient(90deg,#ff7a59,#ffb347)'],['ocean','4. Ocean Clean','linear-gradient(90deg,#0ea5e9,#2563eb)'],['violet','5. Violet Gaming','linear-gradient(90deg,#a855f7,#ec4899)'],['sapphire','6. Liquid Sapphire','linear-gradient(90deg,#2563eb,#06b6d4)'],['champagne','7. Champagne Noir','linear-gradient(90deg,#100d08,#d4af37)'],['pearl','8. Pearl Bento','linear-gradient(90deg,#ffffff,#7c6cf0,#f0a6c8)'],['prism','9. Quantum Prism','linear-gradient(90deg,#ec4899,#38bdf8,#4ade80)'],['rgb','10. RGB Overdrive','linear-gradient(90deg,#ff0050,#00ffaa,#008cff)']];
+function applyTheme(n){if(!THEMES.some(t=>t[0]===n))n='aurora';document.body.dataset.theme=n;try{localStorage.setItem('mcTheme',n)}catch(e){}renderThemes()}
+function renderThemes(){const g=$('themeGrid');if(!g)return;const cur=document.body.dataset.theme||'aurora';g.innerHTML=THEMES.map(t=>`<button class="themeBtn${t[0]===cur?' sel':''}" onclick="applyTheme('${t[0]}')"><span class="sw" style="background:${t[2]}"></span>${t[1]}${t[0]===cur?' ✓':''}</button>`).join('')}
+try{applyTheme(localStorage.getItem('mcTheme')||'aurora')}catch(e){applyTheme('aurora')}
 </script></body></html>

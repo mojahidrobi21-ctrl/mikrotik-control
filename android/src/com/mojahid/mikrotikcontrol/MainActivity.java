@@ -5,7 +5,7 @@ import java.util.concurrent.*;import android.security.keystore.*;import android.
 /** MikroTik Control: WebView UI + native HTTP bridge to the router REST API.
     Password entered only in app, sent only to the router address typed. */
 public class MainActivity extends Activity{
- private WebView web;private final ExecutorService pool=Executors.newFixedThreadPool(8);
+ private WebView web;private final ExecutorService pool=Executors.newFixedThreadPool(8);private final ExecutorService updatePool=Executors.newSingleThreadExecutor();private final java.util.concurrent.atomic.AtomicBoolean updating=new java.util.concurrent.atomic.AtomicBoolean(false);
  protected void onCreate(Bundle b){super.onCreate(b);web=new WebView(this);
   WebSettings s=web.getSettings();s.setJavaScriptEnabled(true);s.setDomStorageEnabled(true);s.setCacheMode(WebSettings.LOAD_NO_CACHE);web.clearCache(true);
   web.setWebViewClient(new WebViewClient());web.addJavascriptInterface(new Bridge(),"Bridge");
@@ -48,21 +48,25 @@ public class MainActivity extends Activity{
      out=new String(c.doFinal(Base64.decode(parts[1],Base64.NO_WRAP)),StandardCharsets.UTF_8);}}catch(Exception e){}
    final String fo=out;runOnUiThread(()->web.evaluateJavascript(cb+"("+org.json.JSONObject.quote(fo)+")",null));}
   @JavascriptInterface public void downloadUpdate(final String url){
-   pool.execute(()->{try{
+   if(!updating.compareAndSet(false,true)){runOnUiThread(()->web.evaluateJavascript("onUpdateError('Update ইতিমধ্যে চলছে, অপেক্ষা করো')",null));return;}
+   updatePool.execute(()->{HttpURLConnection c=null;try{
      if(Build.VERSION.SDK_INT>=26&&!getPackageManager().canRequestPackageInstalls()){
        runOnUiThread(()->{try{startActivity(new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,Uri.parse("package:"+getPackageName())));}catch(Exception e){}
          web.evaluateJavascript("onUpdateError('Install permission দাও, তারপর আবার Update চাপ দাও')",null);});return;}
      java.io.File dir=new java.io.File(getExternalFilesDir(null),"updates");dir.mkdirs();
-     java.io.File out=new java.io.File(dir,"MikroTikControl-update.apk");
-     HttpURLConnection c=(HttpURLConnection)new URL(url).openConnection();
-     c.setConnectTimeout(10000);c.setReadTimeout(30000);c.setInstanceFollowRedirects(true);
-     int total=c.getContentLength();long done=0;int last=-1;
+     java.io.File out=new java.io.File(dir,"OpenWRTControl-update.apk");
+     c=(HttpURLConnection)new URL(url).openConnection();
+     c.setConnectTimeout(8000);c.setReadTimeout(15000);c.setInstanceFollowRedirects(true);
+     c.setRequestProperty("Accept-Encoding","identity");c.setRequestProperty("User-Agent","OpenWRTControl-Update");
+     int status=c.getResponseCode();if(status<200||status>=300)throw new Exception("Download server "+status+" দিয়েছে, আবার চেষ্টা করো");
+     int total=c.getContentLength();long done=0;long lastReport=0;
      ByteArrayOutputStream buf=new ByteArrayOutputStream();
      try(InputStream in=c.getInputStream()){
        byte[] t=new byte[16384];int n;while((n=in.read(t))>0){buf.write(t,0,n);done+=n;
-         int pct=total>0?(int)(done*100/total):-1;
-         if(pct!=last){last=pct;final int fp=pct;
-           runOnUiThread(()->web.evaluateJavascript("onUpdateProgress("+fp+")",null));}}}
+         long now=System.currentTimeMillis();
+         if(now-lastReport>=250||done==total){lastReport=now;final long fd=done;final int ft=total;
+           runOnUiThread(()->web.evaluateJavascript("onUpdateBytes("+fd+","+ft+")",null));}}}
+     if(total>0&&done<total)throw new Exception("Download অসম্পূর্ণ, আবার চেষ্টা করো");
      byte[] data=buf.toByteArray();
      if(url.contains(".b64"))data=Base64.decode(new String(data,StandardCharsets.UTF_8).replaceAll("\\s",""),Base64.NO_WRAP);
      try(FileOutputStream fos=new FileOutputStream(out)){fos.write(data);}
@@ -72,7 +76,10 @@ public class MainActivity extends Activity{
      Intent i=new Intent(Intent.ACTION_VIEW);i.setDataAndType(uri,"application/vnd.android.package-archive");
      i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION|Intent.FLAG_ACTIVITY_NEW_TASK);
      runOnUiThread(()->{web.evaluateJavascript("onUpdateProgress(100)",null);startActivity(i);});
-    }catch(Exception e){final String msg=String.valueOf(e.getMessage());
-     runOnUiThread(()->web.evaluateJavascript("onUpdateError("+org.json.JSONObject.quote(msg)+")",null));}});}
+    }catch(Exception e){String msg=String.valueOf(e.getMessage());
+     if(e instanceof java.net.SocketTimeoutException)msg="internet slow — download দেরি হচ্ছে, আবার চেষ্টা করো";
+     final String fm=msg;
+     runOnUiThread(()->web.evaluateJavascript("onUpdateError("+org.json.JSONObject.quote(fm)+")",null));}
+    finally{if(c!=null)c.disconnect();updating.set(false);}});}
  }
 }
