@@ -138,7 +138,7 @@ assert.deepStrictEqual(S.open, { sim: true });
 assert(!/disconnect/i.test(html), 'no Disconnect option/word');
 assert(!/(^|[^a-zA-Z])confirm\(/.test(html), 'no native confirm()');
 assert(!/(^|[^a-zA-Z])prompt\(/.test(html), 'no native prompt()');
-assert(html.includes("APP_VERSION='2.36'") && html.includes('APP_CODE=37'));
+assert(html.includes("APP_VERSION='2.37'") && html.includes('APP_CODE=38'));
 assert(html.includes('<title>OpenWRT Control</title>') && !html.includes('MikroTik Control'), 'app name OpenWRT Control');
 assert(html.includes('ISP+SIM Allow') && html.includes('wanmode'), 'v2.34 allow restored');
 assert(html.includes('SIM-only') && html.includes('ISP-only'), 'v2.34 mode labels');
@@ -289,3 +289,7 @@ console.log('isp-graph attribution regression passed');
   assert(html.includes("modeComment(u.comment,'isp',u)"), 'mode token set ISP, speed tokens preserved');
   console.log('isp-restore regression passed');
 }
+
+// --- v2.37 live speed queue-only (400 cap must never show 1050 spike) ---
+assert(!html.includes('Math.max(qRate'), 'live speed must not max(queue, interface model)');
+assert(html.includes('const rate=qRate;'), 'live speed must be queue rate only');
