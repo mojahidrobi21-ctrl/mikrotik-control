@@ -425,7 +425,7 @@ body:before{display:none!important}
   <div class="orbit"><div class="logoO">O<small>WI-FI</small></div></div>
   <div class="loginEyebrow">OPENWRT WI-FI</div>
   <div class="loginTitle">OpenWRT Control</div>
-  <div class="small loginSub">v2.50 · password শুধু এই phone-এই থাকবে</div>
+  <div class="small loginSub">v2.51 · password শুধু এই phone-এই থাকবে</div>
   <div class="loginThemeBadge"><i></i><span id="loginThemeName">Theme</span></div>
  </div>
  <div class="loginThemePicker" id="loginThemePicker" aria-label="Theme বাছো"></div>
@@ -460,7 +460,7 @@ body:before{display:none!important}
  <div class="panel"><b style="font-size:18px">📊 User Data Report</b><div class="small">Session total live বাড়ে · 🟠 SIM / 🔵 ISP মোট হিসাব <span id="acctStart">2026-12-16</span> থেকে (router-এ save থাকে, reboot হলেও হারায় না)</div><div id="report"></div></div>
   <div class="panel"><b style="font-size:18px">🔔 Alerts / Log</b><div id="alerts" style="font-size:13px;line-height:1.75;margin-top:8px"></div></div></section>
  <section class="screen" id="scr-more">
-  <div class="panel"><b style="font-size:18px">⬆️ Update</b><div class="small">এখনকার version <b>v2.50</b> · button চাপলেই নতুন update আছে কিনা দেখবে</div>
+  <div class="panel"><b style="font-size:18px">⬆️ Update</b><div class="small">এখনকার version <b>v2.51</b> · button চাপলেই নতুন update আছে কিনা দেখবে</div>
    <button class="btn updBig" onclick="checkUpdate(true)">↻ Update check করো</button>
    <div id="setUpdStatus" class="small" style="text-align:center;margin-top:8px"></div></div>
   <div class="panel"><b style="font-size:18px">⚙️ Settings</b><div class="small">Live speed প্রতি <b>১ সেকেন্ডে</b> বদলাবে (router যত দ্রুত দেয়)</div>
@@ -476,7 +476,7 @@ body:before{display:none!important}
    <div class="act"><button class="btn2" onclick="botRestart('hs')">🔄 Hotspot bot restart</button><button class="btn2" onclick="botRestart('ppp')">🔄 PPPoE bot restart</button></div>
    <div class="act"><button class="btn2" onclick="doBackup()">🗄 Backup এখন নাও</button><button class="btn2" onclick="checkUpdate(true)">⬆️ Update check</button></div>
    <div class="act"><button class="btn2" onclick="logout()">Logout</button></div>
-   <div class="small" style="margin-top:10px">OpenWRT Control v2.50 · Developer: Mujahid</div></div>
+   <div class="small" style="margin-top:10px">OpenWRT Control v2.51 · Developer: Mujahid</div></div>
  </section>
 <nav class="nav" id="nav" style="display:none">
  <span class="on" data-scr="home" onclick="go('home',this)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/></svg><em>Home</em></span><span data-scr="users" onclick="go('users',this)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3 2.8-4.5 5.5-4.5S13.9 16 14.5 19"/><circle cx="17" cy="9" r="2.6"/><path d="M16.5 14.6c2.2.2 3.7 1.6 4.2 4"/></svg><em>Users</em></span><span data-scr="hotspot" onclick="go('hotspot',this)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10a13 13 0 0 1 18 0M6 13.5a8.5 8.5 0 0 1 12 0M9 17a4 4 0 0 1 6 0"/><circle cx="12" cy="19.6" r="1.3" fill="currentColor" stroke="none"/></svg><em>Hotspot</em></span><span data-scr="report" onclick="go('report',this)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2" transform="translate(-1 0)"/></svg><em>Reports</em></span><span data-scr="more" onclick="go('more',this)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg><em>Settings</em></span></nav>
@@ -586,6 +586,7 @@ const DEMO={resource:{'cpu-load':'28','free-memory':'76693504','total-memory':'2
  hsUsers:[{name:'Hamza',profile:'HS-125KB-s',comment:'owbot;exp=2027-01-15 22:55:40;wanmode=allow;wan=isp;hswan=both;speedK=1000/1000',disabled:'false'},{name:'Zichan',profile:'HS-125KB-s',comment:'owbot;wanmode=isp;wan=isp;hswan=isp;speedK=1000/1000',disabled:'false'}],
  hsActive:[{user:'Hamza',address:'10.10.9.55',uptime:'22m','bytes-out':'45000000','bytes-in':'3000000'},{user:'T-46:A4:F1:93:EA:5E',address:'10.10.9.249','mac-address':'46:A4:F1:93:EA:5E',uptime:'4m34s','session-time-left':'26s','bytes-out':'1200000','bytes-in':'300000'}],zoneFile:[{name:'flash/owbot-zone.txt',contents:'seeded=1\n1|A8:49:4D:EF:9D:49|TP-Link (Custom OpenWrt)|ether5|2026-12-27 12:40|2026-12-27 12:40|192.168.1.1'}],bridgeHosts:[{'mac-address':'A8:49:4D:EF:9D:49','on-interface':'ether5',bridge:'bridgeLocal',local:'false'}],
  ifaces:[{name:'ether1','rx-byte':'22759603617','tx-byte':'2823240527',running:'true',speed:'100Mbps','full-duplex':'true'},{name:'ether2','rx-byte':'36489682609','tx-byte':'3910607340',running:'true',speed:'1Gbps','full-duplex':'true'}],allIfaces:[{name:'ether1','rx-byte':'22759603617','tx-byte':'2823240527',running:'true'},{name:'ether2','rx-byte':'36489682609','tx-byte':'3910607340',running:'true'},{name:'<pppoe-abulhosen>','rx-byte':'12000000','tx-byte':'141000000',running:'true'},{name:'<pppoe-liton>','rx-byte':'8000000','tx-byte':'96000000',running:'true'}],
+ lineSess:[{name:'flash/owbot-linesess.txt',contents:'ppp|somon=both,200000,0,0,10.10.10.252,0,0,0,60000000,850000000,allow\nppp|tp=sim,200100,0,0,10.10.10.254,0,0,0,20000000,550000000,sim'}],
  poeScript:[{name:'owbot-poeacct',comment:'mon=2026-12;start=2026-12-25;p1d=1250000000;p1u=180000000;p2d=2400000000;p2u=310000000;l1r=22759603617;l1t=2823240527;l2r=36489682609;l2t=3910607340'}],
  addrs:[{interface:'ether1',address:'192.168.1.22/24'},{interface:'ether2',address:'192.168.0.123/24'}],dhcp:[{interface:'ether1',gateway:'192.168.1.1',status:'bound'},{interface:'ether2',gateway:'192.168.0.1',status:'bound'}],dns:{servers:'8.8.8.8,1.1.1.1'},userData:[{name:'flash/owbot-data.txt',contents:'date=2026-12-26\nppp|tp=1000000,2000000,3000000,4000000,5000000000,30000000000,8000000000,60000000000\nppp|somon=1000000,5000000000,1000000,15000000000,4000000000,80000000000,4000000000,60000000000\nppp|Hridoy=0,0,0,2000000000,1000000000,16000000000,700000000,13000000000\nppp|abulhosen=0,80000000,600000000,12000000000,1200000000,23000000000,3000000000,58000000000\nppp|liton=40000000,500000000,500000000,2000000000,1800000000,7800000000,2800000000,16000000000'}],
  routes:[{'dst-address':'0.0.0.0/0','routing-table':'ow-sim',gateway:'192.168.0.1','immediate-gw':'192.168.0.1%ether2',active:'true',distance:'1'},{'dst-address':'0.0.0.0/0','routing-table':'main',gateway:'192.168.1.1','immediate-gw':'192.168.1.1%ether1',active:'true',distance:'1'},{'dst-address':'0.0.0.0/0','routing-table':'ow-allow-isp',gateway:'192.168.1.1','immediate-gw':'192.168.1.1%ether1',active:'true',distance:'1'},{'dst-address':'0.0.0.0/0','routing-table':'ow-pppoe-isp',gateway:'192.168.1.1','immediate-gw':'192.168.1.1%ether1',active:'true',distance:'1'}],log:[{time:'22:41:02',topics:'system,info',message:'user mojahid logged in'},{time:'22:38:10',topics:'ppp,info',message:'somon connected'}]};
@@ -603,7 +604,7 @@ async function load(force){if(S.demo){const f=.75+Math.random()*.6;DEMO.allIface
   cachedGet('health','system/health',[]),cachedGet('secrets','ppp/secret'),cachedGet('profiles','ppp/profile',[]),
   cachedGet('hsUsers','ip/hotspot/user',[]),cachedGet('hsActive','ip/hotspot/active',[]),
   cachedGet('ifaces','interface/ethernet',[]),cachedGet('poeScript','system/script?name=owbot-poeacct',[]),
-  cachedGet('addrs','ip/address',[]),cachedGet('dhcp','ip/dhcp-client',[]),cachedGet('zoneFile','file?name=flash/owbot-zone.txt',[]),cachedGet('renewFile','file?name=flash/owbot-renew-pending.txt',[]),cachedGet('bridgeHosts','interface/bridge/host',[]))}
+  cachedGet('addrs','ip/address',[]),cachedGet('dhcp','ip/dhcp-client',[]),cachedGet('zoneFile','file?name=flash/owbot-zone.txt',[]),cachedGet('lineSess','file?name=flash/owbot-linesess.txt',[]),cachedGet('renewFile','file?name=flash/owbot-renew-pending.txt',[]),cachedGet('bridgeHosts','interface/bridge/host',[]))}
  if(needSlow){S.slowAt=now;jobs.push(
   cachedGet('log','log',[]),cachedGet('dns','ip/dns',{}),cachedGet('routes','ip/route',[]),
   cachedGet('userData','file?name=flash/owbot-data.txt',[]))}
@@ -627,6 +628,79 @@ function parseAcct(d){const out={};const f=(d.userData||[])[0];const c=f&&f.cont
  if(m){const v=m[2].split(',').map(Number);
   out[m[1]]={todayIspUp:v[0]||0,todayIspDown:v[1]||0,todaySimUp:v[2]||0,todaySimDown:v[3]||0,
    ispUp:v[4]||0,ispDown:v[5]||0,simUp:v[6]||0,simDown:v[7]||0}}});return out}
+
+/* ===== Line-session segment (2026-12-29 owner rule) =====
+   Session time/usage = ONLY the current carrying-line segment.
+   SIM router off -> SIM users rescue to ISP -> new segment starts
+   then; manual ISP/SIM/Allow-leg change -> new segment. Router
+   state flash/owbot-linesess.txt is the shared truth Telegram
+   reads too: key=line,sinceRouterUptime,baseIspUp,baseIspDown,
+   addr,upThen,baseSimUp,baseSimDown,baseSessUp,baseSessDown,mode
+   (old 6-field rows: baseUp/baseDown for the stored line only).
+   Local tracker covers the seconds before the router script's
+   next run records a shift the app just saw. */
+function parseDurSec(v){if(v==null)return 0;if(typeof v==='number')return v;
+ const m=String(v).match(/(?:(\d+)w)?(?:(\d+)d)?(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s)?/);
+ if(!m)return 0;return (+m[1]||0)*604800+(+m[2]||0)*86400+(+m[3]||0)*3600+(+m[4]||0)*60+(+m[5]||0)}
+function fmtDurSec(sec){sec=Math.max(0,Math.round(sec||0));
+ const d=Math.floor(sec/86400),h=Math.floor(sec%86400/3600),m=Math.floor(sec%3600/60),x=sec%60;
+ return (d?d+'d':'')+(h||d?h+'h':'')+(m||h||d?m+'m':'')+x+'s'}
+function parseLineSess(d){const out={};const f=(d&&d.lineSess||[])[0];const c=f&&f.contents;
+ if(!c)return out;String(c).split('\n').forEach(l=>{const eq=l.indexOf('=');if(eq<1)return;
+  const k=l.slice(0,eq),v=l.slice(eq+1).split(',');
+  const seg={line:v[0],since:+v[1]||0,addr:v[4]||'',upThen:+v[5]||0,mode:v[10]||''};
+  if(v.length>=10){seg.baseIspUp=+v[2]||0;seg.baseIspDown=+v[3]||0;
+   seg.baseSimUp=+v[6]||0;seg.baseSimDown=+v[7]||0;
+   seg.baseSessUp=+v[8]||0;seg.baseSessDown=+v[9]||0}
+  else{seg.old=true;
+   if(v[0]==='sim'){seg.baseSimUp=+v[2]||0;seg.baseSimDown=+v[3]||0;seg.baseIspUp=null;seg.baseIspDown=null}
+   else{seg.baseIspUp=+v[2]||0;seg.baseIspDown=+v[3]||0;seg.baseSimUp=null;seg.baseSimDown=null}}
+  out[k]=seg});return out}
+function segLocalStore(){try{return JSON.parse(localStorage.getItem('owSegLocal')||'{}')}catch(e){return{}}}
+function segLocalSave(o){try{localStorage.setItem('owSegLocal',JSON.stringify(o))}catch(e){}}
+/* Pure segment math, unit-tested: o={carry,addr,actUptimeSec,
+   rawUp,rawDown,acct,routerSeg,routerUptimeSec,local,nowMs}
+   local = previous local tracker row or null. Returns segment
+   {down,up,secs,ispDown,ispUp,simDown,simUp,local,source}. */
+function segmentCalc(o){
+ const rawDown=o.rawDown||0,rawUp=o.rawUp||0,carry=o.carry;
+ const split=(down,up)=>{let iD=0,iU=0,sD=0,sU=0;
+  if(carry==='sim'){sD=down;sU=up}else if(carry==='both'){
+   const a=o.acct,rs=o.routerSeg;
+   let ad=0,au=0,sd=0,su=0;
+   if(a&&rs&&rs.baseIspDown!=null){ad=Math.max(0,a.ispDown-rs.baseIspDown);au=Math.max(0,a.ispUp-rs.baseIspUp);
+    sd=Math.max(0,a.simDown-rs.baseSimDown);su=Math.max(0,a.simUp-rs.baseSimUp)}
+   const td=ad+sd,tu=au+su;
+   iD=td>0?down*ad/td:down/2;sD=down-iD;iU=tu>0?up*au/tu:up/2;sU=up-iU}
+  else{iD=down;iU=up}
+  return{down,up,ispDown:iD,ispUp:iU,simDown:sD,simUp:sU}};
+ const rs=o.routerSeg;
+ if(rs&&rs.line===carry&&(!rs.addr||!o.addr||rs.addr===o.addr)
+    &&rs.since>0&&o.routerUptimeSec>=rs.since){
+  let secs=o.routerUptimeSec-rs.since;
+  if(o.actUptimeSec>0)secs=Math.min(secs,o.actUptimeSec);
+  let down,up;
+  if(rs.baseSessDown!=null){down=Math.max(0,rawDown-rs.baseSessDown);up=Math.max(0,rawUp-rs.baseSessUp)}
+  else if(o.acct){ /* old router row: lifetime acct delta */
+   if(carry==='sim'){down=Math.max(0,o.acct.simDown-(rs.baseSimDown||0));up=Math.max(0,o.acct.simUp-(rs.baseSimUp||0))}
+   else if(carry==='both'){down=Math.max(0,o.acct.ispDown-(rs.baseIspDown||0))+Math.max(0,o.acct.simDown-(rs.baseSimDown||0));
+    up=Math.max(0,o.acct.ispUp-(rs.baseIspUp||0))+Math.max(0,o.acct.simUp-(rs.baseSimUp||0))}
+   else{down=Math.max(0,o.acct.ispDown-(rs.baseIspDown||0));up=Math.max(0,o.acct.ispUp-(rs.baseIspUp||0))}
+   down=Math.min(down,rawDown);up=Math.min(up,rawUp)}
+  else{down=rawDown;up=rawUp}
+  return Object.assign(split(down,up),{secs,local:null,source:'router'})}
+ /* Router has not recorded this carry yet (shift just happened,
+    or old script): local segment from first observation. A stored
+    local row only survives while addr+carry match and the PPPoE
+    uptime continuity proves it is the same connection. */
+ const now=o.nowMs||Date.now();let L=o.local;
+ const cont=L&&L.carry===carry&&L.addr===o.addr
+  &&o.actUptimeSec>=(L.actUp||0)+Math.floor((now-L.at)/1000)-180
+  &&rawDown>=(L.baseDown||0)&&rawUp>=(L.baseUp||0);
+ if(!cont)L={carry,addr:o.addr,at:now,actUp:o.actUptimeSec||0,baseDown:rawDown,baseUp:rawUp};
+ const secs=Math.max(0,Math.floor((now-L.at)/1000));
+ return Object.assign(split(rawDown-L.baseDown,rawUp-L.baseUp),{secs,local:L,source:'local'})}
+
 /* Default-route egress, tolerant of RouterOS REST shapes: active may be
    boolean or 'true', gateway may be an IP, an interface name, or
    ip%iface, immediate-gw may be absent. Unknown route data returns
@@ -729,7 +803,7 @@ function profileCap(profile){const p=String(profile||'');
  if(m)return[Math.round(+m[1]*8),Math.round(+m[2]*8)];
  m=p.match(/-([0-9.]+)KB-s/i);if(m){const k=Math.round(+m[1]*8);return[k,k]}
  return[0,0]}
-function userModel(d){const acct=parseAcct(d);const now=Date.now(),dt=S.lastT?Math.min(10,(now-S.lastT)/1000):0;S.lastT=now;
+function userModel(d){const acct=parseAcct(d);const lineSess=parseLineSess(d);const routerUp=parseDurSec(d.resource&&d.resource.uptime);const segStore=segLocalStore();let segDirty=false;const now=Date.now(),dt=S.lastT?Math.min(10,(now-S.lastT)/1000):0;S.lastT=now;
  const routes=mergeRoutes(d);
  /* Router line-mode installer present? Its routing tables / allow list
     only exist after install. Before that a saved allow choice is NOT
@@ -779,9 +853,17 @@ function userModel(d){const acct=parseAcct(d);const now=Date.now(),dt=S.lastT?Ma
   const key=act.uptime+'|'+sessDown;if(a.key&&sessDown>=a.baseDown){a.down=Math.max(a.down,sessDown-a.baseDown);a.up=Math.max(a.up,sessUp-a.baseUp)}
   else{a.baseDown=sessDown;a.baseUp=sessUp} a.key=key;
   sessDown=Math.max(sessDown,a.baseDown+a.down);sessUp=Math.max(sessUp,a.baseUp+a.up)}
+ const seg=act?segmentCalc({carry,addr:act.address,actUptimeSec:parseDurSec(act.uptime),
+  rawDown:sessDown,rawUp:sessUp,acct:acct[s.name]||null,routerSeg:lineSess['ppp|'+s.name],
+  routerUptimeSec:routerUp,local:segStore[s.name]||null,nowMs:Date.now()}):null;
+ if(seg&&seg.local){if(JSON.stringify(segStore[s.name])!==JSON.stringify(seg.local)){segStore[s.name]=seg.local;segDirty=true}}
+ else if(seg&&segStore[s.name]){delete segStore[s.name];segDirty=true}
+ if(segDirty)segLocalSave(segStore);
  return{id:s['.id'],name:s.name,profile:s.profile,comment:s.comment||'',disabled:s.disabled==='true',act,line,mode,carry,
   up:rate[0],down:rate[1],capUp:cap[0],capDown:cap[1],rateIsp,rateSim,color:COLORS[i%COLORS.length],grad:GRADS[i%GRADS.length],
-  sessDown,sessUp,legBytes:{isp:qIsp?String(qIsp.bytes||'0/0').split('/').map(Number):null,sim:qSim?String(qSim.bytes||'0/0').split('/').map(Number):null},acct:acct[s.name]||null,exp:tok(s.comment,'pexp'),pref}})}
+  sessDown:seg?seg.down:sessDown,sessUp:seg?seg.up:sessUp,rawSessDown:sessDown,rawSessUp:sessUp,
+  segSecs:seg?seg.secs:0,segIspDown:seg?seg.ispDown:0,segIspUp:seg?seg.ispUp:0,
+  segSimDown:seg?seg.simDown:0,segSimUp:seg?seg.simUp:0,legBytes:{isp:qIsp?String(qIsp.bytes||'0/0').split('/').map(Number):null,sim:qSim?String(qSim.bytes||'0/0').split('/').map(Number):null},acct:acct[s.name]||null,exp:tok(s.comment,'pexp'),pref}})}
 function daysLeft(exp){if(!exp)return null;const t=new Date(exp.replace(' ','T'));if(isNaN(t))return null;
  return Math.ceil((t-Date.now())/86400000)}
 /* Line-mode storage (router sync authoritative):
@@ -847,7 +929,7 @@ function userRow(u,scope){const pct=u.capDown?Math.min(100,u.down/u.capDown*100)
  return `<div class="u${isOpen?' open':''}" data-userkey="${esc(key)}" tabindex="0" role="button" aria-expanded="${isOpen}" onclick="toggleDetail('${key}')">
  <div class="av" style="--c:${u.color};--p:${Math.round(pct)}%"><span>${esc(String(u.name).charAt(0).toUpperCase())}</span><i style="${u.act?'':'background:#94a3b8;box-shadow:none'}"></i></div>
  <div class="um"><div class="urow"><b>${esc(u.name)}</b><span class="set"><i class="dot"></i>${lineLbl} · Set ${fmtKBs(cap)}</span></div>
- <small>${u.act?'Session '+fmtBytes(u.sessDown+u.sessUp)+' · '+poe+' · '+esc(u.act.uptime):'offline · মোট '+fmtBytes(u.sessDown+u.sessUp)}${dead?' · 🔴 Internet নেই':''}${u.disabled?' · BLOCKED':''}</small><div class="bar"><i style="width:${pct}%"></i></div>
+ <small>${u.act?'Session '+fmtBytes(u.sessDown+u.sessUp)+' · '+poe+' · '+fmtDurSec(u.segSecs):'offline · মোট '+fmtBytes(u.sessDown+u.sessUp)}${dead?' · 🔴 Internet নেই':''}${u.disabled?' · BLOCKED':''}</small><div class="bar"><i style="width:${pct}%"></i></div>
  <div class="detail" data-detkey="${esc(key)}" id="det-${key.replace(/[^a-zA-Z0-9]/g,'_')}">${db('isp','ISP-only')}${db('sim','SIM-only')}${db('allow','ISP+SIM Allow')}<button onclick="event.stopPropagation();editSpeed('${esc(u.name)}')">${DEMO_ICONS.speed} Speed</button><button onclick="event.stopPropagation();renewUser('${esc(u.name)}')">Renew</button><button onclick="event.stopPropagation();blockUser('${esc(u.name)}',${u.disabled?'false':'true'})">${u.disabled?'Unblock':'Block'}</button><button onclick="event.stopPropagation();pppRemove('${esc(u.name)}')">Remove</button></div></div>
  <div class="live"><small>↓ LIVE</small><b>${fmtKBs(u.down)}</b></div><span class="chev">${DEMO_ICONS.chev}</span></div>`}
 function toggleDetail(key){const willOpen=!S.open[key];
@@ -1051,12 +1133,16 @@ async function refresh(force){if(document.hidden&&!force)return false;if(S.busy)
   const hsCarry=carryOf(mode,{act:!!act,liveIsp:hsLiveIsp,liveSim:hsLiveSim,hasLive:(d.lists||[]).some(x=>x.list==='🔵 ISP POE1'||x.list==='🟠 SIM POE2'),linemodeLive:S.linemodeLive,simMember:!!act&&(d.lists||[]).some(x=>x.list==='ow-sim-users'&&x.disabled!=='true'&&x.address===act.address),simEgress:null,ispOk:lineState('isp').ok!==false,simOk:lineState('sim').ok!==false});
   const hsDead=carryDead(hsCarry,!!act,lineState('isp').ok,lineState('sim').ok);
   const kb=hsCapKB(u);
+  const hsSeg=act?segmentCalc({carry:hsCarry,addr:act.address,actUptimeSec:parseDurSec(act.uptime),
+   rawDown:+act['bytes-out']||0,rawUp:+act['bytes-in']||0,acct:null,
+   routerSeg:parseLineSess(d)['hs|'+u.name],routerUptimeSec:parseDurSec(d.resource&&d.resource.uptime),
+   local:null,nowMs:Date.now()}):null;
   const lb=(m,t)=>`<button class="btn2" style="padding:9px${mode===m?';border-color:#4ade80;background:rgba(22,101,52,.4)':''}" onclick="hsLine('${esc(u.name)}','${m}')">${mode===m?'✓ ':''}${t}</button>`;
   return `<div class="row" style="background:${GRADS[i%GRADS.length]};cursor:default;flex-wrap:wrap">${u['.id']?`<label style="display:flex;align-items:center;padding:4px" title="Select"><input type="checkbox" style="width:22px;height:22px;accent-color:#f43f5e" ${S.hsSel[u.name]?'checked':''} onchange="hsSelToggle('${esc(u.name)}',this.checked)"></label>`:''}<div class="ring" style="background:conic-gradient(${COLORS[i%8]},#38bdf8,${COLORS[i%8]})"><img src="router.jpg"><span class="led" style="background:${act?'#4ade80':'#64748b'}"></span></div>
-  <div style="flex:1;min-width:150px"><b>${(u.profile==='ow-trial'||String(u.name).startsWith('T-'))?'🎁 Free trial · '+esc(String(u.name).slice(-8)):esc(u.name)}</b><div class="small" style="color:#e2e8f0">${modeTxt} ✓${act?' · এখন '+carryTxt(hsCarry):''}${hsDead?' · <span class="lineDead">🔴 Internet নেই</span>':''} · 🚀 ${kb} KB/s · ${(kb*8/1000).toFixed(2)} Mbps · ${act?'online '+esc(act.uptime)+(act['session-time-left']?' · বাকি '+esc(act['session-time-left']):'')+' · মোট '+fmtBytes((+act['bytes-out']||0)+(+act['bytes-in']||0)):'offline'}${exp?' · মেয়াদ '+esc(exp)+(dl!=null?' ('+dl+' দিন)':''):''}</div></div>
+  <div style="flex:1;min-width:150px"><b>${(u.profile==='ow-trial'||String(u.name).startsWith('T-'))?'🎁 Free trial · '+esc(String(u.name).slice(-8)):esc(u.name)}</b><div class="small" style="color:#e2e8f0">${modeTxt} ✓${act?' · এখন '+carryTxt(hsCarry):''}${hsDead?' · <span class="lineDead">🔴 Internet নেই</span>':''} · 🚀 ${kb} KB/s · ${(kb*8/1000).toFixed(2)} Mbps · ${act?'session '+fmtDurSec(hsSeg.secs)+(act['session-time-left']?' · বাকি '+esc(act['session-time-left']):'')+' · মোট '+fmtBytes(hsSeg.down+hsSeg.up):'offline'}${exp?' · মেয়াদ '+esc(exp)+(dl!=null?' ('+dl+' দিন)':''):''}</div></div>
   <div style="display:flex;gap:6px;flex-wrap:wrap">${lb('isp','🔵 ISP')}${lb('sim','🟠 SIM')}${lb('allow','🔵🟠 Allow')}<button class="btn2" style="padding:9px" onclick="hsSpeed('${esc(u.name)}')">🚀 Speed KB/s</button><button class="btn2" style="padding:9px" onclick="hsRenew('${esc(u.name)}')">⏰ Renew</button><button class="btn2" style="padding:9px" onclick="hsBlock('${esc(u.name)}',${u.disabled==='true'?'false':'true'})">${u.disabled==='true'?'Unblock':'Block'}</button>${u['.id']?`<button class="btn2" style="padding:9px;background:#7f1d1d" onclick="hsRemove('${esc(u.name)}')">🗑 Remove</button>`:''}</div></div>`}).join('')||'<div class="small">Hotspot user নেই</div>');
  const _repHtml=users.map(u=>`<div class="row" style="background:${u.grad};cursor:default"><div class="ring" style="background:${u.color}"><img src="${imgFor(u.name)}"></div>
-  <div style="flex:1"><b>${esc(u.name)}</b><div class="small" style="color:#e2e8f0">${modeLabel(u.mode)} ✓${u.act?' · এখন '+carryTxt(u.carry):''} · session ${u.act?esc(u.act.uptime):'offline'} · ⬇ ${fmtBytes(u.sessDown)} ⬆ ${fmtBytes(u.sessUp)}<br>🟠 SIM মোট ⬇ ${u.acct?fmtBytes(u.acct.simDown):'--'} ⬆ ${u.acct?fmtBytes(u.acct.simUp):'--'}<br>🔵 ISP মোট ⬇ ${u.acct?fmtBytes(u.acct.ispDown):'--'} ⬆ ${u.acct?fmtBytes(u.acct.ispUp):'--'}</div></div>
+  <div style="flex:1"><b>${esc(u.name)}</b><div class="small" style="color:#e2e8f0">${modeLabel(u.mode)} ✓${u.act?' · এখন '+carryTxt(u.carry):''} · session ${u.act?fmtDurSec(u.segSecs):'offline'} · ⬇ ${fmtBytes(u.sessDown)} ⬆ ${fmtBytes(u.sessUp)}<br>🟠 SIM মোট ⬇ ${u.acct?fmtBytes(u.acct.simDown):'--'} ⬆ ${u.acct?fmtBytes(u.acct.simUp):'--'}<br>🔵 ISP মোট ⬇ ${u.acct?fmtBytes(u.acct.ispDown):'--'} ⬆ ${u.acct?fmtBytes(u.acct.ispUp):'--'}</div></div>
   <div style="text-align:right"><b>${fmtBytes(u.sessDown+u.sessUp)}</b><div class="small">session total</div></div></div>`).join('');
  const _alHtml=((d.log||[]).slice(-12).reverse().map(l=>`<div>🕐 ${esc(l.time||'')} · ${esc(l.message||'')}</div>`).join('')||'Log পাওয়া যায়নি');
  S.reportCache={poe:_poeHtml,report:_repHtml,alerts:_alHtml,at:new Date()};if(!S.reportFrozen)writeReportCache();renderBulk();
@@ -1277,7 +1363,7 @@ async function pppRemove(name){if(guard())return;const u=S.users.find(x=>x.name=
     const pe=Array.isArray(ps)?ps[0]:null;if(pe){await api('DELETE','ppp/profile/'+pe['.id']);profTxt=' · profile '+prof+'-ও মুছেছে'}}}catch(e){}}
   await refresh(true);toast('🗑 '+name+' Remove হয়েছে'+profTxt)}catch(e){toast('Remove হলো না: '+e.message)}}
 
-/* ===== v2.50 Telegram parity: bulk line/speed + relaxed Reports =====
+/* ===== v2.51 Telegram parity: bulk line/speed + relaxed Reports =====
    Same storage tokens/scripts as single-user actions and Telegram
    (wanmode=, ispK/simK, speedK, owbot-wan / owbot-hsline /
    owbot-wanmode sync), so app and Telegram stay same-to-same.
@@ -1440,7 +1526,7 @@ function applySettings(){document.body.dataset.anim=SETTINGS.anim?'on':'off';doc
  [['setAnim','anim'],['setCompact','compact'],['setLarge','large'],['setAutoUpdate','autoUpdate'],['setConfirm','confirm']].forEach(function(x){var el=document.getElementById(x[0]);if(el)el.classList.toggle('on',!!SETTINGS[x[1]])})}
 function toggleSetting(k){SETTINGS[k]=!SETTINGS[k];try{localStorage.setItem('mcSettings',JSON.stringify(SETTINGS))}catch(e){}applySettings();toast('✅ Setting save হয়েছে')}
 applySettings();
-const APP_VERSION='2.50';let APP_CODE=51;try{if(window.Bridge&&Bridge.appVersionCode)APP_CODE=Bridge.appVersionCode()}catch(e){}
+const APP_VERSION='2.51';let APP_CODE=52;try{if(window.Bridge&&Bridge.appVersionCode)APP_CODE=Bridge.appVersionCode()}catch(e){}
 const UPDATE_URL='https://raw.githubusercontent.com/mojahidrobi21-ctrl/mikrotik-control/main/update.json';
 let UPD=null,UPD_CHECKING=false,UPD_DOWNLOADING=false,UPD_WATCH=null;
 async function checkUpdate(manual){if(!manual&&typeof SETTINGS!=='undefined'&&SETTINGS.autoUpdate===false)return;if(UPD_CHECKING)return;UPD_CHECKING=true;const ls=document.getElementById('loginUpdStatus');const ss=document.getElementById('setUpdStatus');const setUpd=function(t){if(ls)ls.textContent=t;if(ss)ss.textContent=t};if(manual)setUpd('⏳ Update খুঁজছি…');const ctl=('AbortController' in window)?new AbortController():null;const timer=ctl?setTimeout(()=>ctl.abort(),8000):null;try{
@@ -1473,7 +1559,7 @@ const THEME_IDX={aurora:1,ivory:2,neon:3,sunset:4,ocean:5,violet:6,forest:7,crim
 function themeIdx(){return THEME_IDX[document.body.dataset.theme]||1}
 function renderHome(){const el=$('demoHome');if(!el)return;const n=themeIdx(),th=THEMES[n-1];
  el.innerHTML=`<div class="orb o1"></div><div class="orb o2"></div><div class="grain"></div><div class="shine"></div>
-<header><div class="logo"><b>O</b><span class="arcs"><i></i><i></i></span></div><div class="ht"><h2>OpenWRT Control</h2><p>${th[1].replace(/^\d+\.\s/,'')}</p></div><span class="ver" title="Settings / Theme" onclick="go('more')">v2.50</span></header>
+<header><div class="logo"><b>O</b><span class="arcs"><i></i><i></i></span></div><div class="ht"><h2>OpenWRT Control</h2><p>${th[1].replace(/^\d+\.\s/,'')}</p></div><span class="ver" title="Settings / Theme" onclick="go('more')">v2.51</span></header>
 <div class="hero"><div class="hmain"><small id="heroLine"><i class="livedot"></i>ISP POE1 · LIVE</small><b><span id="heroMbps">--</span> <em>Mbps</em></b><span id="heroSub">Internet check হচ্ছে…</span><div class="mini" id="heroTotal">ISP+SIM মোট ↓-- ↑-- KB/s · -- Mbps</div></div>
 <div class="router" title="Refresh" onclick="manualRefresh()"><i></i><i></i><i></i><span class="rled"></span></div></div>
 <div class="status"><div class="st isp" id="ispCard" style="cursor:pointer"><small>${DEMO_ICONS.tower} ISP POE1</small><b id="ispState"><i class="livedot"></i>check হচ্ছে</b><span id="ispMeta">--</span><div class="mini" id="ispSess">Session ↓-- ↑-- · মোট -- MB</div><div class="detail" id="ispDetail"></div></div>
@@ -1495,7 +1581,12 @@ function quickAct(kind){go('users');const u=(S.users||[]).find(x=>x.act)||(S.use
 function sessionTotals(users){const t={isp:{down:0,up:0},sim:{down:0,up:0}};
  (users||[]).filter(u=>u.act).forEach(u=>{
   if(u.carry==='both'){const li=u.legBytes&&u.legBytes.isp,ls=u.legBytes&&u.legBytes.sim;
-   if(li||ls){t.isp.up+=(li&&li[0])||0;t.isp.down+=(li&&li[1])||0;t.sim.up+=(ls&&ls[0])||0;t.sim.down+=(ls&&ls[1])||0}
+   if(u.segIspDown!=null&&(u.segIspDown||u.segSimDown||u.segIspUp||u.segSimUp)){
+    t.isp.down+=u.segIspDown;t.isp.up+=u.segIspUp;t.sim.down+=u.segSimDown;t.sim.up+=u.segSimUp}
+   else if(li||ls){const td=(li&&li[1]||0)+(ls&&ls[1]||0),tu=(li&&li[0]||0)+(ls&&ls[0]||0);
+    const fd=td>0?(li&&li[1]||0)/td:.5,fu=tu>0?(li&&li[0]||0)/tu:.5;
+    t.isp.down+=u.sessDown*fd;t.sim.down+=u.sessDown*(1-fd);
+    t.isp.up+=u.sessUp*fu;t.sim.up+=u.sessUp*(1-fu)}
    else{const ri=(u.rateIsp[0]+u.rateIsp[1])||0,rs=(u.rateSim[0]+u.rateSim[1])||0,tot=ri+rs;
     const f=tot>0?ri/tot:.5;t.isp.down+=u.sessDown*f;t.isp.up+=u.sessUp*f;t.sim.down+=u.sessDown*(1-f);t.sim.up+=u.sessUp*(1-f)}}
   else if(u.carry==='sim'){t.sim.down+=u.sessDown;t.sim.up+=u.sessUp}

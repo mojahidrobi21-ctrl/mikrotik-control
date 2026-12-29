@@ -26,9 +26,9 @@ assert(!html.includes("setHTML('report',users.map"),'user report must not repain
 // v2.48 graph/total fix preserved
 ['ISP+SIM · LIVE','S.histSim.push(sDn);S.histIsp.push(iDn)','Mbps · ISP+SIM মোট'].forEach(x=>
  assert(html.includes(x),'v2.48 fix preserved: '+x));
-assert(html.includes("APP_VERSION='2.50'")&&html.includes('APP_CODE=51'));
+assert(html.includes("APP_VERSION='2.51'")&&html.includes('APP_CODE=52'));
 const upd=JSON.parse(fs.readFileSync(__dirname+'/../update.json','utf8'));
-assert.strictEqual(upd.version,'2.49','v2.50 not published until Allow');
+assert.strictEqual(upd.version,'2.50','v2.51 not published until Allow');
 console.log('bulk-report.test.js PASS: bulk line/speed parity, reports relaxed, unpublished');
 // simulation: selection + report freeze behaviour
 const vm=require('vm');

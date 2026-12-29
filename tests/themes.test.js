@@ -26,10 +26,10 @@ assert(graphs[1].includes('class="bars"')&&graphs[3].includes('class="donut"')&&
 ['id="setUpdStatus"','↻ Update check করো','id="setAnim"','id="setCompact"','id="setLarge"','id="setAutoUpdate"','id="setConfirm"',
  "localStorage.setItem('mcSettings'","S.timer=setInterval(refresh,1000)"].forEach(x=>assert(html.includes(x),'missing settings/live: '+x));
 assert(!html.includes('setInterval(refresh,2500)'),'live refresh must be 1s');
-assert(html.includes("APP_VERSION='2.50'")&&html.includes('APP_CODE=51'));
+assert(html.includes("APP_VERSION='2.51'")&&html.includes('APP_CODE=52'));
 ['class="statusbar"','class="batt"','dpClock','THEME ${n}','DEMO_SUBS','9:41'].forEach(x=>assert(!html.includes(x),'unwanted demo decoration removed: '+x));
 const upd=JSON.parse(fs.readFileSync(__dirname+'/../update.json','utf8'));
-assert.strictEqual(upd.version,'2.49','v2.50 not published until Allow');
+assert.strictEqual(upd.version,'2.50','v2.51 not published until Allow');
 ['id="loginThemePicker"','id="loginThemeName"','class="loginHero"','class="panel loginPanel loginForm"','id="profilesPanel"','id="addr" value="10.10.10.1"','id="user" value="mojahid"','id="pass" type="password"','onclick="doLogin()"','onclick="demo()"','onclick="checkUpdate(true)"','connectProfile(${i})','delProfile(${i})','Bridge.saveSecret','Bridge.loadSecret'].forEach(x=>assert(html.includes(x),'login preserved: '+x));
 ['id="themeFab"','id="themeFabNum"','id="themeSheet"','id="quickThemeGrid"','function openThemeSheet()','function closeThemeSheet()',"onclick=\"openThemeSheet()\"","$('themeFab').style.display='inline-flex'",'Theme 1–10 · tap'].forEach(x=>assert(html.includes(x),'quick theme picker: '+x));
 // v2.48 approved demo: ISP+SIM total, POE running-session small lines, bottom 5 tabs all themes
