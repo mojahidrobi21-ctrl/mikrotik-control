@@ -26,7 +26,7 @@ assert(graphs[1].includes('class="bars"')&&graphs[3].includes('class="donut"')&&
 ['id="setUpdStatus"','↻ Update check করো','id="setAnim"','id="setCompact"','id="setLarge"','id="setAutoUpdate"','id="setConfirm"',
  "localStorage.setItem('mcSettings'","S.timer=setInterval(refresh,1000)"].forEach(x=>assert(html.includes(x),'missing settings/live: '+x));
 assert(!html.includes('setInterval(refresh,2500)'),'live refresh must be 1s');
-assert(html.includes("APP_VERSION='2.52'")&&html.includes('APP_CODE=53'));
+assert(html.includes("APP_VERSION='2.53'")&&html.includes('APP_CODE=54'));
 ['class="statusbar"','class="batt"','dpClock','THEME ${n}','DEMO_SUBS','9:41'].forEach(x=>assert(!html.includes(x),'unwanted demo decoration removed: '+x));
 const upd=JSON.parse(fs.readFileSync(__dirname+'/../update.json','utf8'));
 assert.strictEqual(upd.version,'2.52','v2.52 published after Allow');

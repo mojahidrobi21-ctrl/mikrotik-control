@@ -2,8 +2,8 @@ const fs=require('fs'),assert=require('assert');
 const html=fs.readFileSync(__dirname+'/../assets/index.html','utf8');
 const java=fs.readFileSync(__dirname+'/../android/src/com/mojahid/mikrotikcontrol/MainActivity.java','utf8');
 const manifest=fs.readFileSync(__dirname+'/../android/AndroidManifest.xml','utf8');
-assert(html.includes("APP_VERSION='2.52'")&&html.includes('APP_CODE=53'));
-assert(manifest.includes('versionCode="53"')&&manifest.includes('versionName="2.52"'));
+assert(html.includes("APP_VERSION='2.53'")&&html.includes('APP_CODE=54'));
+assert(manifest.includes('versionCode="54"')&&manifest.includes('versionName="2.53"'));
 // check: 8s abort + in-flight guard, status always cleared in finally
 assert(html.includes('setTimeout(()=>ctl.abort(),8000)'));
 assert(html.includes('if(UPD_CHECKING)return')&&html.includes('UPD_CHECKING=false'));

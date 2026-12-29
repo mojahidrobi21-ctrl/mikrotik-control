@@ -425,7 +425,7 @@ body:before{display:none!important}
   <div class="orbit"><div class="logoO">O<small>WI-FI</small></div></div>
   <div class="loginEyebrow">OPENWRT WI-FI</div>
   <div class="loginTitle">OpenWRT Control</div>
-  <div class="small loginSub">v2.52 · password শুধু এই phone-এই থাকবে</div>
+  <div class="small loginSub">v2.53 · password শুধু এই phone-এই থাকবে</div>
   <div class="loginThemeBadge"><i></i><span id="loginThemeName">Theme</span></div>
  </div>
  <div class="loginThemePicker" id="loginThemePicker" aria-label="Theme বাছো"></div>
@@ -460,7 +460,7 @@ body:before{display:none!important}
  <div class="panel"><b style="font-size:18px">📊 User Data Report</b><div class="small">Session total live বাড়ে · 🟠 SIM / 🔵 ISP মোট হিসাব <span id="acctStart">2026-12-16</span> থেকে (router-এ save থাকে, reboot হলেও হারায় না)</div><div id="report"></div></div>
   <div class="panel"><b style="font-size:18px">🔔 Alerts / Log</b><div id="alerts" style="font-size:13px;line-height:1.75;margin-top:8px"></div></div></section>
  <section class="screen" id="scr-more">
-  <div class="panel"><b style="font-size:18px">⬆️ Update</b><div class="small">এখনকার version <b>v2.52</b> · button চাপলেই নতুন update আছে কিনা দেখবে</div>
+  <div class="panel"><b style="font-size:18px">⬆️ Update</b><div class="small">এখনকার version <b>v2.53</b> · button চাপলেই নতুন update আছে কিনা দেখবে</div>
    <button class="btn updBig" onclick="checkUpdate(true)">↻ Update check করো</button>
    <div id="setUpdStatus" class="small" style="text-align:center;margin-top:8px"></div></div>
   <div class="panel"><b style="font-size:18px">⚙️ Settings</b><div class="small">Live speed প্রতি <b>১ সেকেন্ডে</b> বদলাবে (router যত দ্রুত দেয়)</div>
@@ -476,7 +476,7 @@ body:before{display:none!important}
    <div class="act"><button class="btn2" onclick="botRestart('hs')">🔄 Hotspot bot restart</button><button class="btn2" onclick="botRestart('ppp')">🔄 PPPoE bot restart</button></div>
    <div class="act"><button class="btn2" onclick="doBackup()">🗄 Backup এখন নাও</button><button class="btn2" onclick="checkUpdate(true)">⬆️ Update check</button></div>
    <div class="act"><button class="btn2" onclick="logout()">Logout</button></div>
-   <div class="small" style="margin-top:10px">OpenWRT Control v2.52 · Developer: Mujahid</div></div>
+   <div class="small" style="margin-top:10px">OpenWRT Control v2.53 · Developer: Mujahid</div></div>
  </section>
 <nav class="nav" id="nav" style="display:none">
  <span class="on" data-scr="home" onclick="go('home',this)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/></svg><em>Home</em></span><span data-scr="users" onclick="go('users',this)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3 2.8-4.5 5.5-4.5S13.9 16 14.5 19"/><circle cx="17" cy="9" r="2.6"/><path d="M16.5 14.6c2.2.2 3.7 1.6 4.2 4"/></svg><em>Users</em></span><span data-scr="hotspot" onclick="go('hotspot',this)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10a13 13 0 0 1 18 0M6 13.5a8.5 8.5 0 0 1 12 0M9 17a4 4 0 0 1 6 0"/><circle cx="12" cy="19.6" r="1.3" fill="currentColor" stroke="none"/></svg><em>Hotspot</em></span><span data-scr="report" onclick="go('report',this)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2" transform="translate(-1 0)"/></svg><em>Reports</em></span><span data-scr="more" onclick="go('more',this)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg><em>Settings</em></span></nav>
@@ -553,23 +553,32 @@ async function doLogin(){S.addr=$('addr').value.trim()||'10.10.10.1';S.user=$('u
 function demo(){S.demo=true;enter()}
 function enter(){$('login').style.display='none';$('app').style.display='block';$('nav').style.display='flex';$('themeFab').style.display='inline-flex';
  $('demoBanner').style.display=S.demo?'block':'none';refresh(true);clearInterval(S.timer);S.timer=setInterval(refresh,1000);
- clearInterval(S.pingTimer);pingLines();S.pingTimer=setInterval(pingLines,20000);checkUpdate(false)}
+ clearInterval(S.pingTimer);pingLines();S.pingTimer=setInterval(pingLines,10000);checkUpdate(false)}
 function logout(){clearInterval(S.timer);clearInterval(S.pingTimer);S.pass='';location.reload()}
 function go(n,btn){CUR=n;document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));$('scr-'+n).classList.add('on');
  document.querySelectorAll('.nav span').forEach(b=>b.classList.toggle('on',b.dataset.scr===n));window.scrollTo(0,0);if(n==='home'&&S.lastPaint)paintDemo(S.lastPaint);if(n==='report'){writeReportCache();S.reportFrozen=true}}
-async function pingOne(iface){/* One ICMP target can time out under load while real
- traffic flows (proven 2026-12-17/27) — try 3 targets, any reply = internet.
- ISP ether1 first target 9.9.9.9: only its /32 check route may exist. */
+function lineSrc(iface){const a=((S.data&&S.data.addrs)||[]).find(x=>x.interface===iface);
+ return a?String(a.address||'').split('/')[0]:''}
+async function pingOne(iface){/* 2026-12-29: SIM removed but app showed ping+internet.
+ Probe MUST leave via that line only: interface + that line's own src-address
+ (RouterOS v7 ping has no routing-table; src rules apply to router pings),
+ and only a reply whose host is the target counts. 3 targets, any = internet. */
  const targets=iface==='ether1'?['9.9.9.9','8.8.8.8','1.1.1.1']:['8.8.8.8','9.9.9.9','1.1.1.1'];
- for(const addr of targets){try{const r=await api('POST','tool/ping',{address:addr,count:'2',interface:iface});
- const arr=Array.isArray(r)?r:[];const ms=arr.filter(x=>x.time).map(x=>parseFloat(x.time)).filter(x=>!isNaN(x));
+ const src=lineSrc(iface);
+ for(const addr of targets){try{const body={address:addr,count:'2',interface:iface,interval:'300ms'};
+ if(src)body['src-address']=src;
+ const r=await api('POST','tool/ping',body);
+ const arr=Array.isArray(r)?r:[];const ms=arr.filter(x=>x.time&&(!x.host||x.host===addr)).map(x=>parseFloat(x.time)).filter(x=>!isNaN(x));
  if(ms.length)return Math.round(Math.min(...ms))}catch(e){}}return null}
 async function pingLines(){if(S.demo){S.ping={sim:35,isp:5};return}
  const[a,b]=await Promise.all([pingOne('ether2'),pingOne('ether1')]);
  /* Debounce: red Internet নেই only after 2 full multi-target failures in a
     row, so one loaded moment never flips a working line to dead. */
  [['sim',a],['isp',b]].forEach(([k,v])=>{if(v!==null){S.ping[k]=v;S.pingFail[k]=0}
-  else{S.pingFail[k]++;if(S.pingFail[k]>=2)S.ping[k]=null;else if(S.ping[k]===undefined)S.ping[k]=undefined}})}
+  /* First full failure clears the old green ping at once (checking, not
+     stale internet); second consecutive failure = red Internet নেই.
+     Live traffic still overrides in lineState. */
+  else{S.pingFail[k]++;S.ping[k]=S.pingFail[k]>=2?null:undefined}})}
 function lineState(line){const v=S.ping[line],t=S.traffic[line]||0;
  /* Live user traffic on the line is proof of internet even if ICMP fails.
     400 kbps floor: a dead line still shows small retry/DNS traffic (~100). */
@@ -1366,7 +1375,7 @@ async function pppRemove(name){if(guard())return;const u=S.users.find(x=>x.name=
     const pe=Array.isArray(ps)?ps[0]:null;if(pe){await api('DELETE','ppp/profile/'+pe['.id']);profTxt=' · profile '+prof+'-ও মুছেছে'}}}catch(e){}}
   await refresh(true);toast('🗑 '+name+' Remove হয়েছে'+profTxt)}catch(e){toast('Remove হলো না: '+e.message)}}
 
-/* ===== v2.52 Telegram parity: bulk line/speed + relaxed Reports =====
+/* ===== v2.53 Telegram parity: bulk line/speed + relaxed Reports =====
    Same storage tokens/scripts as single-user actions and Telegram
    (wanmode=, ispK/simK, speedK, owbot-wan / owbot-hsline /
    owbot-wanmode sync), so app and Telegram stay same-to-same.
@@ -1529,7 +1538,7 @@ function applySettings(){document.body.dataset.anim=SETTINGS.anim?'on':'off';doc
  [['setAnim','anim'],['setCompact','compact'],['setLarge','large'],['setAutoUpdate','autoUpdate'],['setConfirm','confirm']].forEach(function(x){var el=document.getElementById(x[0]);if(el)el.classList.toggle('on',!!SETTINGS[x[1]])})}
 function toggleSetting(k){SETTINGS[k]=!SETTINGS[k];try{localStorage.setItem('mcSettings',JSON.stringify(SETTINGS))}catch(e){}applySettings();toast('✅ Setting save হয়েছে')}
 applySettings();
-const APP_VERSION='2.52';let APP_CODE=53;try{if(window.Bridge&&Bridge.appVersionCode)APP_CODE=Bridge.appVersionCode()}catch(e){}
+const APP_VERSION='2.53';let APP_CODE=54;try{if(window.Bridge&&Bridge.appVersionCode)APP_CODE=Bridge.appVersionCode()}catch(e){}
 const UPDATE_URL='https://raw.githubusercontent.com/mojahidrobi21-ctrl/mikrotik-control/main/update.json';
 let UPD=null,UPD_CHECKING=false,UPD_DOWNLOADING=false,UPD_WATCH=null;
 async function checkUpdate(manual){if(!manual&&typeof SETTINGS!=='undefined'&&SETTINGS.autoUpdate===false)return;if(UPD_CHECKING)return;UPD_CHECKING=true;const ls=document.getElementById('loginUpdStatus');const ss=document.getElementById('setUpdStatus');const setUpd=function(t){if(ls)ls.textContent=t;if(ss)ss.textContent=t};if(manual)setUpd('⏳ Update খুঁজছি…');const ctl=('AbortController' in window)?new AbortController():null;const timer=ctl?setTimeout(()=>ctl.abort(),8000):null;try{
@@ -1562,7 +1571,7 @@ const THEME_IDX={aurora:1,ivory:2,neon:3,sunset:4,ocean:5,violet:6,forest:7,crim
 function themeIdx(){return THEME_IDX[document.body.dataset.theme]||1}
 function renderHome(){const el=$('demoHome');if(!el)return;const n=themeIdx(),th=THEMES[n-1];
  el.innerHTML=`<div class="orb o1"></div><div class="orb o2"></div><div class="grain"></div><div class="shine"></div>
-<header><div class="logo"><b>O</b><span class="arcs"><i></i><i></i></span></div><div class="ht"><h2>OpenWRT Control</h2><p>${th[1].replace(/^\d+\.\s/,'')}</p></div><span class="ver" title="Settings / Theme" onclick="go('more')">v2.52</span></header>
+<header><div class="logo"><b>O</b><span class="arcs"><i></i><i></i></span></div><div class="ht"><h2>OpenWRT Control</h2><p>${th[1].replace(/^\d+\.\s/,'')}</p></div><span class="ver" title="Settings / Theme" onclick="go('more')">v2.53</span></header>
 <div class="hero"><div class="hmain"><small id="heroLine"><i class="livedot"></i>ISP POE1 · LIVE</small><b><span id="heroMbps">--</span> <em>Mbps</em></b><span id="heroSub">Internet check হচ্ছে…</span><div class="mini" id="heroTotal">ISP+SIM মোট ↓-- ↑-- KB/s · -- Mbps</div></div>
 <div class="router" title="Refresh" onclick="manualRefresh()"><i></i><i></i><i></i><span class="rled"></span></div></div>
 <div class="status"><div class="st isp" id="ispCard" style="cursor:pointer"><small>${DEMO_ICONS.tower} ISP POE1</small><b id="ispState"><i class="livedot"></i>check হচ্ছে</b><span id="ispMeta">--</span><div class="mini" id="ispSess">Session ↓-- ↑-- · মোট -- MB</div><div class="detail" id="ispDetail"></div></div>
