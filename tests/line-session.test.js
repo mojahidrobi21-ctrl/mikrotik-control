@@ -96,6 +96,15 @@ assert.strictEqual(seg.down, 900000000); // capped, never above raw
 
 // App surfaces use segment, fetch shared router state.
 assert(html.includes("cachedGet('lineSess','file?name=flash/owbot-linesess.txt'"));
-assert(html.includes('fmtDurSec(u.segSecs)'));
-assert(html.includes('hsSeg.down+hsSeg.up'));
+assert(html.includes('dualSessHtml(u.connSecs'));
+assert(html.includes('hsSeg.secs,hsSeg.down,hsSeg.up'));
 console.log('line-session.test.js OK');
+
+// Dual session: connected total + line segment both shown.
+const dualSessHtml = (()=>{ const fmtBytes=v=>Math.round(v/1e6)+' MB';
+  return eval('(' + extract('dualSessHtml').replace(/^function dualSessHtml/,'function') + ')'); })();
+const dh = dualSessHtml(22*3600+32*60, 5240000000, 510000000, 'sim', 720, 820000000, 84000000);
+assert(dh.includes('🔗 Router connected 22h32m0s'));
+assert(dh.includes('🟠 SIM session 12m0s'));
+assert(html.includes('dualSessHtml(u.connSecs,u.rawSessDown'));
+console.log('dual-session OK');

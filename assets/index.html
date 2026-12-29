@@ -425,7 +425,7 @@ body:before{display:none!important}
   <div class="orbit"><div class="logoO">O<small>WI-FI</small></div></div>
   <div class="loginEyebrow">OPENWRT WI-FI</div>
   <div class="loginTitle">OpenWRT Control</div>
-  <div class="small loginSub">v2.51 · password শুধু এই phone-এই থাকবে</div>
+  <div class="small loginSub">v2.52 · password শুধু এই phone-এই থাকবে</div>
   <div class="loginThemeBadge"><i></i><span id="loginThemeName">Theme</span></div>
  </div>
  <div class="loginThemePicker" id="loginThemePicker" aria-label="Theme বাছো"></div>
@@ -460,7 +460,7 @@ body:before{display:none!important}
  <div class="panel"><b style="font-size:18px">📊 User Data Report</b><div class="small">Session total live বাড়ে · 🟠 SIM / 🔵 ISP মোট হিসাব <span id="acctStart">2026-12-16</span> থেকে (router-এ save থাকে, reboot হলেও হারায় না)</div><div id="report"></div></div>
   <div class="panel"><b style="font-size:18px">🔔 Alerts / Log</b><div id="alerts" style="font-size:13px;line-height:1.75;margin-top:8px"></div></div></section>
  <section class="screen" id="scr-more">
-  <div class="panel"><b style="font-size:18px">⬆️ Update</b><div class="small">এখনকার version <b>v2.51</b> · button চাপলেই নতুন update আছে কিনা দেখবে</div>
+  <div class="panel"><b style="font-size:18px">⬆️ Update</b><div class="small">এখনকার version <b>v2.52</b> · button চাপলেই নতুন update আছে কিনা দেখবে</div>
    <button class="btn updBig" onclick="checkUpdate(true)">↻ Update check করো</button>
    <div id="setUpdStatus" class="small" style="text-align:center;margin-top:8px"></div></div>
   <div class="panel"><b style="font-size:18px">⚙️ Settings</b><div class="small">Live speed প্রতি <b>১ সেকেন্ডে</b> বদলাবে (router যত দ্রুত দেয়)</div>
@@ -476,7 +476,7 @@ body:before{display:none!important}
    <div class="act"><button class="btn2" onclick="botRestart('hs')">🔄 Hotspot bot restart</button><button class="btn2" onclick="botRestart('ppp')">🔄 PPPoE bot restart</button></div>
    <div class="act"><button class="btn2" onclick="doBackup()">🗄 Backup এখন নাও</button><button class="btn2" onclick="checkUpdate(true)">⬆️ Update check</button></div>
    <div class="act"><button class="btn2" onclick="logout()">Logout</button></div>
-   <div class="small" style="margin-top:10px">OpenWRT Control v2.51 · Developer: Mujahid</div></div>
+   <div class="small" style="margin-top:10px">OpenWRT Control v2.52 · Developer: Mujahid</div></div>
  </section>
 <nav class="nav" id="nav" style="display:none">
  <span class="on" data-scr="home" onclick="go('home',this)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/></svg><em>Home</em></span><span data-scr="users" onclick="go('users',this)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3 2.8-4.5 5.5-4.5S13.9 16 14.5 19"/><circle cx="17" cy="9" r="2.6"/><path d="M16.5 14.6c2.2.2 3.7 1.6 4.2 4"/></svg><em>Users</em></span><span data-scr="hotspot" onclick="go('hotspot',this)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10a13 13 0 0 1 18 0M6 13.5a8.5 8.5 0 0 1 12 0M9 17a4 4 0 0 1 6 0"/><circle cx="12" cy="19.6" r="1.3" fill="currentColor" stroke="none"/></svg><em>Hotspot</em></span><span data-scr="report" onclick="go('report',this)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2" transform="translate(-1 0)"/></svg><em>Reports</em></span><span data-scr="more" onclick="go('more',this)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg><em>Settings</em></span></nav>
@@ -862,7 +862,7 @@ function userModel(d){const acct=parseAcct(d);const lineSess=parseLineSess(d);co
  return{id:s['.id'],name:s.name,profile:s.profile,comment:s.comment||'',disabled:s.disabled==='true',act,line,mode,carry,
   up:rate[0],down:rate[1],capUp:cap[0],capDown:cap[1],rateIsp,rateSim,color:COLORS[i%COLORS.length],grad:GRADS[i%GRADS.length],
   sessDown:seg?seg.down:sessDown,sessUp:seg?seg.up:sessUp,rawSessDown:sessDown,rawSessUp:sessUp,
-  segSecs:seg?seg.secs:0,segIspDown:seg?seg.ispDown:0,segIspUp:seg?seg.ispUp:0,
+  segSecs:seg?seg.secs:0,connSecs:act?parseDurSec(act.uptime):0,segIspDown:seg?seg.ispDown:0,segIspUp:seg?seg.ispUp:0,
   segSimDown:seg?seg.simDown:0,segSimUp:seg?seg.simUp:0,legBytes:{isp:qIsp?String(qIsp.bytes||'0/0').split('/').map(Number):null,sim:qSim?String(qSim.bytes||'0/0').split('/').map(Number):null},acct:acct[s.name]||null,exp:tok(s.comment,'pexp'),pref}})}
 function daysLeft(exp){if(!exp)return null;const t=new Date(exp.replace(' ','T'));if(isNaN(t))return null;
  return Math.ceil((t-Date.now())/86400000)}
@@ -886,6 +886,9 @@ function hsModeOf(u){const m=tok(u.comment,'wanmode');
 function modePref(mode){return mode==='sim'?'sim':'isp'}
 function modeLabel(mode){return mode==='sim'?'🟠 SIM':mode==='allow'?'🔵🟠 ISP+SIM Allow':'🔵 ISP-only'}
 function carryTxt(carry){return carry==='both'?'🔵🟠 ISP+SIM দুটোই চলছে':carry==='none'?'🔴 Internet নেই':carry==='sim'?'🟠 SIM POE2':'🔵 ISP POE1'}
+/* Dual session (approved demo 2026-12-29): router connected total
+   never resets on line change; line session = current segment. */
+function dualSessHtml(connSecs,rawDown,rawUp,carry,segSecs,segDown,segUp){const dot=carry==='sim'?'🟠':carry==='both'?'🔵🟠':'🔵';const ln=carry==='sim'?'SIM':carry==='both'?'ISP+SIM':'ISP';return '🔗 Router connected '+fmtDurSec(connSecs)+' · ↓'+fmtBytes(rawDown)+' ↑'+fmtBytes(rawUp)+'<br>'+dot+' '+ln+' session '+fmtDurSec(segSecs)+' · ↓'+fmtBytes(segDown)+' ↑'+fmtBytes(segUp)}
 /* Carrying line from live truth. isp-only never SIM; sim falls back to
    ISP when SIM is gone; allow load-balances both (one down => other). */
 function carryOf(mode,c){if(!c.act)return mode==='allow'?'both':mode;
@@ -929,7 +932,7 @@ function userRow(u,scope){const pct=u.capDown?Math.min(100,u.down/u.capDown*100)
  return `<div class="u${isOpen?' open':''}" data-userkey="${esc(key)}" tabindex="0" role="button" aria-expanded="${isOpen}" onclick="toggleDetail('${key}')">
  <div class="av" style="--c:${u.color};--p:${Math.round(pct)}%"><span>${esc(String(u.name).charAt(0).toUpperCase())}</span><i style="${u.act?'':'background:#94a3b8;box-shadow:none'}"></i></div>
  <div class="um"><div class="urow"><b>${esc(u.name)}</b><span class="set"><i class="dot"></i>${lineLbl} · Set ${fmtKBs(cap)}</span></div>
- <small>${u.act?'Session '+fmtBytes(u.sessDown+u.sessUp)+' · '+poe+' · '+fmtDurSec(u.segSecs):'offline · মোট '+fmtBytes(u.sessDown+u.sessUp)}${dead?' · 🔴 Internet নেই':''}${u.disabled?' · BLOCKED':''}</small><div class="bar"><i style="width:${pct}%"></i></div>
+ <small>${u.act?dualSessHtml(u.connSecs,u.rawSessDown,u.rawSessUp,u.carry,u.segSecs,u.sessDown,u.sessUp):'offline · মোট '+fmtBytes(u.sessDown+u.sessUp)}${dead?' · 🔴 Internet নেই':''}${u.disabled?' · BLOCKED':''}</small><div class="bar"><i style="width:${pct}%"></i></div>
  <div class="detail" data-detkey="${esc(key)}" id="det-${key.replace(/[^a-zA-Z0-9]/g,'_')}">${db('isp','ISP-only')}${db('sim','SIM-only')}${db('allow','ISP+SIM Allow')}<button onclick="event.stopPropagation();editSpeed('${esc(u.name)}')">${DEMO_ICONS.speed} Speed</button><button onclick="event.stopPropagation();renewUser('${esc(u.name)}')">Renew</button><button onclick="event.stopPropagation();blockUser('${esc(u.name)}',${u.disabled?'false':'true'})">${u.disabled?'Unblock':'Block'}</button><button onclick="event.stopPropagation();pppRemove('${esc(u.name)}')">Remove</button></div></div>
  <div class="live"><small>↓ LIVE</small><b>${fmtKBs(u.down)}</b></div><span class="chev">${DEMO_ICONS.chev}</span></div>`}
 function toggleDetail(key){const willOpen=!S.open[key];
@@ -1139,11 +1142,11 @@ async function refresh(force){if(document.hidden&&!force)return false;if(S.busy)
    local:null,nowMs:Date.now()}):null;
   const lb=(m,t)=>`<button class="btn2" style="padding:9px${mode===m?';border-color:#4ade80;background:rgba(22,101,52,.4)':''}" onclick="hsLine('${esc(u.name)}','${m}')">${mode===m?'✓ ':''}${t}</button>`;
   return `<div class="row" style="background:${GRADS[i%GRADS.length]};cursor:default;flex-wrap:wrap">${u['.id']?`<label style="display:flex;align-items:center;padding:4px" title="Select"><input type="checkbox" style="width:22px;height:22px;accent-color:#f43f5e" ${S.hsSel[u.name]?'checked':''} onchange="hsSelToggle('${esc(u.name)}',this.checked)"></label>`:''}<div class="ring" style="background:conic-gradient(${COLORS[i%8]},#38bdf8,${COLORS[i%8]})"><img src="router.jpg"><span class="led" style="background:${act?'#4ade80':'#64748b'}"></span></div>
-  <div style="flex:1;min-width:150px"><b>${(u.profile==='ow-trial'||String(u.name).startsWith('T-'))?'🎁 Free trial · '+esc(String(u.name).slice(-8)):esc(u.name)}</b><div class="small" style="color:#e2e8f0">${modeTxt} ✓${act?' · এখন '+carryTxt(hsCarry):''}${hsDead?' · <span class="lineDead">🔴 Internet নেই</span>':''} · 🚀 ${kb} KB/s · ${(kb*8/1000).toFixed(2)} Mbps · ${act?'session '+fmtDurSec(hsSeg.secs)+(act['session-time-left']?' · বাকি '+esc(act['session-time-left']):'')+' · মোট '+fmtBytes(hsSeg.down+hsSeg.up):'offline'}${exp?' · মেয়াদ '+esc(exp)+(dl!=null?' ('+dl+' দিন)':''):''}</div></div>
+  <div style="flex:1;min-width:150px"><b>${(u.profile==='ow-trial'||String(u.name).startsWith('T-'))?'🎁 Free trial · '+esc(String(u.name).slice(-8)):esc(u.name)}</b><div class="small" style="color:#e2e8f0">${modeTxt} ✓${act?' · এখন '+carryTxt(hsCarry):''}${hsDead?' · <span class="lineDead">🔴 Internet নেই</span>':''} · 🚀 ${kb} KB/s · ${(kb*8/1000).toFixed(2)} Mbps · ${act?'<br>'+dualSessHtml(parseDurSec(act.uptime),+act['bytes-out']||0,+act['bytes-in']||0,hsCarry,hsSeg.secs,hsSeg.down,hsSeg.up)+(act['session-time-left']?' · বাকি '+esc(act['session-time-left']):''):'offline'}${exp?' · মেয়াদ '+esc(exp)+(dl!=null?' ('+dl+' দিন)':''):''}</div></div>
   <div style="display:flex;gap:6px;flex-wrap:wrap">${lb('isp','🔵 ISP')}${lb('sim','🟠 SIM')}${lb('allow','🔵🟠 Allow')}<button class="btn2" style="padding:9px" onclick="hsSpeed('${esc(u.name)}')">🚀 Speed KB/s</button><button class="btn2" style="padding:9px" onclick="hsRenew('${esc(u.name)}')">⏰ Renew</button><button class="btn2" style="padding:9px" onclick="hsBlock('${esc(u.name)}',${u.disabled==='true'?'false':'true'})">${u.disabled==='true'?'Unblock':'Block'}</button>${u['.id']?`<button class="btn2" style="padding:9px;background:#7f1d1d" onclick="hsRemove('${esc(u.name)}')">🗑 Remove</button>`:''}</div></div>`}).join('')||'<div class="small">Hotspot user নেই</div>');
  const _repHtml=users.map(u=>`<div class="row" style="background:${u.grad};cursor:default"><div class="ring" style="background:${u.color}"><img src="${imgFor(u.name)}"></div>
-  <div style="flex:1"><b>${esc(u.name)}</b><div class="small" style="color:#e2e8f0">${modeLabel(u.mode)} ✓${u.act?' · এখন '+carryTxt(u.carry):''} · session ${u.act?fmtDurSec(u.segSecs):'offline'} · ⬇ ${fmtBytes(u.sessDown)} ⬆ ${fmtBytes(u.sessUp)}<br>🟠 SIM মোট ⬇ ${u.acct?fmtBytes(u.acct.simDown):'--'} ⬆ ${u.acct?fmtBytes(u.acct.simUp):'--'}<br>🔵 ISP মোট ⬇ ${u.acct?fmtBytes(u.acct.ispDown):'--'} ⬆ ${u.acct?fmtBytes(u.acct.ispUp):'--'}</div></div>
-  <div style="text-align:right"><b>${fmtBytes(u.sessDown+u.sessUp)}</b><div class="small">session total</div></div></div>`).join('');
+  <div style="flex:1"><b>${esc(u.name)}</b><div class="small" style="color:#e2e8f0">${modeLabel(u.mode)} ✓${u.act?' · এখন '+carryTxt(u.carry)+'<br>'+dualSessHtml(u.connSecs,u.rawSessDown,u.rawSessUp,u.carry,u.segSecs,u.sessDown,u.sessUp):' · offline'}<br>🟠 SIM মোট ⬇ ${u.acct?fmtBytes(u.acct.simDown):'--'} ⬆ ${u.acct?fmtBytes(u.acct.simUp):'--'}<br>🔵 ISP মোট ⬇ ${u.acct?fmtBytes(u.acct.ispDown):'--'} ⬆ ${u.acct?fmtBytes(u.acct.ispUp):'--'}</div></div>
+  <div style="text-align:right"><b>${fmtBytes(u.sessDown+u.sessUp)}</b><div class="small">line session total</div></div></div>`).join('');
  const _alHtml=((d.log||[]).slice(-12).reverse().map(l=>`<div>🕐 ${esc(l.time||'')} · ${esc(l.message||'')}</div>`).join('')||'Log পাওয়া যায়নি');
  S.reportCache={poe:_poeHtml,report:_repHtml,alerts:_alHtml,at:new Date()};if(!S.reportFrozen)writeReportCache();renderBulk();
  $('updAt').textContent='update '+new Date().toLocaleTimeString();$('livePill').textContent='● LIVE';
@@ -1363,7 +1366,7 @@ async function pppRemove(name){if(guard())return;const u=S.users.find(x=>x.name=
     const pe=Array.isArray(ps)?ps[0]:null;if(pe){await api('DELETE','ppp/profile/'+pe['.id']);profTxt=' · profile '+prof+'-ও মুছেছে'}}}catch(e){}}
   await refresh(true);toast('🗑 '+name+' Remove হয়েছে'+profTxt)}catch(e){toast('Remove হলো না: '+e.message)}}
 
-/* ===== v2.51 Telegram parity: bulk line/speed + relaxed Reports =====
+/* ===== v2.52 Telegram parity: bulk line/speed + relaxed Reports =====
    Same storage tokens/scripts as single-user actions and Telegram
    (wanmode=, ispK/simK, speedK, owbot-wan / owbot-hsline /
    owbot-wanmode sync), so app and Telegram stay same-to-same.
@@ -1526,7 +1529,7 @@ function applySettings(){document.body.dataset.anim=SETTINGS.anim?'on':'off';doc
  [['setAnim','anim'],['setCompact','compact'],['setLarge','large'],['setAutoUpdate','autoUpdate'],['setConfirm','confirm']].forEach(function(x){var el=document.getElementById(x[0]);if(el)el.classList.toggle('on',!!SETTINGS[x[1]])})}
 function toggleSetting(k){SETTINGS[k]=!SETTINGS[k];try{localStorage.setItem('mcSettings',JSON.stringify(SETTINGS))}catch(e){}applySettings();toast('✅ Setting save হয়েছে')}
 applySettings();
-const APP_VERSION='2.51';let APP_CODE=52;try{if(window.Bridge&&Bridge.appVersionCode)APP_CODE=Bridge.appVersionCode()}catch(e){}
+const APP_VERSION='2.52';let APP_CODE=53;try{if(window.Bridge&&Bridge.appVersionCode)APP_CODE=Bridge.appVersionCode()}catch(e){}
 const UPDATE_URL='https://raw.githubusercontent.com/mojahidrobi21-ctrl/mikrotik-control/main/update.json';
 let UPD=null,UPD_CHECKING=false,UPD_DOWNLOADING=false,UPD_WATCH=null;
 async function checkUpdate(manual){if(!manual&&typeof SETTINGS!=='undefined'&&SETTINGS.autoUpdate===false)return;if(UPD_CHECKING)return;UPD_CHECKING=true;const ls=document.getElementById('loginUpdStatus');const ss=document.getElementById('setUpdStatus');const setUpd=function(t){if(ls)ls.textContent=t;if(ss)ss.textContent=t};if(manual)setUpd('⏳ Update খুঁজছি…');const ctl=('AbortController' in window)?new AbortController():null;const timer=ctl?setTimeout(()=>ctl.abort(),8000):null;try{
@@ -1559,7 +1562,7 @@ const THEME_IDX={aurora:1,ivory:2,neon:3,sunset:4,ocean:5,violet:6,forest:7,crim
 function themeIdx(){return THEME_IDX[document.body.dataset.theme]||1}
 function renderHome(){const el=$('demoHome');if(!el)return;const n=themeIdx(),th=THEMES[n-1];
  el.innerHTML=`<div class="orb o1"></div><div class="orb o2"></div><div class="grain"></div><div class="shine"></div>
-<header><div class="logo"><b>O</b><span class="arcs"><i></i><i></i></span></div><div class="ht"><h2>OpenWRT Control</h2><p>${th[1].replace(/^\d+\.\s/,'')}</p></div><span class="ver" title="Settings / Theme" onclick="go('more')">v2.51</span></header>
+<header><div class="logo"><b>O</b><span class="arcs"><i></i><i></i></span></div><div class="ht"><h2>OpenWRT Control</h2><p>${th[1].replace(/^\d+\.\s/,'')}</p></div><span class="ver" title="Settings / Theme" onclick="go('more')">v2.52</span></header>
 <div class="hero"><div class="hmain"><small id="heroLine"><i class="livedot"></i>ISP POE1 · LIVE</small><b><span id="heroMbps">--</span> <em>Mbps</em></b><span id="heroSub">Internet check হচ্ছে…</span><div class="mini" id="heroTotal">ISP+SIM মোট ↓-- ↑-- KB/s · -- Mbps</div></div>
 <div class="router" title="Refresh" onclick="manualRefresh()"><i></i><i></i><i></i><span class="rled"></span></div></div>
 <div class="status"><div class="st isp" id="ispCard" style="cursor:pointer"><small>${DEMO_ICONS.tower} ISP POE1</small><b id="ispState"><i class="livedot"></i>check হচ্ছে</b><span id="ispMeta">--</span><div class="mini" id="ispSess">Session ↓-- ↑-- · মোট -- MB</div><div class="detail" id="ispDetail"></div></div>
