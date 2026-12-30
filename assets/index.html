@@ -425,7 +425,7 @@ body:before{display:none!important}
   <div class="orbit"><div class="logoO">O<small>WI-FI</small></div></div>
   <div class="loginEyebrow">OPENWRT WI-FI</div>
   <div class="loginTitle">OpenWRT Control</div>
-  <div class="small loginSub">v2.54 · password শুধু এই phone-এই থাকবে</div>
+  <div class="small loginSub">v2.55 · password শুধু এই phone-এই থাকবে</div>
   <div class="loginThemeBadge"><i></i><span id="loginThemeName">Theme</span></div>
  </div>
  <div class="loginThemePicker" id="loginThemePicker" aria-label="Theme বাছো"></div>
@@ -460,7 +460,7 @@ body:before{display:none!important}
  <div class="panel"><b style="font-size:18px">📊 User Data Report</b><div class="small">Session total live বাড়ে · 🟠 SIM / 🔵 ISP মোট হিসাব <span id="acctStart">2026-12-16</span> থেকে (router-এ save থাকে, reboot হলেও হারায় না)</div><div id="report"></div></div>
   <div class="panel"><b style="font-size:18px">🔔 Alerts / Log</b><div id="alerts" style="font-size:13px;line-height:1.75;margin-top:8px"></div></div></section>
  <section class="screen" id="scr-more">
-  <div class="panel"><b style="font-size:18px">⬆️ Update</b><div class="small">এখনকার version <b>v2.54</b> · button চাপলেই নতুন update আছে কিনা দেখবে</div>
+  <div class="panel"><b style="font-size:18px">⬆️ Update</b><div class="small">এখনকার version <b>v2.55</b> · button চাপলেই নতুন update আছে কিনা দেখবে</div>
    <button class="btn updBig" onclick="checkUpdate(true)">↻ Update check করো</button>
    <div id="setUpdStatus" class="small" style="text-align:center;margin-top:8px"></div></div>
   <div class="panel"><b style="font-size:18px">⚙️ Settings</b><div class="small">Live speed প্রতি <b>১ সেকেন্ডে</b> বদলাবে (router যত দ্রুত দেয়)</div>
@@ -476,7 +476,7 @@ body:before{display:none!important}
    <div class="act"><button class="btn2" onclick="botRestart('hs')">🔄 Hotspot bot restart</button><button class="btn2" onclick="botRestart('ppp')">🔄 PPPoE bot restart</button></div>
    <div class="act"><button class="btn2" onclick="doBackup()">🗄 Backup এখন নাও</button><button class="btn2" onclick="checkUpdate(true)">⬆️ Update check</button></div>
    <div class="act"><button class="btn2" onclick="logout()">Logout</button></div>
-   <div class="small" style="margin-top:10px">OpenWRT Control v2.54 · Developer: Mujahid</div></div>
+   <div class="small" style="margin-top:10px">OpenWRT Control v2.55 · Developer: Mujahid</div></div>
  </section>
 <nav class="nav" id="nav" style="display:none">
  <span class="on" data-scr="home" onclick="go('home',this)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/></svg><em>Home</em></span><span data-scr="users" onclick="go('users',this)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3 2.8-4.5 5.5-4.5S13.9 16 14.5 19"/><circle cx="17" cy="9" r="2.6"/><path d="M16.5 14.6c2.2.2 3.7 1.6 4.2 4"/></svg><em>Users</em></span><span data-scr="hotspot" onclick="go('hotspot',this)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10a13 13 0 0 1 18 0M6 13.5a8.5 8.5 0 0 1 12 0M9 17a4 4 0 0 1 6 0"/><circle cx="12" cy="19.6" r="1.3" fill="currentColor" stroke="none"/></svg><em>Hotspot</em></span><span data-scr="report" onclick="go('report',this)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2" transform="translate(-1 0)"/></svg><em>Reports</em></span><span data-scr="more" onclick="go('more',this)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg><em>Settings</em></span></nav>
@@ -511,6 +511,7 @@ function askConfirm(text){try{if(typeof SETTINGS!=='undefined'&&SETTINGS.confirm
 function askPrompt(text,def){return showModal(text,true,def)}
 document.addEventListener('DOMContentLoaded',()=>{$('modalYes').onclick=()=>closeModal($('modalInput').style.display==='block'?$('modalInput').value:true);$('modalNo').onclick=()=>closeModal($('modalInput').style.display==='block'?null:false)});
 function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',4200)}
+function bnExpiry(v){if(!v||v==='pending')return v==='pending'?'প্রথম connect থেকে শুরু হবে':'';const d=new Date(String(v).replace(' ','T'));if(isNaN(d))return v;const bn=n=>String(n).replace(/\d/g,c=>'০১২৩৪৫৬৭৮৯'[c]);const wd=['রবিবার','সোমবার','মঙ্গলবার','বুধবার','বৃহস্পতিবার','শুক্রবার','শনিবার'][d.getDay()];const mo=['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'][d.getMonth()];const h=d.getHours(),part=h<4?'রাত':h<12?'সকাল':h<16?'দুপুর':h<19?'বিকাল':'রাত';return wd+' '+bn(d.getDate())+' '+mo+' '+bn(d.getFullYear())+', '+part+' '+bn(h%12||12)+':'+bn(String(d.getMinutes()).padStart(2,'0'))}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function fmtKBs(kbps){const k=kbps/8;return (k>=100?Math.round(k).toLocaleString():k.toFixed(1))+' KB/s'}
 function fmtBoth(kbps){return fmtKBs(kbps)+' · '+(kbps/1000).toFixed(kbps>=10000?1:2)+' Mbps'}
@@ -1115,7 +1116,7 @@ async function refresh(force){if(document.hidden&&!force)return false;if(S.busy)
  renderUsers('allUsers',users,'all','');
  setHTML('expiryList',users.map(u=>{const dl=daysLeft(u.exp);
   return `<div class="row" style="background:${u.grad};cursor:default"><div class="ring" style="background:${u.color}"><img src="${imgFor(u.name)}"></div>
-  <div style="flex:1"><b>${esc(u.name)}</b><div class="small" style="color:#e2e8f0">${u.exp?'মেয়াদ শেষ '+esc(u.exp):'মেয়াদ set নেই — unlimited'}</div></div>
+  <div style="flex:1"><b>${esc(u.name)}</b><div class="small" style="color:#e2e8f0">${u.exp?'মেয়াদ শেষ '+esc(bnExpiry(u.exp)):'মেয়াদ set নেই — unlimited'}</div></div>
   <b style="color:${dl==null?'#93a4c4':dl<0?'#fca5a5':dl<=3?'#fbbf24':'#4ade80'}">${dl==null?'--':dl<0?'শেষ':dl+' দিন'}</b></div>`}).join(''));
  const r=d.resource,temp=(d.health||[]).find(h=>h.name==='temperature');
  const ramUsed=(+r['total-memory']-+r['free-memory'])/1048576;
@@ -1130,7 +1131,7 @@ async function refresh(force){if(document.hidden&&!force)return false;if(S.busy)
    '<div class="small" style="margin-top:6px">ℹ️ নতুন router connect হলেই serial দিয়ে Telegram Alert আসবে</div>'})();
  const pendRows=String(((d.renewFile||[])[0]||{}).contents||'').split('\n').map(l=>l.split('|')).filter(a=>a.length>=3&&a[0]);
  const rp=document.getElementById('hsRenewPanel');if(rp)rp.style.display=pendRows.length?'block':'none';
- setHTML('hsRenewPending',pendRows.map(a=>{const hu=(d.hsUsers||[]).find(u=>u.name===a[0]),exp=hu?tok(hu.comment,'exp'):'',dur=Math.max(60,+tok(hu?hu.comment:'','dur')||2592000),fmt=t=>{const x=new Date(t);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')+' '+String(x.getHours()).padStart(2,'0')+':'+String(x.getMinutes()).padStart(2,'0')},oe=exp?Date.parse(exp.replace(' ','T')):0,rNext=fmt(Math.max(Date.now(),oe||0)+dur*1000),nNext=fmt(Date.now()+dur*1000);return `<div class="row" style="background:linear-gradient(135deg,#78350f,#92400e);cursor:default;flex-wrap:wrap"><div style="font-size:26px">⏳</div><div style="flex:1;min-width:150px"><b>${esc(a[0])}</b><div class="small" style="color:#fde68a">📱 ${esc(a[1])} · 🕐 ${esc(a[2])}${exp?' · মেয়াদ শেষ '+esc(exp.slice(0,16)):''}<br>✅ Renew Accept করলে পরের মেয়াদ শেষ: <b>${rNext}</b><br>🆕 নতুন মেয়াদ Accept করলে শেষ: <b>${nNext}</b></div></div><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn" style="padding:9px" onclick="hsRenewAccept('${esc(a[0])}','a')">✅ Accept Renew</button><button class="btn2" style="padding:9px" onclick="hsRenewAccept('${esc(a[0])}','n')">🆕 নতুন মেয়াদ</button><button class="btn2" style="padding:9px;background:#7f1d1d" onclick="hsRenewAccept('${esc(a[0])}','r')">❌ Reject</button></div></div>`}).join(''));
+ setHTML('hsRenewPending',pendRows.map(a=>{const hu=(d.hsUsers||[]).find(u=>u.name===a[0]),exp=hu?tok(hu.comment,'exp'):'',dur=Math.max(60,+tok(hu?hu.comment:'','dur')||2592000),fmt=t=>{const x=new Date(t);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')+' '+String(x.getHours()).padStart(2,'0')+':'+String(x.getMinutes()).padStart(2,'0')},oe=exp?Date.parse(exp.replace(' ','T')):0,rNext=fmt(Math.max(Date.now(),oe||0)+dur*1000),nNext=fmt(Date.now()+dur*1000);return `<div class="row" style="background:linear-gradient(135deg,#78350f,#92400e);cursor:default;flex-wrap:wrap"><div style="font-size:26px">⏳</div><div style="flex:1;min-width:150px"><b>${esc(a[0])}</b><div class="small" style="color:#fde68a">📱 ${esc(a[1])} · 🕐 ${esc(a[2])}${exp?' · মেয়াদ শেষ '+esc(bnExpiry(exp)):''}<br>✅ Renew Accept করলে পরের মেয়াদ শেষ: <b>${bnExpiry(rNext)}</b><br>🆕 নতুন মেয়াদ Accept করলে শেষ: <b>${bnExpiry(nNext)}</b></div></div><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn" style="padding:9px" onclick="hsRenewAccept('${esc(a[0])}','a')">✅ Accept Renew</button><button class="btn2" style="padding:9px" onclick="hsRenewAccept('${esc(a[0])}','n')">🆕 নতুন মেয়াদ</button><button class="btn2" style="padding:9px;background:#7f1d1d" onclick="hsRenewAccept('${esc(a[0])}','r')">❌ Reject</button></div></div>`}).join(''));
  setHTML('hsZone',zoneRows);
  const hsAll=[...(d.hsUsers||[])];
  (d.hsActive||[]).forEach(a=>{if(a.user&&!hsAll.some(u=>u.name===a.user))hsAll.push({name:a.user,profile:'ow-trial',comment:'',disabled:'false'})});
@@ -1151,7 +1152,7 @@ async function refresh(force){if(document.hidden&&!force)return false;if(S.busy)
    local:null,nowMs:Date.now()}):null;
   const lb=(m,t)=>`<button class="btn2" style="padding:9px${mode===m?';border-color:#4ade80;background:rgba(22,101,52,.4)':''}" onclick="hsLine('${esc(u.name)}','${m}')">${mode===m?'✓ ':''}${t}</button>`;
   return `<div class="row" style="background:${GRADS[i%GRADS.length]};cursor:default;flex-wrap:wrap">${u['.id']?`<label style="display:flex;align-items:center;padding:4px" title="Select"><input type="checkbox" style="width:22px;height:22px;accent-color:#f43f5e" ${S.hsSel[u.name]?'checked':''} onchange="hsSelToggle('${esc(u.name)}',this.checked)"></label>`:''}<div class="ring" style="background:conic-gradient(${COLORS[i%8]},#38bdf8,${COLORS[i%8]})"><img src="router.jpg"><span class="led" style="background:${act?'#4ade80':'#64748b'}"></span></div>
-  <div style="flex:1;min-width:150px"><b>${(u.profile==='ow-trial'||String(u.name).startsWith('T-'))?'🎁 Free trial · '+esc(String(u.name).slice(-8)):esc(u.name)}</b><div class="small" style="color:#e2e8f0">${modeTxt} ✓${act?' · এখন '+carryTxt(hsCarry):''}${hsDead?' · <span class="lineDead">🔴 Internet নেই</span>':''} · 🚀 ${kb} KB/s · ${(kb*8/1000).toFixed(2)} Mbps · ${act?'<br>'+dualSessHtml(parseDurSec(act.uptime),+act['bytes-out']||0,+act['bytes-in']||0,hsCarry,hsSeg.secs,hsSeg.down,hsSeg.up)+(act['session-time-left']?' · বাকি '+esc(act['session-time-left']):''):'offline'}${exp?' · মেয়াদ '+esc(exp)+(dl!=null?' ('+dl+' দিন)':''):''}</div></div>
+  <div style="flex:1;min-width:150px"><b>${(u.profile==='ow-trial'||String(u.name).startsWith('T-'))?'🎁 Free trial · '+esc(String(u.name).slice(-8)):esc(u.name)}</b><div class="small" style="color:#e2e8f0">${modeTxt} ✓${act?' · এখন '+carryTxt(hsCarry):''}${hsDead?' · <span class="lineDead">🔴 Internet নেই</span>':''} · 🚀 ${kb} KB/s · ${(kb*8/1000).toFixed(2)} Mbps · ${act?'<br>'+dualSessHtml(parseDurSec(act.uptime),+act['bytes-out']||0,+act['bytes-in']||0,hsCarry,hsSeg.secs,hsSeg.down,hsSeg.up)+(act['session-time-left']?' · বাকি '+esc(act['session-time-left']):''):'offline'}${exp?' · মেয়াদ শেষ '+esc(bnExpiry(exp))+(dl!=null?' ('+dl+' দিন)':''):''}</div></div>
   <div style="display:flex;gap:6px;flex-wrap:wrap">${lb('isp','🔵 ISP')}${lb('sim','🟠 SIM')}${lb('allow','🔵🟠 Allow')}<button class="btn2" style="padding:9px" onclick="hsSpeed('${esc(u.name)}')">🚀 Speed KB/s</button><button class="btn2" style="padding:9px" onclick="hsRenew('${esc(u.name)}','r')">🔄 Renew</button><button class="btn2" style="padding:9px" onclick="hsRenew('${esc(u.name)}','n')">🆕 নতুন মেয়াদ</button><button class="btn2" style="padding:9px" onclick="hsBlock('${esc(u.name)}',${u.disabled==='true'?'false':'true'})">${u.disabled==='true'?'Unblock':'Block'}</button>${u['.id']?`<button class="btn2" style="padding:9px;background:#7f1d1d" onclick="hsRemove('${esc(u.name)}')">🗑 Remove</button>`:''}</div></div>`}).join('')||'<div class="small">Hotspot user নেই</div>');
  const _repHtml=users.map(u=>`<div class="row" style="background:${u.grad};cursor:default"><div class="ring" style="background:${u.color}"><img src="${imgFor(u.name)}"></div>
   <div style="flex:1"><b>${esc(u.name)}</b><div class="small" style="color:#e2e8f0">${modeLabel(u.mode)} ✓${u.act?' · এখন '+carryTxt(u.carry)+'<br>'+dualSessHtml(u.connSecs,u.rawSessDown,u.rawSessUp,u.carry,u.segSecs,u.sessDown,u.sessUp):' · offline'}<br>🟠 SIM মোট ⬇ ${u.acct?fmtBytes(u.acct.simDown):'--'} ⬆ ${u.acct?fmtBytes(u.acct.simUp):'--'}<br>🔵 ISP মোট ⬇ ${u.acct?fmtBytes(u.acct.ispDown):'--'} ⬆ ${u.acct?fmtBytes(u.acct.ispUp):'--'}</div></div>
@@ -1330,12 +1331,12 @@ async function hsRenew(name,mode){if(guard())return;const u=S.data.hsUsers.find(
  const secs=parseValiditySecs(v);if(!secs||secs<60){toast('সময় ঠিক হয়নি — যেমন 2m, 12h, 31d, 1mo, 1y');return}
  try{await exec(':global oHsLineData; :set oHsLineData "hl_x_'+(isNew?'n':'r')+'_'+secs+'_'+name.replace(/["\\]/g,'')+'"; /system script run owbot-hsline');
   await refresh(true);const now=S.data.hsUsers.find(x=>x.name===name);
-  toast('✅ '+name+' '+(isNew?'🆕 নতুন মেয়াদ (এখন থেকে)':'🔄 Renew (আগের মেয়াদ থেকে)')+' — মেয়াদ শেষ '+(now?tok(now.comment,'exp'):'?'))}catch(e){toast('হলো না: '+e.message)}}
+  toast('✅ '+name+' '+(isNew?'🆕 নতুন মেয়াদ (এখন থেকে)':'🔄 Renew (আগের মেয়াদ থেকে)')+' — মেয়াদ শেষ '+bnExpiry(now?tok(now.comment,'exp'):''))}catch(e){toast('হলো না: '+e.message)}}
 async function hsRenewAccept(name,act){if(guard())return;
  const lbl=act==='a'?'✅ Accept Renew (আগের মেয়াদ থেকে)':act==='n'?'🆕 Accept নতুন মেয়াদ (এখন থেকে)':'❌ Reject';
  if(!await askConfirm(name+' — '+lbl+' করবে?'))return;
  try{await exec(':global oRnMode; :set oRnMode "callback"; :global oRnCb; :set oRnCb "rn_'+act+'_'+name.replace(/["\\]/g,'')+'"; /system script run owbot-renew');
-  await refresh(true);const nu=(S.data.hsUsers||[]).find(u=>u.name===name),nexp=nu?tok(nu.comment,'exp'):'';toast(act==='r'?'❌ Reject হয়েছে':'✅ Accept হয়েছে — পরের মেয়াদ শেষ '+(nexp?nexp.slice(0,16):'')+' · device-এ internet চালু হবে')}catch(e){toast('হলো না: '+e.message)}}
+  await refresh(true);const nu=(S.data.hsUsers||[]).find(u=>u.name===name),nexp=nu?tok(nu.comment,'exp'):'';toast(act==='r'?'❌ Reject হয়েছে':'✅ Accept হয়েছে — পরের মেয়াদ শেষ '+(nexp?bnExpiry(nexp):'')+' · device-এ internet চালু হবে')}catch(e){toast('হলো না: '+e.message)}}
 async function hsBlock(name,block){if(guard())return;const u=S.data.hsUsers.find(x=>x.name===name);
  if(!await askConfirm(name+(block?'-কে Block করবে?':'-কে Unblock করবে?')))return;
  try{await api('PATCH','ip/hotspot/user/'+u['.id'],{disabled:block?'yes':'no'});if(block){const a=(S.data.hsActive||[]).find(x=>x.user===name);if(a)await api('DELETE','ip/hotspot/active/'+a['.id']).catch(()=>{})}await refresh(true);toast('✅ হয়ে গেছে')}catch(e){toast('হলো না: '+e.message)}}
@@ -1379,7 +1380,7 @@ async function pppRemove(name){if(guard())return;const u=S.users.find(x=>x.name=
     const pe=Array.isArray(ps)?ps[0]:null;if(pe){await api('DELETE','ppp/profile/'+pe['.id']);profTxt=' · profile '+prof+'-ও মুছেছে'}}}catch(e){}}
   await refresh(true);toast('🗑 '+name+' Remove হয়েছে'+profTxt)}catch(e){toast('Remove হলো না: '+e.message)}}
 
-/* ===== v2.54 Telegram parity: bulk line/speed + relaxed Reports =====
+/* ===== v2.55 Telegram parity: bulk line/speed + relaxed Reports =====
    Same storage tokens/scripts as single-user actions and Telegram
    (wanmode=, ispK/simK, speedK, owbot-wan / owbot-hsline /
    owbot-wanmode sync), so app and Telegram stay same-to-same.
@@ -1542,7 +1543,7 @@ function applySettings(){document.body.dataset.anim=SETTINGS.anim?'on':'off';doc
  [['setAnim','anim'],['setCompact','compact'],['setLarge','large'],['setAutoUpdate','autoUpdate'],['setConfirm','confirm']].forEach(function(x){var el=document.getElementById(x[0]);if(el)el.classList.toggle('on',!!SETTINGS[x[1]])})}
 function toggleSetting(k){SETTINGS[k]=!SETTINGS[k];try{localStorage.setItem('mcSettings',JSON.stringify(SETTINGS))}catch(e){}applySettings();toast('✅ Setting save হয়েছে')}
 applySettings();
-const APP_VERSION='2.54';let APP_CODE=55;try{if(window.Bridge&&Bridge.appVersionCode)APP_CODE=Bridge.appVersionCode()}catch(e){}
+const APP_VERSION='2.55';let APP_CODE=56;try{if(window.Bridge&&Bridge.appVersionCode)APP_CODE=Bridge.appVersionCode()}catch(e){}
 const UPDATE_URL='https://raw.githubusercontent.com/mojahidrobi21-ctrl/mikrotik-control/main/update.json';
 let UPD=null,UPD_CHECKING=false,UPD_DOWNLOADING=false,UPD_WATCH=null;
 async function checkUpdate(manual){if(!manual&&typeof SETTINGS!=='undefined'&&SETTINGS.autoUpdate===false)return;if(UPD_CHECKING)return;UPD_CHECKING=true;const ls=document.getElementById('loginUpdStatus');const ss=document.getElementById('setUpdStatus');const setUpd=function(t){if(ls)ls.textContent=t;if(ss)ss.textContent=t};if(manual)setUpd('⏳ Update খুঁজছি…');const ctl=('AbortController' in window)?new AbortController():null;const timer=ctl?setTimeout(()=>ctl.abort(),8000):null;try{
@@ -1575,7 +1576,7 @@ const THEME_IDX={aurora:1,ivory:2,neon:3,sunset:4,ocean:5,violet:6,forest:7,crim
 function themeIdx(){return THEME_IDX[document.body.dataset.theme]||1}
 function renderHome(){const el=$('demoHome');if(!el)return;const n=themeIdx(),th=THEMES[n-1];
  el.innerHTML=`<div class="orb o1"></div><div class="orb o2"></div><div class="grain"></div><div class="shine"></div>
-<header><div class="logo"><b>O</b><span class="arcs"><i></i><i></i></span></div><div class="ht"><h2>OpenWRT Control</h2><p>${th[1].replace(/^\d+\.\s/,'')}</p></div><span class="ver" title="Settings / Theme" onclick="go('more')">v2.54</span></header>
+<header><div class="logo"><b>O</b><span class="arcs"><i></i><i></i></span></div><div class="ht"><h2>OpenWRT Control</h2><p>${th[1].replace(/^\d+\.\s/,'')}</p></div><span class="ver" title="Settings / Theme" onclick="go('more')">v2.55</span></header>
 <div class="hero"><div class="hmain"><small id="heroLine"><i class="livedot"></i>ISP POE1 · LIVE</small><b><span id="heroMbps">--</span> <em>Mbps</em></b><span id="heroSub">Internet check হচ্ছে…</span><div class="mini" id="heroTotal">ISP+SIM মোট ↓-- ↑-- KB/s · -- Mbps</div></div>
 <div class="router" title="Refresh" onclick="manualRefresh()"><i></i><i></i><i></i><span class="rled"></span></div></div>
 <div class="status"><div class="st isp" id="ispCard" style="cursor:pointer"><small>${DEMO_ICONS.tower} ISP POE1</small><b id="ispState"><i class="livedot"></i>check হচ্ছে</b><span id="ispMeta">--</span><div class="mini" id="ispSess">Session ↓-- ↑-- · মোট -- MB</div><div class="detail" id="ispDetail"></div></div>
