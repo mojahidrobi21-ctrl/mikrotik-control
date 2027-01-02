@@ -14,4 +14,8 @@ assert(!s.includes('flash/ow-speedtest.txt'),'shared result file gone');
 assert(s.includes("const head='RUN:'+token"),'run token check');
 assert(s.includes('delete S.poeSpeed[outId]'),'own card cleared at start');
 assert(s.includes("k==='ispSpeedOut'?'isp'"),'restore validates own line');
+assert(s.includes('/system script run owbot-speed-app'),'router wrapper script, no nested-quote exec');
+assert(!s.includes(':execute "'),'no nested quoted execute (v2.61 stuck bug)');
+assert(s.includes("c==='RUNNING:'+token"),'started check');
+assert(s.includes('test শুরু হয়নি'),'early error instead of stuck bar');
 console.log('speed result ok');

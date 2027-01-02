@@ -141,7 +141,7 @@ body[data-large=on]{font-size:17px}body[data-large=on] .small{font-size:13.5px}b
 .dp .speedbtn:active{transform:scale(.97)}.dp .speedbtn:disabled{opacity:.75;cursor:wait}
 .dp .speedres{display:none;margin-top:8px;font-size:12.5px;line-height:1.55;background:#0003;border-radius:12px;padding:8px;text-align:center;white-space:pre-line}
 .dp .speedres.show{display:block}
-.dp .speedbar{height:6px;background:#ffffff2a;border-radius:99px;overflow:hidden;margin-top:7px}.dp .speedbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#38bdf8,#a855f7);border-radius:99px;animation:speedfill 25s linear forwards}
+.dp .speedbar{height:6px;background:#ffffff2a;border-radius:99px;overflow:hidden;margin-top:7px}.dp .speedbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#38bdf8,#a855f7);border-radius:99px;animation:speedfill 90s linear forwards}
 @keyframes speedfill{to{width:92%}}
 .dp .lanrefresh:active{transform:scale(.98)}
 .dp .isp b{color:#7dd3fc}
@@ -1588,10 +1588,13 @@ async function lineSpeedTest(which,outId,btn){if(guard())return;if(S.speedTestin
  const out=$(outId||'speedTestOut');const file='flash/ow-speedtest-'+which+'.txt';const token=Date.now().toString(36)+Math.floor(Math.random()*1e6).toString(36);
  if(outId&&S.poeSpeed)delete S.poeSpeed[outId];
  S.speedTesting=true;if(btn){btn.disabled=true;btn.textContent='⏳ টেস্ট হচ্ছে…'}out.classList.add('show');out.innerHTML='⏳ '+lbl+' test চলছে… MikroTik মাপছে, একটু অপেক্ষা করো<div class="speedbar"><i></i></div>';
- try{await exec(':if ([:len [/file find name="'+file+'"]]=0) do={/file print file="'+file+'"}; :delay 300ms; /file set [find name="'+file+'"] contents="RUNNING:'+token+'"; :global oSpData; :set oSpData "st_'+which+'"; :global oSpKind; :set oSpKind "app"; :execute ":global oSpTxt; /system script run owbot-speed; :do { /file set [find name=\"'+file+'\"] contents=(\"RUN:'+token+'\\n\" . \$oSpTxt) } on-error={}"');
+ try{await exec(':global oSpAppWhich; :set oSpAppWhich "'+which+'"; :global oSpAppToken; :set oSpAppToken "'+token+'"; :execute { /system script run owbot-speed-app }');
+  let started=false;
   for(let i=0;i<60;i++){await new Promise(r=>setTimeout(r,3000));
    const f=await api('GET','file?name='+file).catch(()=>null);
    const c=f&&f[0]?String(f[0].contents||''):'';const head='RUN:'+token+'\n';
+   if(c==='RUNNING:'+token)started=true;
+   if(!started&&i>=4){out.textContent='⚠️ Router-এ test শুরু হয়নি — আবার Speed Test চাপো';S.speedTesting=false;if(btn){btn.disabled=false;btn.textContent='🚀 Speed Test'}return}
    if(c.startsWith(head)){const body=c.slice(head.length);
     if(speedResultOk(which,body)){const txt=body.replace(/([0-9]+(?:\.[0-9]+)?) KB\/s/g,(m,n)=>m+' · '+(parseFloat(n)*8/1000).toFixed(1)+' Mbps');out.textContent=txt;if(outId){S.poeSpeed=S.poeSpeed||{};S.poeSpeed[outId]=txt}S.speedTesting=false;if(btn){btn.disabled=false;btn.textContent='🚀 আবার Speed Test'}toast('✅ Speed test শেষ');return}
     out.textContent='⚠️ ভুল line-এর result এসেছে, নেওয়া হয়নি — আবার test করো';S.speedTesting=false;if(btn){btn.disabled=false;btn.textContent='🚀 Speed Test'}return}}
@@ -1606,7 +1609,7 @@ function applySettings(){document.body.dataset.anim=SETTINGS.anim?'on':'off';doc
  [['setAnim','anim'],['setCompact','compact'],['setLarge','large'],['setAutoUpdate','autoUpdate'],['setConfirm','confirm']].forEach(function(x){var el=document.getElementById(x[0]);if(el)el.classList.toggle('on',!!SETTINGS[x[1]])})}
 function toggleSetting(k){SETTINGS[k]=!SETTINGS[k];try{localStorage.setItem('mcSettings',JSON.stringify(SETTINGS))}catch(e){}applySettings();toast('✅ Setting save হয়েছে')}
 applySettings();
-const APP_VERSION='2.61';let APP_CODE=62;try{if(window.Bridge&&Bridge.appVersionCode)APP_CODE=Bridge.appVersionCode()}catch(e){}
+const APP_VERSION='2.62';let APP_CODE=63;try{if(window.Bridge&&Bridge.appVersionCode)APP_CODE=Bridge.appVersionCode()}catch(e){}
 const UPDATE_URL='https://raw.githubusercontent.com/mojahidrobi21-ctrl/mikrotik-control/main/update.json';
 let UPD=null,UPD_CHECKING=false,UPD_DOWNLOADING=false,UPD_WATCH=null;
 async function checkUpdate(manual){if(!manual&&typeof SETTINGS!=='undefined'&&SETTINGS.autoUpdate===false)return;if(UPD_CHECKING)return;UPD_CHECKING=true;const ls=document.getElementById('loginUpdStatus');const ss=document.getElementById('setUpdStatus');const setUpd=function(t){if(ls)ls.textContent=t;if(ss)ss.textContent=t};if(manual)setUpd('⏳ Update খুঁজছি…');const ctl=('AbortController' in window)?new AbortController():null;const timer=ctl?setTimeout(()=>ctl.abort(),8000):null;try{

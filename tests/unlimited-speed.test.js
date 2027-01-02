@@ -1,6 +1,6 @@
 const fs=require('fs'),assert=require('assert'),vm=require('vm');
 const html=fs.readFileSync(__dirname+'/../assets/index.html','utf8');
-['♾️ Unlimited','async function askSpeed(','fmtCap','fmtBothCap','ISP-','Unlimited','lineSpeedTest','owbot-speed','st_','Line Speed Test'].forEach(x=>assert(html.includes(x),'missing '+x));
+['♾️ Unlimited','async function askSpeed(','fmtCap','fmtBothCap','ISP-','Unlimited','lineSpeedTest','owbot-speed-app','oSpAppWhich','Line Speed Test'].forEach(x=>assert(html.includes(x),'missing '+x));
 // parseSpeedKB behaviour
 const m=html.match(/function bnNum[^\n]*\n[\s\S]*?return downK>0&&upK>0\?\[upK,downK\]:null\}/);
 assert(m,'parseSpeedKB extract');

@@ -9,5 +9,5 @@ assert(s.includes('S.ping[k]=S.pingFail[k]>=2?null:undefined'),'stale ping clear
 assert(s.includes('setInterval(pingLines,10000)'),'10s probe');
 // traffic override retained, version bumped
 assert(s.includes('t>=400'),'traffic override');
-assert(s.includes("APP_VERSION='2.61'")&&s.includes('APP_CODE=62'),'v2.56');
+assert(s.includes("APP_VERSION='2.62'")&&s.includes('APP_CODE=63'),'v2.56');
 console.log('internet-truth ok');
