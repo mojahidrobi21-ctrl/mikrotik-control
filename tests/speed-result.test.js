@@ -18,4 +18,6 @@ assert(s.includes('/system script run owbot-speed-app'),'router wrapper script, 
 assert(!s.includes(':execute "'),'no nested quoted execute (v2.61 stuck bug)');
 assert(s.includes("c==='RUNNING:'+token"),'started check');
 assert(s.includes('test শুরু হয়নি'),'early error instead of stuck bar');
+assert(s.includes('৮০ MB'),'multi-server data warning');
+assert(s.includes("APP_VERSION='2.63'"),'v2.63');
 console.log('speed result ok');

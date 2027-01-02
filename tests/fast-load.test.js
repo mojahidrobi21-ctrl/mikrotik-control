@@ -13,5 +13,5 @@ assert(s.includes("setTimeout(()=>{pingLines();checkUpdate(false)},2500)"),'ping
 // hotspot without internet: router calls bound to WiFi network
 assert(java.includes('TRANSPORT_WIFI')&&java.includes('n.openConnection'),'wifi-bound router calls');
 assert(man.includes('ACCESS_NETWORK_STATE'),'network state permission');
-assert(s.includes("APP_VERSION='2.62'")&&s.includes('APP_CODE=63'),'v2.58');
+assert(s.includes("APP_VERSION='2.63'")&&s.includes('APP_CODE=64'),'v2.58');
 console.log('fast-load ok');

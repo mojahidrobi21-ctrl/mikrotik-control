@@ -485,7 +485,7 @@ body:before{display:none!important}
   </div>
   <div class="panel"><b style="font-size:18px">🎨 Theme বাছো</b><div class="small">যখন যেটা মন চায় select করো — সাথে সাথে বদলাবে, save থাকবে</div><div class="themeGrid" id="themeGrid"></div></div>
   <div class="panel"><b style="font-size:18px">🖥️ Router অবস্থা</b><div id="routerHealth" style="line-height:1.95;margin-top:8px"></div></div>
-  <div class="panel"><b style="font-size:18px">🚀 Line Speed Test</b><div class="small" style="margin:6px 0">MikroTik নিজে test করবে — কোনো cap নেই, line-এর সর্বোচ্চ speed দেখাবে। প্রতি test-এ প্রায় ৪৩ MB data খরচ হবে।</div>
+  <div class="panel"><b style="font-size:18px">🚀 Line Speed Test</b><div class="small" style="margin:6px 0">MikroTik নিজে test করবে — কোনো cap নেই, line-এর সর্বোচ্চ speed দেখাবে। প্রতি test-এ প্রায় ৮০ MB data খরচ হবে। অনেক server দিয়ে মাপা হয়, তাই আসল speed-এর কাছাকাছি দেখায়।</div>
    <div class="act"><button class="btn2" onclick="lineSpeedTest('isp')">🔵 ISP test</button><button class="btn2" onclick="lineSpeedTest('sim')">🟠 SIM test</button><button class="btn2" onclick="lineSpeedTest('both')">⚡ দুটোই</button></div>
    <div id="speedTestOut" style="white-space:pre-line;line-height:1.8;margin-top:8px"></div></div>
   <div class="panel"><b style="font-size:18px">🛡️ Bot / Backup</b>
@@ -1609,7 +1609,7 @@ function applySettings(){document.body.dataset.anim=SETTINGS.anim?'on':'off';doc
  [['setAnim','anim'],['setCompact','compact'],['setLarge','large'],['setAutoUpdate','autoUpdate'],['setConfirm','confirm']].forEach(function(x){var el=document.getElementById(x[0]);if(el)el.classList.toggle('on',!!SETTINGS[x[1]])})}
 function toggleSetting(k){SETTINGS[k]=!SETTINGS[k];try{localStorage.setItem('mcSettings',JSON.stringify(SETTINGS))}catch(e){}applySettings();toast('✅ Setting save হয়েছে')}
 applySettings();
-const APP_VERSION='2.62';let APP_CODE=63;try{if(window.Bridge&&Bridge.appVersionCode)APP_CODE=Bridge.appVersionCode()}catch(e){}
+const APP_VERSION='2.63';let APP_CODE=64;try{if(window.Bridge&&Bridge.appVersionCode)APP_CODE=Bridge.appVersionCode()}catch(e){}
 const UPDATE_URL='https://raw.githubusercontent.com/mojahidrobi21-ctrl/mikrotik-control/main/update.json';
 let UPD=null,UPD_CHECKING=false,UPD_DOWNLOADING=false,UPD_WATCH=null;
 async function checkUpdate(manual){if(!manual&&typeof SETTINGS!=='undefined'&&SETTINGS.autoUpdate===false)return;if(UPD_CHECKING)return;UPD_CHECKING=true;const ls=document.getElementById('loginUpdStatus');const ss=document.getElementById('setUpdStatus');const setUpd=function(t){if(ls)ls.textContent=t;if(ss)ss.textContent=t};if(manual)setUpd('⏳ Update খুঁজছি…');const ctl=('AbortController' in window)?new AbortController():null;const timer=ctl?setTimeout(()=>ctl.abort(),8000):null;try{
