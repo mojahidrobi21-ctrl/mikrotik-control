@@ -8,4 +8,8 @@ const parseLan=eval(s.match(/function lanMbps[\s\S]*?\nfunction lanView/)[0].rep
 assert.strictEqual(parseLan('100Mbps'),100);
 assert.strictEqual(parseLan('1Gbps'),1000);
 assert.strictEqual(parseLan('--'),null);
+assert(s.includes('poeSpeedTest(event,\'isp\')')&&s.includes('poeSpeedTest(event,\'sim\')'));
+assert(s.includes('id="ispSpeedOut"')&&s.includes('id="simSpeedOut"'));
+assert(s.includes('🚀 Speed Test')&&s.includes("lineSpeedTest(which,which+'SpeedOut'"));
+assert(s.includes("onclick=\"lineSpeedTest('isp')\"")&&s.includes('id="speedTestOut"'),'settings speed test kept');
 console.log('lan connectivity ok');
