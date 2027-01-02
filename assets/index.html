@@ -473,7 +473,7 @@ body:before{display:none!important}
  <div class="panel"><b style="font-size:18px">📊 User Data Report</b><div class="small">Session total live বাড়ে · 🟠 SIM / 🔵 ISP মোট হিসাব <span id="acctStart">2026-12-16</span> থেকে (router-এ save থাকে, reboot হলেও হারায় না)</div><div id="report"></div></div>
   <div class="panel"><b style="font-size:18px">🔔 Alerts / Log</b><div id="alerts" style="font-size:13px;line-height:1.75;margin-top:8px"></div></div></section>
  <section class="screen" id="scr-more">
-  <div class="panel"><b style="font-size:18px">⬆️ Update</b><div class="small">এখনকার version <b>v2.59</b> · button চাপলেই নতুন update আছে কিনা দেখবে</div>
+  <div class="panel"><b style="font-size:18px">⬆️ Update</b><div class="small">এখনকার version <b>v2.64</b> · button চাপলেই নতুন update আছে কিনা দেখবে</div>
    <button class="btn updBig" onclick="checkUpdate(true)">↻ Update check করো</button>
    <div id="setUpdStatus" class="small" style="text-align:center;margin-top:8px"></div></div>
   <div class="panel"><b style="font-size:18px">⚙️ Settings</b><div class="small">Live speed প্রতি <b>১ সেকেন্ডে</b> বদলাবে (router যত দ্রুত দেয়)</div>
@@ -979,7 +979,7 @@ function userRow(u,scope){const pct=u.capDown?Math.min(100,u.down/u.capDown*100)
  return `<div class="u${isOpen?' open':''}" data-userkey="${esc(key)}" tabindex="0" role="button" aria-expanded="${isOpen}" onclick="toggleDetail('${key}')">
  <div class="av" style="--c:${u.color};--p:${Math.round(pct)}%"><span>${esc(String(u.name).charAt(0).toUpperCase())}</span><i style="${u.act?'':'background:#94a3b8;box-shadow:none'}"></i></div>
  <div class="um"><div class="urow"><b>${esc(u.name)}</b><span class="set"><i class="dot"></i>${lineLbl} · Set ${fmtCap(cap)}</span></div>
- <small>${u.act?dualSessHtml(u.connSecs,u.rawSessDown,u.rawSessUp,u.carry,u.segSecs,u.sessDown,u.sessUp):'offline · মোট '+fmtBytes(u.sessDown+u.sessUp)}${dead?' · 🔴 Internet নেই':''}${u.disabled?' · BLOCKED':''}</small><div class="bar"><i style="width:${pct}%"></i></div>
+ <small>${u.act?dualSessHtml(u.connSecs,u.rawSessDown,u.rawSessUp,u.carry,u.segSecs,u.sessDown,u.sessUp):'offline · মোট '+fmtBytes(u.sessDown+u.sessUp)}${dead?' · 🔴 Internet নেই':''}${u.disabled?' · BLOCKED':''}${u.exp?' · মেয়াদ শেষ '+esc(bnExpiry(u.exp)):''}</small><div class="bar"><i style="width:${pct}%"></i></div><div style="display:flex;gap:6px;margin-top:6px"><button class="btn2" style="padding:8px 12px" onclick="event.stopPropagation();renewUser('${esc(u.name)}','r')">🔄 Renew</button><button class="btn2" style="padding:8px 12px" onclick="event.stopPropagation();renewUser('${esc(u.name)}','n')">🆕 নতুন মেয়াদ</button></div>
  <div class="detail" data-detkey="${esc(key)}" id="det-${key.replace(/[^a-zA-Z0-9]/g,'_')}">${db('isp','ISP-only')}${db('sim','SIM-only')}${db('allow','ISP+SIM Allow')}<button onclick="event.stopPropagation();editSpeed('${esc(u.name)}')">${DEMO_ICONS.speed} Speed</button><button onclick="event.stopPropagation();renewUser('${esc(u.name)}','r')">🔄 Renew</button><button onclick="event.stopPropagation();renewUser('${esc(u.name)}','n')">🆕 নতুন মেয়াদ</button><button onclick="event.stopPropagation();blockUser('${esc(u.name)}',${u.disabled?'false':'true'})">${u.disabled?'Unblock':'Block'}</button><button onclick="event.stopPropagation();pppRemove('${esc(u.name)}')">Remove</button></div></div>
  <div class="live"><small>↓ LIVE</small><b>${fmtKBs(u.down)}</b></div><span class="chev">${DEMO_ICONS.chev}</span></div>`}
 function toggleDetail(key){const willOpen=!S.open[key];
@@ -1333,8 +1333,8 @@ function validityExpiry(mode,oldExp,secs,nowMs){const now=nowMs||Date.now();let 
 function fmtExpDate(d){const pad=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+' '+pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds())}
 async function renewUser(name,mode){if(guard())return;const u=S.users.find(x=>x.name===name);if(!u)return;
  const isNew=mode==='n';
- const v=await askPrompt(name+' — '+(isNew?'🆕 নতুন মেয়াদ (এখন থেকে শুরু)':'🔄 Renew (আগের মেয়াদ শেষের পর থেকে যোগ)')+'\nকত সময়? যেমন ২ মিনিট, ১২ ঘণ্টা, 31d, ১ মাস, ১ বছর','31d');if(!v)return;
- const secs=parseValiditySecs(v);if(!secs||secs<60){toast('সময় ঠিক হয়নি — যেমন 2m, 12h, 31d, 1mo, 1y');return}
+ let secs; if(isNew){const v=await askPrompt(name+' — 🆕 নতুন মেয়াদ (এখন থেকে শুরু)\nকত সময়? যেমন ২ মিনিট, ১২ ঘণ্টা, 31d, ১ মাস, ১ বছর','31d');if(!v)return; secs=parseValiditySecs(v)} else {secs=Math.max(60,+tok(u.comment,'pdur')||2592000)}
+ if(!secs||secs<60){toast('সময় ঠিক হয়নি — যেমন 2m, 12h, 31d, 1mo, 1y');return}
  const exp=fmtExpDate(validityExpiry(isNew?'n':'r',u.exp,secs));
  try{await api('PATCH','ppp/secret/'+u.id,{comment:setTok(setTok(u.comment,'pexp',exp),'pdur',secs)});await exec(':do {/system script run owbot-ppp-expiry} on-error={}');await refresh(true);
  toast('✅ '+name+' '+(isNew?'🆕 নতুন মেয়াদ (এখন থেকে)':'🔄 Renew (আগের মেয়াদ থেকে)')+' — মেয়াদ শেষ '+exp)}catch(e){toast('হলো না: '+e.message)}}
@@ -1372,8 +1372,8 @@ async function hsSpeed(name){if(guard())return;const u=S.data.hsUsers.find(x=>x.
   await refresh(true);toast('✅ '+name+' speed '+fmtBothCap(downK)+' বসেছে — line বদলায়নি')}catch(e){toast('হলো না: '+e.message)}}
 async function hsRenew(name,mode){if(guard())return;const u=S.data.hsUsers.find(x=>x.name===name);if(!u)return;
  const isNew=mode==='n';
- const v=await askPrompt(name+' — '+(isNew?'🆕 নতুন মেয়াদ (এখন থেকে শুরু)':'🔄 Renew (আগের মেয়াদ শেষের পর থেকে যোগ)')+'\nকত সময়? যেমন ২ মিনিট, ১২ ঘণ্টা, 31d, ১ মাস, ১ বছর','31d');if(!v)return;
- const secs=parseValiditySecs(v);if(!secs||secs<60){toast('সময় ঠিক হয়নি — যেমন 2m, 12h, 31d, 1mo, 1y');return}
+ let secs; if(isNew){const v=await askPrompt(name+' — 🆕 নতুন মেয়াদ (এখন থেকে শুরু)\nকত সময়? যেমন ২ মিনিট, ১২ ঘণ্টা, 31d, ১ মাস, ১ বছর','31d');if(!v)return; secs=parseValiditySecs(v)} else {secs=Math.max(60,+tok(u.comment,'dur')||2592000)}
+ if(!secs||secs<60){toast('সময় ঠিক হয়নি — যেমন 2m, 12h, 31d, 1mo, 1y');return}
  try{await exec(':global oHsLineData; :set oHsLineData "hl_x_'+(isNew?'n':'r')+'_'+secs+'_'+name.replace(/["\\]/g,'')+'"; /system script run owbot-hsline');
   await refresh(true);const now=S.data.hsUsers.find(x=>x.name===name);
   toast('✅ '+name+' '+(isNew?'🆕 নতুন মেয়াদ (এখন থেকে)':'🔄 Renew (আগের মেয়াদ থেকে)')+' — মেয়াদ শেষ '+bnExpiry(now?tok(now.comment,'exp'):''))}catch(e){toast('হলো না: '+e.message)}}
@@ -1609,7 +1609,7 @@ function applySettings(){document.body.dataset.anim=SETTINGS.anim?'on':'off';doc
  [['setAnim','anim'],['setCompact','compact'],['setLarge','large'],['setAutoUpdate','autoUpdate'],['setConfirm','confirm']].forEach(function(x){var el=document.getElementById(x[0]);if(el)el.classList.toggle('on',!!SETTINGS[x[1]])})}
 function toggleSetting(k){SETTINGS[k]=!SETTINGS[k];try{localStorage.setItem('mcSettings',JSON.stringify(SETTINGS))}catch(e){}applySettings();toast('✅ Setting save হয়েছে')}
 applySettings();
-const APP_VERSION='2.63';let APP_CODE=64;try{if(window.Bridge&&Bridge.appVersionCode)APP_CODE=Bridge.appVersionCode()}catch(e){}
+const APP_VERSION='2.64';let APP_CODE=65;try{if(window.Bridge&&Bridge.appVersionCode)APP_CODE=Bridge.appVersionCode()}catch(e){}
 const UPDATE_URL='https://raw.githubusercontent.com/mojahidrobi21-ctrl/mikrotik-control/main/update.json';
 let UPD=null,UPD_CHECKING=false,UPD_DOWNLOADING=false,UPD_WATCH=null;
 async function checkUpdate(manual){if(!manual&&typeof SETTINGS!=='undefined'&&SETTINGS.autoUpdate===false)return;if(UPD_CHECKING)return;UPD_CHECKING=true;const ls=document.getElementById('loginUpdStatus');const ss=document.getElementById('setUpdStatus');const setUpd=function(t){if(ls)ls.textContent=t;if(ss)ss.textContent=t};if(manual)setUpd('⏳ Update খুঁজছি…');const ctl=('AbortController' in window)?new AbortController():null;const timer=ctl?setTimeout(()=>ctl.abort(),8000):null;try{
