@@ -1,11 +1,11 @@
 package com.mojahid.mikrotikcontrol;
 import android.app.Activity;import android.content.*;import android.net.Uri;import android.os.*;import android.provider.Settings;import android.webkit.*;
-import java.io.*;import java.net.*;import java.nio.charset.StandardCharsets;
+import java.io.*;import java.net.*;import android.net.*;import java.nio.charset.StandardCharsets;
 import java.util.concurrent.*;import android.security.keystore.*;import android.util.Base64;import javax.crypto.*;import javax.crypto.spec.*;import java.security.KeyStore;
 /** MikroTik Control: WebView UI + native HTTP bridge to the router REST API.
     Password entered only in app, sent only to the router address typed. */
 public class MainActivity extends Activity{
- private WebView web;private final ExecutorService pool=Executors.newFixedThreadPool(8);private final ExecutorService updatePool=Executors.newSingleThreadExecutor();private final java.util.concurrent.atomic.AtomicBoolean updating=new java.util.concurrent.atomic.AtomicBoolean(false);
+ private WebView web;private final ExecutorService pool=Executors.newFixedThreadPool(12);private final ExecutorService updatePool=Executors.newSingleThreadExecutor();private final java.util.concurrent.atomic.AtomicBoolean updating=new java.util.concurrent.atomic.AtomicBoolean(false);
  protected void onCreate(Bundle b){super.onCreate(b);web=new WebView(this);
   WebSettings s=web.getSettings();s.setJavaScriptEnabled(true);s.setDomStorageEnabled(true);s.setCacheMode(WebSettings.LOAD_NO_CACHE);web.clearCache(true);
   web.setWebViewClient(new WebViewClient());web.addJavascriptInterface(new Bridge(),"Bridge");
@@ -16,7 +16,16 @@ public class MainActivity extends Activity{
   @JavascriptInterface public int appVersionCode(){try{return getPackageManager().getPackageInfo(getPackageName(),0).versionCode;}catch(Exception e){return 9;}}
   @JavascriptInterface public void request(final String cb,final String method,final String url,final String auth,final String body){
    pool.execute(()->{int status=0;String text="";
-    try{HttpURLConnection c=(HttpURLConnection)new URL(url).openConnection();
+    try{/* Local router must go via WiFi even when hotspot has no
+       internet (Android would otherwise switch to mobile data and
+       10.10.10.1 would time out / details stay --). Update download
+       keeps the default network, so it can still use mobile data. */
+     HttpURLConnection c=null;
+     try{ConnectivityManager cm=(ConnectivityManager)getSystemService(CONNECTIVITY_SERVICE);
+      if(cm!=null)for(Network n:cm.getAllNetworks()){NetworkCapabilities cap=cm.getNetworkCapabilities(n);
+       if(cap!=null&&cap.hasTransport(NetworkCapabilities.TRANSPORT_WIFI)){c=(HttpURLConnection)n.openConnection(new URL(url));break;}}}catch(Exception e){}
+     if(c==null)c=(HttpURLConnection)new URL(url).openConnection();
+     c.setRequestProperty("Connection","keep-alive");
      c.setRequestMethod(method);c.setConnectTimeout(6000);c.setReadTimeout(9000);
      if(auth!=null&&!auth.isEmpty())c.setRequestProperty("Authorization",auth);
      if(body!=null&&!body.isEmpty()){c.setDoOutput(true);c.setRequestProperty("Content-Type","application/json");

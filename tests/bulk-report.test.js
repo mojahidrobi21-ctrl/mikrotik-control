@@ -10,6 +10,12 @@ const html=fs.readFileSync(__dirname+'/../assets/index.html','utf8');
 ['modeComment(x.u.comment,mode,x.u)','hsModeComment(x.u.comment,mode,x.u)',
  'owbot-wan','owbot-hsline','owbot-wanmode','respeed-all'].forEach(x=>
  assert(html.includes(x),'bulk same-to-same: '+x));
+// 0/8 allow bug: bulkLine must restore mode tokens after owbot-wan rewrite,
+// before respeed-all applies them
+const bulkFn=html.match(/async function bulkLine\(mode\)[\s\S]*?async function applyPppSpeedBulk/)[0];
+assert(bulkFn.indexOf('restore exact mode tokens')>bulkFn.indexOf('owbot-wan'),'bulk restore after wan exec');
+assert(bulkFn.indexOf('restore exact mode tokens')<bulkFn.indexOf('respeed-all'),'bulk restore before respeed');
+assert((bulkFn.match(/modeComment\(x\.u\.comment,mode,x\.u\)/g)||[]).length>=2,'bulk patches comment twice (set + restore)');
 // confirm with names + readback verify count/fail names
 assert(html.includes("sel.map(x=>(x.kind==='p'?'👤 ':'📶 ')+x.name).join(', ')"),'bulk confirm lists names');
 assert(html.includes("জন এখন '+label+' ✓")&&html.includes("হয়নি: '+bad.join(', ')"),'bulk verify report');
@@ -26,7 +32,7 @@ assert(!html.includes("setHTML('report',users.map"),'user report must not repain
 // v2.48 graph/total fix preserved
 ['ISP+SIM · LIVE','S.histSim.push(sDn);S.histIsp.push(iDn)','Mbps · ISP+SIM মোট'].forEach(x=>
  assert(html.includes(x),'v2.48 fix preserved: '+x));
-assert(html.includes("APP_VERSION='2.56'")&&html.includes('APP_CODE=57'));
+assert(html.includes("APP_VERSION='2.57'")&&html.includes('APP_CODE=58'));
 const upd=JSON.parse(fs.readFileSync(__dirname+'/../update.json','utf8'));
 assert.strictEqual(upd.version,"2.56",'v2.52 published after Allow');
 console.log('bulk-report.test.js PASS: bulk line/speed parity, reports relaxed, unpublished');

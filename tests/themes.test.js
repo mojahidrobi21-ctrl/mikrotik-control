@@ -16,7 +16,7 @@ names.forEach((n,i)=>{
 // demo markup ported + real data wiring
 ['id="demoHome"','function renderHome()','function paintDemo(','function paintGraph(','DEMO_GRAPHS','DEMO_ICONS',
 'class="hero"','class="status"','PPPoE Users','Line বাছো','paintDemo({users,counts,poe',
- "class=\"u${isOpen?' open':''}\"",'· Set ${fmtKBs(cap)}','↓ LIVE','dualSessHtml(u.connSecs',
+ "class=\"u${isOpen?' open':''}\"",'· Set ${fmtCap(cap)}','↓ LIVE','dualSessHtml(u.connSecs',
  "w.className='wrap dp phone d'+THEME_IDX[n]"].forEach(x=>assert(html.includes(x),'demo port wiring: '+x));
 // graph variants per theme
 const graphs=JSON.parse(html.match(/const DEMO_GRAPHS=(\[.*?\]);\nconst DEMO_ICONS/s)[1]);
@@ -26,7 +26,7 @@ assert(graphs[1].includes('class="bars"')&&graphs[3].includes('class="donut"')&&
 ['id="setUpdStatus"','↻ Update check করো','id="setAnim"','id="setCompact"','id="setLarge"','id="setAutoUpdate"','id="setConfirm"',
  "localStorage.setItem('mcSettings'","S.timer=setInterval(refresh,1000)"].forEach(x=>assert(html.includes(x),'missing settings/live: '+x));
 assert(!html.includes('setInterval(refresh,2500)'),'live refresh must be 1s');
-assert(html.includes("APP_VERSION='2.56'")&&html.includes('APP_CODE=57'));
+assert(html.includes("APP_VERSION='2.57'")&&html.includes('APP_CODE=58'));
 ['class="statusbar"','class="batt"','dpClock','THEME ${n}','DEMO_SUBS','9:41'].forEach(x=>assert(!html.includes(x),'unwanted demo decoration removed: '+x));
 const upd=JSON.parse(fs.readFileSync(__dirname+'/../update.json','utf8'));
 assert.strictEqual(upd.version,"2.56",'v2.52 published after Allow');
