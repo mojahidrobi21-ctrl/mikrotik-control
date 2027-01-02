@@ -1582,13 +1582,19 @@ async function createHsUser(){if(guard())return;const up=await askUserPass('Hots
 async function zoneDel(mac,serial,block){if(guard())return;if(!await askConfirm(serial+' নম্বর zone router '+(block?'Block':'Delete')+' করবে?\n📱 '+mac+'\n'+(block?'Block করলে আর কখনো zone list-এ আসবে না।':'Delete করলে list থেকে মুছবে, আবার connect হলে নতুন serial পেতে পারে।')))return;
  try{await exec(':global oZoneData; :set oZoneData "'+(block?'hz_blk:':'hz_del:')+mac+'"; /system script run owbot-zone');await refresh(true);toast('✅ '+serial+' নম্বর zone router '+(block?'Block':'Delete')+' হয়েছে')}catch(e){toast('হলো না: '+e.message)}}
 function poeSpeedTest(ev,which){if(ev)ev.stopPropagation();lineSpeedTest(which,which+'SpeedOut',ev&&ev.currentTarget)}
+function speedResultOk(which,txt){const isp=txt.includes('ISP (WAN1)'),sim=txt.includes('SIM (WAN2)');return which==='isp'?(isp&&!sim):which==='sim'?(sim&&!isp):(isp&&sim)}
 async function lineSpeedTest(which,outId,btn){if(guard())return;if(S.speedTesting){toast('⏳ একটা speed test চলছে — শেষ হলে আবার চাপো');return}const lbl=which==='isp'?'🔵 ISP':which==='sim'?'🟠 SIM':'⚡ ISP + SIM দুটোই';
  if(!await askConfirm(lbl+' speed test করবে?\nMikroTik নিজে মাপবে, কোনো cap নেই — line যত দেবে ততই দেখাবে।\nপ্রায় '+(which==='both'?'৮৬':'৪৩')+' MB data খরচ হবে।'))return;
- const out=$(outId||'speedTestOut');S.speedTesting=true;if(btn){btn.disabled=true;btn.textContent='⏳ টেস্ট হচ্ছে…'}out.classList.add('show');out.innerHTML='⏳ '+lbl+' test চলছে… MikroTik মাপছে, একটু অপেক্ষা করো<div class="speedbar"><i></i></div>';
- try{await exec(':if ([:len [/file find name="flash/ow-speedtest.txt"]]=0) do={/file print file="flash/ow-speedtest.txt"}; :delay 300ms; /file set [find name="flash/ow-speedtest.txt"] contents="RUNNING"; :global oSpData; :set oSpData "st_'+which+'"; :global oSpKind; :set oSpKind "app"; :execute ":global oSpTxt; /system script run owbot-speed; :do { /file set [find name=\"flash/ow-speedtest.txt\"] contents=\$oSpTxt } on-error={}"');
+ const out=$(outId||'speedTestOut');const file='flash/ow-speedtest-'+which+'.txt';const token=Date.now().toString(36)+Math.floor(Math.random()*1e6).toString(36);
+ if(outId&&S.poeSpeed)delete S.poeSpeed[outId];
+ S.speedTesting=true;if(btn){btn.disabled=true;btn.textContent='⏳ টেস্ট হচ্ছে…'}out.classList.add('show');out.innerHTML='⏳ '+lbl+' test চলছে… MikroTik মাপছে, একটু অপেক্ষা করো<div class="speedbar"><i></i></div>';
+ try{await exec(':if ([:len [/file find name="'+file+'"]]=0) do={/file print file="'+file+'"}; :delay 300ms; /file set [find name="'+file+'"] contents="RUNNING:'+token+'"; :global oSpData; :set oSpData "st_'+which+'"; :global oSpKind; :set oSpKind "app"; :execute ":global oSpTxt; /system script run owbot-speed; :do { /file set [find name=\"'+file+'\"] contents=(\"RUN:'+token+'\\n\" . \$oSpTxt) } on-error={}"');
   for(let i=0;i<60;i++){await new Promise(r=>setTimeout(r,3000));
-   const f=await api('GET','file?name=flash/ow-speedtest.txt').catch(()=>null);
-   const c=f&&f[0]?String(f[0].contents||''):'';if(c&&c!=='RUNNING'){const txt=c.replace(/([0-9]+(?:\.[0-9]+)?) KB\/s/g,(m,n)=>m+' · '+(parseFloat(n)*8/1000).toFixed(1)+' Mbps');out.textContent=txt;if(outId){S.poeSpeed=S.poeSpeed||{};S.poeSpeed[outId]=txt}S.speedTesting=false;if(btn){btn.disabled=false;btn.textContent='🚀 আবার Speed Test'}toast('✅ Speed test শেষ');return}}
+   const f=await api('GET','file?name='+file).catch(()=>null);
+   const c=f&&f[0]?String(f[0].contents||''):'';const head='RUN:'+token+'\n';
+   if(c.startsWith(head)){const body=c.slice(head.length);
+    if(speedResultOk(which,body)){const txt=body.replace(/([0-9]+(?:\.[0-9]+)?) KB\/s/g,(m,n)=>m+' · '+(parseFloat(n)*8/1000).toFixed(1)+' Mbps');out.textContent=txt;if(outId){S.poeSpeed=S.poeSpeed||{};S.poeSpeed[outId]=txt}S.speedTesting=false;if(btn){btn.disabled=false;btn.textContent='🚀 আবার Speed Test'}toast('✅ Speed test শেষ');return}
+    out.textContent='⚠️ ভুল line-এর result এসেছে, নেওয়া হয়নি — আবার test করো';S.speedTesting=false;if(btn){btn.disabled=false;btn.textContent='🚀 Speed Test'}return}}
   out.textContent='⚠️ Test শেষ হতে দেরি হচ্ছে — কিছুক্ষণ পর আবার চাপো'}catch(e){out.textContent='হলো না: '+e.message}S.speedTesting=false;if(btn){btn.disabled=false;btn.textContent='🚀 Speed Test'}}
 async function botRestart(which){if(guard())return;if(!await askConfirm((which==='hs'?'Hotspot':'PPPoE')+' bot restart করবে? Customer-এর সংযোগ কাটবে না।'))return;
  try{const main='owbot-'+which+'-main',flag=which==='hs'?'oHRunning':'oPRunning';await exec(':foreach j in=[/system script job find script='+main+'] do={/system script job remove $j}; :global '+flag+'; :set '+flag+' false; /system script run owbot-'+which+'-launch');toast('✅ '+(which==='hs'?'Hotspot':'PPPoE')+' bot restart হয়েছে')}catch(e){toast('Bot restart হলো না: '+e.message)}}
@@ -1600,7 +1606,7 @@ function applySettings(){document.body.dataset.anim=SETTINGS.anim?'on':'off';doc
  [['setAnim','anim'],['setCompact','compact'],['setLarge','large'],['setAutoUpdate','autoUpdate'],['setConfirm','confirm']].forEach(function(x){var el=document.getElementById(x[0]);if(el)el.classList.toggle('on',!!SETTINGS[x[1]])})}
 function toggleSetting(k){SETTINGS[k]=!SETTINGS[k];try{localStorage.setItem('mcSettings',JSON.stringify(SETTINGS))}catch(e){}applySettings();toast('✅ Setting save হয়েছে')}
 applySettings();
-const APP_VERSION='2.60';let APP_CODE=61;try{if(window.Bridge&&Bridge.appVersionCode)APP_CODE=Bridge.appVersionCode()}catch(e){}
+const APP_VERSION='2.61';let APP_CODE=62;try{if(window.Bridge&&Bridge.appVersionCode)APP_CODE=Bridge.appVersionCode()}catch(e){}
 const UPDATE_URL='https://raw.githubusercontent.com/mojahidrobi21-ctrl/mikrotik-control/main/update.json';
 let UPD=null,UPD_CHECKING=false,UPD_DOWNLOADING=false,UPD_WATCH=null;
 async function checkUpdate(manual){if(!manual&&typeof SETTINGS!=='undefined'&&SETTINGS.autoUpdate===false)return;if(UPD_CHECKING)return;UPD_CHECKING=true;const ls=document.getElementById('loginUpdStatus');const ss=document.getElementById('setUpdStatus');const setUpd=function(t){if(ls)ls.textContent=t;if(ss)ss.textContent=t};if(manual)setUpd('⏳ Update খুঁজছি…');const ctl=('AbortController' in window)?new AbortController():null;const timer=ctl?setTimeout(()=>ctl.abort(),8000):null;try{
@@ -1645,7 +1651,7 @@ function renderHome(){const el=$('demoHome');if(!el)return;const n=themeIdx(),th
  const ic=$('ispCard'),sc=$('simCard');
  if(ic)ic.onclick=e=>{if(e.target.closest('.detail'))return;S.open.isp=!S.open.isp;$('ispDetail').classList.toggle('open',S.open.isp)};
  if(sc)sc.onclick=e=>{if(e.target.closest('.detail'))return;S.open.sim=!S.open.sim;$('simDetail').classList.toggle('open',S.open.sim)};
- if(S.lastPaint)paintDemo(S.lastPaint);if(S.poeSpeed)Object.keys(S.poeSpeed).forEach(k=>{const e=$(k);if(e){e.textContent=S.poeSpeed[k];e.classList.add('show')}})}
+ if(S.lastPaint)paintDemo(S.lastPaint);if(S.poeSpeed)Object.keys(S.poeSpeed).forEach(k=>{const w=k==='ispSpeedOut'?'isp':k==='simSpeedOut'?'sim':null;if(!w||!speedResultOk(w,S.poeSpeed[k])){delete S.poeSpeed[k];return}const e=$(k);if(e){e.textContent=S.poeSpeed[k];e.classList.add('show')}})}
 function quickAct(kind){go('users');const u=(S.users||[]).find(x=>x.act)||(S.users||[])[0];
  if(u&&!S.open['all:'+u.name])setTimeout(()=>toggleDetail('all:'+u.name),60)}
 /* Running-session usage per POE = sum of currently connected PPPoE

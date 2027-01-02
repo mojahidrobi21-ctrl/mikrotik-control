@@ -1,0 +1,17 @@
+const fs=require('fs'),assert=require('assert');
+const s=fs.readFileSync(__dirname+'/../assets/index.html','utf8');
+const ok=eval(s.match(/function speedResultOk[\s\S]*?\nasync function lineSpeedTest/)[0].replace(/\nasync function lineSpeedTest$/,'')+';speedResultOk');
+const isp='🚀 Speed test ফলাফল\n🔵 ISP (WAN1)\n⬇️ Download: 2800.0 KB/s';
+const sim='🚀 Speed test ফলাফল\n🟠 SIM (WAN2)\n⬇️ Download: 900.0 KB/s';
+assert.strictEqual(ok('isp',isp),true);
+assert.strictEqual(ok('sim',isp),false,'ISP result must never show in SIM card');
+assert.strictEqual(ok('sim',sim),true);
+assert.strictEqual(ok('isp',sim),false,'SIM result must never show in ISP card');
+assert.strictEqual(ok('both',isp+'\n'+sim),true);
+assert.strictEqual(ok('both',isp),false);
+assert(s.includes("'flash/ow-speedtest-'+which+'.txt'"),'per-line result file');
+assert(!s.includes('flash/ow-speedtest.txt'),'shared result file gone');
+assert(s.includes("const head='RUN:'+token"),'run token check');
+assert(s.includes('delete S.poeSpeed[outId]'),'own card cleared at start');
+assert(s.includes("k==='ispSpeedOut'?'isp'"),'restore validates own line');
+console.log('speed result ok');

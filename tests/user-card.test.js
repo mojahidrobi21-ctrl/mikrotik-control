@@ -138,7 +138,7 @@ assert.deepStrictEqual(S.open, { sim: true });
 assert(!/disconnect/i.test(html), 'no Disconnect option/word');
 assert(!/(^|[^a-zA-Z])confirm\(/.test(html), 'no native confirm()');
 assert(!/(^|[^a-zA-Z])prompt\(/.test(html), 'no native prompt()');
-assert(html.includes("APP_VERSION='2.60'") && html.includes('APP_CODE=61'));
+assert(html.includes("APP_VERSION='2.61'") && html.includes('APP_CODE=62'));
 assert(html.includes('<title>OpenWRT Control</title>') && !html.includes('MikroTik Control'), 'app name OpenWRT Control');
 assert(html.includes('ISP+SIM Allow') && html.includes('wanmode'), 'v2.34 allow restored');
 assert(html.includes('SIM-only') && html.includes('ISP-only'), 'v2.34 mode labels');
