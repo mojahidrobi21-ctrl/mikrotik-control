@@ -12,4 +12,7 @@ assert(s.includes('poeSpeedTest(event,\'isp\')')&&s.includes('poeSpeedTest(event
 assert(s.includes('id="ispSpeedOut"')&&s.includes('id="simSpeedOut"'));
 assert(s.includes('🚀 Speed Test')&&s.includes("lineSpeedTest(which,which+'SpeedOut'"));
 assert(s.includes("onclick=\"lineSpeedTest('isp')\"")&&s.includes('id="speedTestOut"'),'settings speed test kept');
+assert(s.includes("api('POST','interface/ethernet/monitor'"),'real rate via monitor, not ethernet list');
+assert(s.includes('speed:mon.rate'),'poeModel uses monitor rate');
+assert(s.includes('fetchLanMon(),'),'lan monitor in heavy load');
 console.log('lan connectivity ok');

@@ -615,7 +615,7 @@ const DEMO={resource:{'cpu-load':'28','free-memory':'76693504','total-memory':'2
  lists:[['ow-sim-users','tp','10.10.10.254','ow-live-tp'],['ow-sim-users','Hridoy','10.10.10.253','ow-live-Hridoy'],['ow-sim-users','abulhosen','10.10.10.250','ow-live-abulhosen'],['ow-sim-users','liton','10.10.10.251','ow-live-liton'],['ow-allow-users','somon','10.10.10.252','ow-live-somon'],['🟠 SIM POE2','tp','10.10.10.254','tp 🟠 SIM POE2'],['🟠 SIM POE2','somon','10.10.10.252','somon 🟠 SIM POE2'],['🔵 ISP POE1','somon','10.10.10.252','somon 🔵 ISP POE1'],['🟠 SIM POE2','Hridoy','10.10.10.253','Hridoy 🟠 SIM POE2'],['🟠 SIM POE2','abulhosen','10.10.10.250','abulhosen 🟠 SIM POE2'],['🟠 SIM POE2','liton','10.10.10.251','liton 🟠 SIM POE2'],['🔵 ISP POE1','Hamza','10.10.9.55','Hamza 🔵 ISP POE1'],['🟠 SIM POE2','Hamza','10.10.9.55','Hamza 🟠 SIM POE2']].map(a=>({list:a[0],address:a[2],comment:a[3],disabled:'false'})),
  hsUsers:[{name:'Hamza',profile:'HS-125KB-s',comment:'owbot;exp=2027-01-15 22:55:40;wanmode=allow;wan=isp;hswan=both;speedK=1000/1000',disabled:'false'},{name:'Zichan',profile:'HS-125KB-s',comment:'owbot;wanmode=isp;wan=isp;hswan=isp;speedK=1000/1000',disabled:'false'}],
  hsActive:[{user:'Hamza',address:'10.10.9.55',uptime:'22m','bytes-out':'45000000','bytes-in':'3000000'},{user:'T-46:A4:F1:93:EA:5E',address:'10.10.9.249','mac-address':'46:A4:F1:93:EA:5E',uptime:'4m34s','session-time-left':'26s','bytes-out':'1200000','bytes-in':'300000'}],zoneFile:[{name:'flash/owbot-zone.txt',contents:'seeded=1\n1|A8:49:4D:EF:9D:49|TP-Link (Custom OpenWrt)|ether5|2026-12-27 12:40|2026-12-27 12:40|192.168.1.1'}],bridgeHosts:[{'mac-address':'A8:49:4D:EF:9D:49','on-interface':'ether5',bridge:'bridgeLocal',local:'false'}],
- ifaces:[{name:'ether1','rx-byte':'22759603617','tx-byte':'2823240527',running:'true',speed:'100Mbps','full-duplex':'true'},{name:'ether2','rx-byte':'36489682609','tx-byte':'3910607340',running:'true',speed:'1Gbps','full-duplex':'true'}],allIfaces:[{name:'ether1','rx-byte':'22759603617','tx-byte':'2823240527',running:'true'},{name:'ether2','rx-byte':'36489682609','tx-byte':'3910607340',running:'true'},{name:'<pppoe-abulhosen>','rx-byte':'12000000','tx-byte':'141000000',running:'true'},{name:'<pppoe-liton>','rx-byte':'8000000','tx-byte':'96000000',running:'true'}],
+ lanMon:{ether1:{name:'ether1',status:'link-ok',rate:'100Mbps','full-duplex':'true'},ether2:{name:'ether2',status:'link-ok',rate:'1Gbps','full-duplex':'true'}},ifaces:[{name:'ether1','rx-byte':'22759603617','tx-byte':'2823240527',running:'true',speed:'100Mbps','full-duplex':'true'},{name:'ether2','rx-byte':'36489682609','tx-byte':'3910607340',running:'true',speed:'1Gbps','full-duplex':'true'}],allIfaces:[{name:'ether1','rx-byte':'22759603617','tx-byte':'2823240527',running:'true'},{name:'ether2','rx-byte':'36489682609','tx-byte':'3910607340',running:'true'},{name:'<pppoe-abulhosen>','rx-byte':'12000000','tx-byte':'141000000',running:'true'},{name:'<pppoe-liton>','rx-byte':'8000000','tx-byte':'96000000',running:'true'}],
  lineSess:[{name:'flash/owbot-linesess.txt',contents:'ppp|somon=both,200000,0,0,10.10.10.252,0,0,0,60000000,850000000,allow\nppp|tp=sim,200100,0,0,10.10.10.254,0,0,0,20000000,550000000,sim'}],
  poeScript:[{name:'owbot-poeacct',comment:'mon=2026-12;start=2026-12-25;p1d=1250000000;p1u=180000000;p2d=2400000000;p2u=310000000;l1r=22759603617;l1t=2823240527;l2r=36489682609;l2t=3910607340'}],
  addrs:[{interface:'ether1',address:'192.168.1.22/24'},{interface:'ether2',address:'192.168.0.123/24'}],dhcp:[{interface:'ether1',gateway:'192.168.1.1',status:'bound'},{interface:'ether2',gateway:'192.168.0.1',status:'bound'}],dns:{servers:'8.8.8.8,1.1.1.1'},userData:[{name:'flash/owbot-data.txt',contents:'date=2026-12-26\nppp|tp=1000000,2000000,3000000,4000000,5000000000,30000000000,8000000000,60000000000\nppp|somon=1000000,5000000000,1000000,15000000000,4000000000,80000000000,4000000000,60000000000\nppp|Hridoy=0,0,0,2000000000,1000000000,16000000000,700000000,13000000000\nppp|abulhosen=0,80000000,600000000,12000000000,1200000000,23000000000,3000000000,58000000000\nppp|liton=40000000,500000000,500000000,2000000000,1800000000,7800000000,2800000000,16000000000'}],
@@ -624,6 +624,12 @@ async function cachedGet(key,path,fallback){try{const v=await api('GET',path);S.
 function snapKey(){return 'owSnap:'+S.addr+':'+S.user}
 function snapSave(){try{const c=JSON.parse(JSON.stringify(S.cache,(k,v)=>k==='password'?undefined:v));localStorage.setItem(snapKey(),JSON.stringify({at:Date.now(),cache:c}))}catch(e){}}
 function snapLoad(){try{const o=JSON.parse(localStorage.getItem(snapKey())||'null');if(o&&o.cache&&o.cache.resource){S.cache=o.cache;S.snapAt=o.at;return true}}catch(e){}return false}
+/* 2027-01-02 LAN bug: GET interface/ethernet returns config only, no
+   negotiated rate -- screenshot showed '-- Mbps' both cards. Real
+   link speed lives in ethernet monitor (rate: 100Mbps / 1Gbps). */
+async function fetchLanMon(){try{const one=async n=>{const r=await api('POST','interface/ethernet/monitor',{numbers:n,once:'true'});const a=Array.isArray(r)?r[0]:r;return a||{}};
+ const[a,b]=await Promise.all([one('ether1'),one('ether2')]);
+ S.cache.lanMon={ether1:a,ether2:b};S.cacheAt.lanMon=Date.now();S.cacheStale.lanMon=false}catch(e){S.cacheStale.lanMon=true}return S.cache.lanMon}
 async function load(force){if(S.snapPaint){S.snapPaint=false;return Object.assign({},S.cache)}if(S.demo){const f=.75+Math.random()*.6;DEMO.allIfaces.forEach(x=>{if(x.name==='ether1'){x['rx-byte']=String(+x['rx-byte']+Math.round(1850000*f));x['tx-byte']=String(+x['tx-byte']+Math.round(180000*f))}if(x.name==='ether2'){x['rx-byte']=String(+x['rx-byte']+Math.round(430000*f));x['tx-byte']=String(+x['tx-byte']+Math.round(54000*f))}});const d=JSON.parse(JSON.stringify(DEMO));
  d.queues.forEach((q,i)=>{const r=parseRate(q.rate);const f=0.75+Math.random()*0.6;
   q.rate=Math.round(r[0]*f/1000)+'k/'+Math.round(r[1]*f/1000)+'k'});return d}
@@ -639,7 +645,7 @@ async function load(force){if(S.snapPaint){S.snapPaint=false;return Object.assig
  const defer=[];
  if(needHeavy){S.heavyAt=now;jobs.push(
   cachedGet('secrets','ppp/secret'),cachedGet('hsUsers','ip/hotspot/user',[]),cachedGet('hsActive','ip/hotspot/active',[]),
-  cachedGet('ifaces','interface/ethernet',[]),cachedGet('poeScript','system/script?name=owbot-poeacct',[]),
+  cachedGet('ifaces','interface/ethernet',[]),fetchLanMon(),cachedGet('poeScript','system/script?name=owbot-poeacct',[]),
   cachedGet('addrs','ip/address',[]),cachedGet('dhcp','ip/dhcp-client',[]),cachedGet('lineSess','file?name=flash/owbot-linesess.txt',[]),cachedGet('renewFile','file?name=flash/owbot-renew-pending.txt',[]));
   defer.push(cachedGet('health','system/health',[]),cachedGet('profiles','ppp/profile',[]),
   cachedGet('zoneFile','file?name=flash/owbot-zone.txt',[]),cachedGet('bridgeHosts','interface/bridge/host',[]))}
@@ -1045,13 +1051,13 @@ function poeModel(d){const eth=n=>(d.ifaces||[]).find(x=>x.name===n)||{},all=n=>
  const delta=(cur,last)=>{cur=+cur||0;last=+last||0;return cur>=last?cur-last:cur};
  const mon=tok(c,'mon'),nowMon=new Date().toISOString().slice(0,7);
  const live=(stored,cur,last)=>mon===nowMon?(+stored||0)+delta(cur,last):0;
- const det=(iface,e)=>{const a=(d.addrs||[]).find(x=>x.interface===iface&&x.disabled!=='true')||{};
+ const det=(iface,e)=>{const mon=(d.lanMon||{})[iface]||{};const a=(d.addrs||[]).find(x=>x.interface===iface&&x.disabled!=='true')||{};
   const dh=(d.dhcp||[]).find(x=>x.interface===iface)||{};
   const rt=(d.routes||[]).find(x=>x['dst-address']==='0.0.0.0/0'&&x.active==='true'&&(x['immediate-gw']||'').includes(iface))||{};
   const gw=dh.gateway||String(rt.gateway||rt['immediate-gw']||'').split('%')[0];
   return{ip:a.address||'--',gateway:gw||'--',dns:(d.dns&&d.dns.servers)||'--',
-   provider:dh.comment||e.comment||'',status:e.running==='true'?'🟢 Link up (cable/router connected)':'🔴 Link down (cable/router নেই)',
-   speed:e.speed||e['rate']||'--',duplex:e['full-duplex']==='true'?'Full duplex':e['full-duplex']==='false'?'Half duplex':'--'}};
+   provider:dh.comment||e.comment||'',status:(mon.status==='link-ok'||e.running==='true')?'🟢 Link up (cable/router connected)':'🔴 Link down (cable/router নেই)',
+   speed:mon.rate||e.rate||e.speed||'--',duplex:(mon['full-duplex']||e['full-duplex'])==='true'?'Full duplex':(mon['full-duplex']||e['full-duplex'])==='false'?'Half duplex':'--'}};
  return{mon,start:tok(c,'start'),ispDet:det('ether1',e1),simDet:det('ether2',e2),
   isp:{sessDown:b1.rx,sessUp:b1.tx,monDown:live(tok(c,'p1d'),b1.rx,tok(c,'l1r')),monUp:live(tok(c,'p1u'),b1.tx,tok(c,'l1t'))},
   sim:{sessDown:b2.rx,sessUp:b2.tx,monDown:live(tok(c,'p2d'),b2.rx,tok(c,'l2r')),monUp:live(tok(c,'p2u'),b2.tx,tok(c,'l2t'))}}}
@@ -1594,7 +1600,7 @@ function applySettings(){document.body.dataset.anim=SETTINGS.anim?'on':'off';doc
  [['setAnim','anim'],['setCompact','compact'],['setLarge','large'],['setAutoUpdate','autoUpdate'],['setConfirm','confirm']].forEach(function(x){var el=document.getElementById(x[0]);if(el)el.classList.toggle('on',!!SETTINGS[x[1]])})}
 function toggleSetting(k){SETTINGS[k]=!SETTINGS[k];try{localStorage.setItem('mcSettings',JSON.stringify(SETTINGS))}catch(e){}applySettings();toast('✅ Setting save হয়েছে')}
 applySettings();
-const APP_VERSION='2.59';let APP_CODE=60;try{if(window.Bridge&&Bridge.appVersionCode)APP_CODE=Bridge.appVersionCode()}catch(e){}
+const APP_VERSION='2.60';let APP_CODE=61;try{if(window.Bridge&&Bridge.appVersionCode)APP_CODE=Bridge.appVersionCode()}catch(e){}
 const UPDATE_URL='https://raw.githubusercontent.com/mojahidrobi21-ctrl/mikrotik-control/main/update.json';
 let UPD=null,UPD_CHECKING=false,UPD_DOWNLOADING=false,UPD_WATCH=null;
 async function checkUpdate(manual){if(!manual&&typeof SETTINGS!=='undefined'&&SETTINGS.autoUpdate===false)return;if(UPD_CHECKING)return;UPD_CHECKING=true;const ls=document.getElementById('loginUpdStatus');const ss=document.getElementById('setUpdStatus');const setUpd=function(t){if(ls)ls.textContent=t;if(ss)ss.textContent=t};if(manual)setUpd('⏳ Update খুঁজছি…');const ctl=('AbortController' in window)?new AbortController():null;const timer=ctl?setTimeout(()=>ctl.abort(),8000):null;try{
