@@ -1,0 +1,11 @@
+const fs=require('fs'),assert=require('assert');
+const s=fs.readFileSync(__dirname+'/../assets/index.html','utf8');
+assert(s.includes("lanHtml('ispLan'")&&s.includes("lanHtml('simLan'"));
+assert(s.includes('LAN Refresh')&&s.includes('lanRefresh(event)'));
+assert(s.includes("paintLan('ispLan',p.poe.ispDet)"));
+assert(s.includes("paintLan('simLan',p.poe.simDet)"));
+const parseLan=eval(s.match(/function lanMbps[\s\S]*?\nfunction lanView/)[0].replace(/\nfunction lanView$/,'')+';lanMbps');
+assert.strictEqual(parseLan('100Mbps'),100);
+assert.strictEqual(parseLan('1Gbps'),1000);
+assert.strictEqual(parseLan('--'),null);
+console.log('lan connectivity ok');
